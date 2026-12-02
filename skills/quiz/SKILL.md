@@ -26,7 +26,10 @@ before authoring. Resolve unfamiliar MCP arguments through `lexsis_discover`.
    supported hooks, and managed motion for transitions. Preserve focus and
    reduced-motion behavior; do not invent runtime presets or custom state machines.
 6. Compile, repair blockers, then create or update the requested unpublished
-   draft with version protection. Keep source and QA in MCP; do not save local
+   draft with version protection. Write CLI first: when
+   `npx -y @lexsis/cli --version` prints a version, use a `lexsis_build`
+   `push_token` with `npx @lexsis/cli` `new` or `pull`/`diff`/`push`; with no
+   shell, make the same `lexsis_build` calls inline. Keep source and QA in MCP; do not save local
    JSON dumps, screenshot reports, or ad hoc page artifacts.
 7. If saving is requested, inspect the immutable page-version UUID using
    `lexsis_capture.quiz_inspect` and prepare its inactive policy with

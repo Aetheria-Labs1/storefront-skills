@@ -19,7 +19,8 @@ desktop and mobile widths. For Lexsis state, use
 `lexsis_pages.source`, `lexsis_pages.compile`, `lexsis_pages.integrity`,
 `lexsis_analytics.page`, `lexsis_analytics.experiment`,
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
-`lexsis_drafts.page_replace`, `lexsis_drafts.page_update_section`,
+`lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
+mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
 `lexsis_drafts.page_split_create` (whole-page and product/collection template
 tests), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
 and `lexsis_drafts.experiment_create` (legacy blueprint variants). Bring a
