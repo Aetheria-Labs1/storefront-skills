@@ -16,8 +16,10 @@ carts, and quizzes are independent operations. Audit is a read-only report
 that Optimize can act on. The twelve
 public commands remain independently invokable; explicit skips are recorded in
 the task handoff.
-Pages are authored directly through MCP. Do not reintroduce local page
-workspaces, source/CSS artifacts, preview builds or local QA gates.
+Pages are written CLI first: a local folder of files sent with
+`npx @lexsis/cli` (`new`, `pull`, `diff`, `push`) and a short-lived
+`lexsis_build` token. Inline `lexsis_build` calls are the fallback when there
+is no shell. Do not reintroduce local preview builds or local QA gates.
 
 ## Rules for agents working IN this repo
 

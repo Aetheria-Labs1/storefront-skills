@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.13.1; 12 skills; 56 active islands -->
+     storefront-skills v9.14.0; 12 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -27,7 +27,8 @@ desktop and mobile widths. For Lexsis state, use
 `lexsis_pages.source`, `lexsis_pages.compile`, `lexsis_pages.integrity`,
 `lexsis_analytics.page`, `lexsis_analytics.experiment`,
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
-`lexsis_drafts.page_replace`, `lexsis_drafts.page_update_section`,
+`lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
+mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
 `lexsis_drafts.page_split_create` (whole-page and product/collection template
 tests), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
 and `lexsis_drafts.experiment_create` (legacy blueprint variants). Bring a
@@ -1793,7 +1794,10 @@ before authoring. Resolve unfamiliar MCP arguments through `lexsis_discover`.
    supported hooks, and managed motion for transitions. Preserve focus and
    reduced-motion behavior; do not invent runtime presets or custom state machines.
 6. Compile, repair blockers, then create or update the requested unpublished
-   draft with version protection. Keep source and QA in MCP; do not save local
+   draft with version protection. Write CLI first: when
+   `npx -y @lexsis/cli --version` prints a version, use a `lexsis_build`
+   `push_token` with `npx @lexsis/cli` `new` or `pull`/`diff`/`push`; with no
+   shell, make the same `lexsis_build` calls inline. Keep source and QA in MCP; do not save local
    JSON dumps, screenshot reports, or ad hoc page artifacts.
 7. If saving is requested, inspect the immutable page-version UUID using
    `lexsis_capture.quiz_inspect` and prepare its inactive policy with
@@ -1859,8 +1863,10 @@ Use these exact action slots:
 `lexsis_brand.navigation`, `lexsis_design.guide`;
 - assets: `lexsis_asset_library.search`, `lexsis_assets.view`;
 - shared chrome: `lexsis_pages.shared_sections`, `lexsis_pages.shared_section`,
-`lexsis_page_create.create`, `lexsis_drafts.shared_section_create`,
-`lexsis_drafts.shared_section_update`;
+`lexsis_drafts.shared_section_create`, `lexsis_drafts.shared_section_update`;
+- source page write: `lexsis_build.push_token` plus `npx @lexsis/cli new` in
+CLI mode (the default); inline mode only: `lexsis_build.commit` with `create` (last-resort fallback:
+`lexsis_pages.compile` then `lexsis_page_create.create`);
 - design guide write: `lexsis_drafts.theme_update` with `design_md`;
 - catalog: `lexsis_catalog.list`, `lexsis_catalog.get`,
 `lexsis_catalog.collections`;
@@ -1913,6 +1919,12 @@ workspaces, stores, or themes.
 
 `design.md` always binds to the store's default working theme. Save every
 additional selected theme as its own CSS file without merging theme systems.
+
+Probe the write mode once: run `npx -y @lexsis/cli --version`. It needs a
+shell and network access to npm and `api.trylexsis.com`. A printed version means CLI
+mode, the default for every page write in this and later skills. A failure
+means inline mode for this session; do not retry it. Record the mode and date
+in `setup.md`. It is information only: later sessions probe again.
 
 An initial run refreshes every context domain. A later run may refresh
 `brand`, `assets`, `design`, `shared-sections`, `products`, `persona`, `rules`,
@@ -1972,6 +1984,7 @@ Use these headings exactly. Keep prose compact and prefer short tables.
 - Workspace: <name> (`<workspace-id>`)
 - Store: <name/domain> (`<store-id>`)
 - Theme: <name> (`<theme-id>`)
+- Write mode: <cli or inline> (probed <date>)
 
 ## Saved stores
 | Workspace | Store | Domain | Default theme | Context path | Refreshed | Status |
@@ -2207,9 +2220,21 @@ Run after the Lexsis reads, for each selected store with a public site.
    and the user approves.
 4. If either is missing, ask for approval, then create one unpublished draft
    page titled `Shared sections source` containing `SiteHeader` and `Footer`
-   sections that match the live site, using `lexsis_page_create.create` with
-   the normal compile path. Read each island's live schema first; navigation
-   links come from verified store data only.
+   sections that match the live site. Read each island's live schema first;
+   navigation links come from verified store data only. Write it in the
+   probed write mode. The page is a tree of files: `lexsis.json` (section
+   order and `head`) and `sections/<id>.html`, each starting with its own
+   `<!-- section: id -->` line.
+   - CLI mode (default): write `lexsis.json`, `sections/site-header.html` and
+     `sections/site-footer.html` into a folder, call `lexsis_build`
+     `push_token` with no `page_id`, then run
+     `LEXSIS_TOKEN=<token> npx @lexsis/cli new ./shared-sections --slug <slug> --theme <theme_id> --title "Shared sections source" --dry-run`,
+     fix every diagnostic, and run it again without `--dry-run`.
+   - Inline mode (no shell): one `lexsis_build.commit` with no `page_id`, a
+     `create` object and the same files, `dry_run: true` first.
+   - Only when `lexsis_build` is unavailable: `lexsis_pages.compile` then
+     `lexsis_page_create.create` with `publish:false`.
+   Never show the token, echo it or write it into a file.
 5. Call `lexsis_drafts.shared_section_create` for each section, with names
    `Site header` and `Site footer`. Only source-backed pages can share sections.
 6. Record ids in `setup.md`. Never publish the source page.
@@ -2241,6 +2266,7 @@ selected theme CSS file;
 - each product appears once in `products.md`;
 - personas use stable ids and evidence labels;
 - unavailable domains appear in `setup.md`;
+- `setup.md` records the probed write mode and its date;
 - `setup.md` lists the shared header and footer ids, or says why they are absent;
 - local `design.md` matches the guide read back from Lexsis;
 - no credentials, authorization values, customer records, full review text,
@@ -2941,11 +2967,15 @@ Choose section order from the page-type contract, not from this protocol.
 1. Reuse the saved setup: workspace, store and `theme_id`; do not re-ask.
 2. Resolve products with `lexsis_catalog.list` (query) then
    `lexsis_catalog.get` (`product_ids`), and assets from the bound library.
-3. Compose complete source, compile it with `lexsis_pages.compile`, and fix
-   every `validation_issues` entry (`section_id` names the offending section).
-4. Create exactly one unpublished draft with `lexsis_page_create.create`
-   (`compile_id`, `publish: false`) and return its preview URL and version
-   as `DRAFT_CREATED`.
+3. Compose the complete page as files (`lexsis.json`, `sections/<id>.html`,
+   optional `styles/*.css`) and dry-run the create in the write mode from
+   `lexsis-mcp-contract.md` (Write Path): `npx @lexsis/cli new --dry-run` in
+   CLI mode, `lexsis_build.commit` with `create` and `dry_run: true` inline.
+   Fix every diagnostic (file and line name the offending section).
+4. Create exactly one unpublished draft by running the same call without the
+   dry run, and return its preview URL and version as `DRAFT_CREATED`. Only
+   when `lexsis_build` is unavailable: `lexsis_pages.compile`, then
+   `lexsis_page_create.create` (`compile_id`, `publish: false`).
 
 Changes to a page that already exists never create a new page: follow
 `references/page-editing.md`.
@@ -3856,6 +3886,17 @@ The persisted page source and bundle are the baseline; the hosted draft is
 the only preview used by these workflows.
 
 ## Create one draft
+
+Create the draft in the write mode chosen by the probe in
+`lexsis-mcp-contract.md` (Write Path); `references/page-editing.md` (New page)
+has the full steps. CLI mode (default): `lexsis_build` `push_token` with no
+`page_id`, write the page folder, `npx @lexsis/cli new --dry-run`, then `new`.
+Inline mode (no shell): one `lexsis_build.commit` with `create`, `dry_run:
+true` first. Record the returned page id, version and preview URL in the task
+handoff and surface `DRAFT_CREATED` immediately; it is not a QA pass. Reuse an
+existing page id rather than spending another creation credit.
+
+### Fallback when `lexsis_build` is unavailable
 
 1. Confirm the workspace, store and theme binding through saved context or
    current MCP reads. Prepare `source` and structured `head` with a title.

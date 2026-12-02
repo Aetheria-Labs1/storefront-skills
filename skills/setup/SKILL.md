@@ -21,8 +21,10 @@ Use these exact action slots:
 `lexsis_brand.navigation`, `lexsis_design.guide`;
 - assets: `lexsis_asset_library.search`, `lexsis_assets.view`;
 - shared chrome: `lexsis_pages.shared_sections`, `lexsis_pages.shared_section`,
-`lexsis_page_create.create`, `lexsis_drafts.shared_section_create`,
-`lexsis_drafts.shared_section_update`;
+`lexsis_drafts.shared_section_create`, `lexsis_drafts.shared_section_update`;
+- source page write: `lexsis_build.push_token` plus `npx @lexsis/cli new` in
+CLI mode (the default); inline mode only: `lexsis_build.commit` with `create` (last-resort fallback:
+`lexsis_pages.compile` then `lexsis_page_create.create`);
 - design guide write: `lexsis_drafts.theme_update` with `design_md`;
 - catalog: `lexsis_catalog.list`, `lexsis_catalog.get`,
 `lexsis_catalog.collections`;
@@ -75,6 +77,12 @@ workspaces, stores, or themes.
 
 `design.md` always binds to the store's default working theme. Save every
 additional selected theme as its own CSS file without merging theme systems.
+
+Probe the write mode once: run `npx -y @lexsis/cli --version`. It needs a
+shell and network access to npm and `api.trylexsis.com`. A printed version means CLI
+mode, the default for every page write in this and later skills. A failure
+means inline mode for this session; do not retry it. Record the mode and date
+in `setup.md`. It is information only: later sessions probe again.
 
 An initial run refreshes every context domain. A later run may refresh
 `brand`, `assets`, `design`, `shared-sections`, `products`, `persona`, `rules`,
@@ -134,6 +142,7 @@ Use these headings exactly. Keep prose compact and prefer short tables.
 - Workspace: <name> (`<workspace-id>`)
 - Store: <name/domain> (`<store-id>`)
 - Theme: <name> (`<theme-id>`)
+- Write mode: <cli or inline> (probed <date>)
 
 ## Saved stores
 | Workspace | Store | Domain | Default theme | Context path | Refreshed | Status |
@@ -369,9 +378,21 @@ Run after the Lexsis reads, for each selected store with a public site.
    and the user approves.
 4. If either is missing, ask for approval, then create one unpublished draft
    page titled `Shared sections source` containing `SiteHeader` and `Footer`
-   sections that match the live site, using `lexsis_page_create.create` with
-   the normal compile path. Read each island's live schema first; navigation
-   links come from verified store data only.
+   sections that match the live site. Read each island's live schema first;
+   navigation links come from verified store data only. Write it in the
+   probed write mode. The page is a tree of files: `lexsis.json` (section
+   order and `head`) and `sections/<id>.html`, each starting with its own
+   `<!-- section: id -->` line.
+   - CLI mode (default): write `lexsis.json`, `sections/site-header.html` and
+     `sections/site-footer.html` into a folder, call `lexsis_build`
+     `push_token` with no `page_id`, then run
+     `LEXSIS_TOKEN=<token> npx @lexsis/cli new ./shared-sections --slug <slug> --theme <theme_id> --title "Shared sections source" --dry-run`,
+     fix every diagnostic, and run it again without `--dry-run`.
+   - Inline mode (no shell): one `lexsis_build.commit` with no `page_id`, a
+     `create` object and the same files, `dry_run: true` first.
+   - Only when `lexsis_build` is unavailable: `lexsis_pages.compile` then
+     `lexsis_page_create.create` with `publish:false`.
+   Never show the token, echo it or write it into a file.
 5. Call `lexsis_drafts.shared_section_create` for each section, with names
    `Site header` and `Site footer`. Only source-backed pages can share sections.
 6. Record ids in `setup.md`. Never publish the source page.
@@ -403,6 +424,7 @@ selected theme CSS file;
 - each product appears once in `products.md`;
 - personas use stable ids and evidence labels;
 - unavailable domains appear in `setup.md`;
+- `setup.md` records the probed write mode and its date;
 - `setup.md` lists the shared header and footer ids, or says why they are absent;
 - local `design.md` matches the guide read back from Lexsis;
 - no credentials, authorization values, customer records, full review text,

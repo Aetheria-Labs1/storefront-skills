@@ -396,6 +396,14 @@ class PublicSkillPackTests(unittest.TestCase):
         ):
             self.assertNotIn(removed_action, text, removed_action)
 
+    def test_page_writing_skills_are_cli_first(self) -> None:
+        for skill in ("setup", "design-page", "optimize", "ab-test", "quiz"):
+            text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("@lexsis/cli", text, skill)
+        setup = (SKILLS / "setup" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("npx -y @lexsis/cli --version", setup)
+        self.assertIn("npx @lexsis/cli new", setup)
+
     def test_design_page_compiles_and_creates_the_hosted_draft(self) -> None:
         text = (SKILLS / "design-page" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("Compile the complete rough source", text)
@@ -529,7 +537,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.13.1", json.loads(path.read_text())["version"])
+            self.assertEqual("9.14.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [
