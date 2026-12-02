@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.15.0; 13 skills; 56 active islands -->
+     storefront-skills v9.16.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -4007,6 +4007,33 @@ replaced only when that section is upserted. `page_patch` never changes
 A class the compiler reports as `missing_tailwind_utility` must become a real
 Tailwind utility, a rule that actually styles it, or a data attribute if it
 only marks an element for script. Never add an empty rule to pass.
+
+### Shopping agent (`page_update_head`)
+
+A store can set up shopping agents (on-page chat widgets such as Helio) in
+Integrations. `get_page_context` returns `shopping_agent`: `available` (agents
+set up), `default` (what a page gets when it picks none), `provider` (what this
+page shows now) and `enabled`. A page shows at most one agent, so only one
+vendor script loads.
+
+Pick the page's agent with `assistant_provider`: an id from `available`,
+`"none"` for no chat (quizzes, checkout-like flows), or `"default"` to follow
+the store. It is saved as `head.assistant` in the draft; a live page needs a
+publish. Unknown ids are rejected.
+
+```json lexsis-args=update_page_head
+{
+  "page_id": "00000000-0000-4000-8000-000000000001",
+  "expected_version": 9,
+  "assistant_provider": "none"
+}
+```
+
+Never embed a vendor's chat script or call its events. To let shoppers ask a
+question, give a button or link `data-lx-assistant-prompt="<question>"`
+(optional `data-lx-assistant-variant="<variant gid>"`); a click opens the page's
+agent with that question sent. Add these only when `shopping_agent.enabled` is
+true. Agents add to the Lexsis cart themselves; nothing to author.
 
 ## Best Practices
 
