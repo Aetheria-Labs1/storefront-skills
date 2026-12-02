@@ -1,0 +1,11 @@
+interface:
+  display_name: "Full-Funnel Analysis"
+  short_description: "Find what works and what leaks on every live page, then fix it."
+  default_prompt: "Use $full-funnel-analysis to analyze every live Lexsis page that gets traffic for this brand, find where each one leaks, and propose ranked improvements for approval."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lexsis-ai"
+      description: "Lexsis AI storefront MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.trylexsis.com/mcp"
