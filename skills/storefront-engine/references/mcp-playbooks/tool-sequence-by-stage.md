@@ -91,6 +91,19 @@ consent combinations, save/edit/reload/retry, and the Forms response using
 capture. `lexsis_live_ops.quiz_deactivate` (W !) stops collection without deleting
 retained responses. Reuse explicit approval already given for the same scope.
 
+## Review loop (after hosted QA)
+
+See `review-loop.md`.
+
+| Call | Type | Purpose |
+|---|---|---|
+| `lexsis_pages.review_links_list` | R | reuse an active link |
+| `lexsis_drafts.review_link_create` | W | new link; token shown once |
+| `lexsis_pages.review_feedback` | R | all open threads by section |
+| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all threads |
+| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread |
+| `lexsis_drafts.review_link_revoke` | W | when the review is finished |
+
 ## Stage 3: Publish and Experiment
 
 | Call | Type | Purpose |

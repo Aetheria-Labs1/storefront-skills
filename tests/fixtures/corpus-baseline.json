@@ -710,7 +710,10 @@
       "resolve_resource",
       "shared_sections",
       "shared_section",
-      "page_audiences_get"
+      "page_audiences_get",
+      "comments_list",
+      "review_feedback",
+      "review_links_list"
     ],
     "lexsis_build": [
       "get",
@@ -756,6 +759,12 @@
       "cart_assign_campaign",
       "review_collection_create",
       "quiz_prepare",
+      "comment_create",
+      "comment_reply",
+      "comment_resolve",
+      "review_link_create",
+      "review_apply_done",
+      "review_link_revoke",
       "send_feedback"
     ],
     "lexsis_page_create": [

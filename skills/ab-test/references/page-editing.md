@@ -204,6 +204,10 @@ question, give a button or link `data-lx-assistant-prompt="<question>"`
 agent with that question sent. Add these only when `shopping_agent.enabled` is
 true. Agents add to the Lexsis cart themselves; nothing to author.
 
+## Review links
+
+For reviewer comments on a hosted draft, follow `review-loop.md`.
+
 ## Best Practices
 
 - Retain the intended change and returned version in the task handoff
