@@ -20,7 +20,8 @@ Read:
 - the asset handoff with `ASSETS_READY`;
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
 - `references/design-authoring.md`;
-- `references/hosted-design-review.md`.
+- `references/hosted-design-review.md`;
+- `references/review-loop.md` (offer a review link after hosted QA passes).
 
 Use exact Lexsis actions:
 
