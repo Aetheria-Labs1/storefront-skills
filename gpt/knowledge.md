@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.13.1; 12 skills; 56 active islands -->
+     storefront-skills v9.17.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -27,7 +27,8 @@ desktop and mobile widths. For Lexsis state, use
 `lexsis_pages.source`, `lexsis_pages.compile`, `lexsis_pages.integrity`,
 `lexsis_analytics.page`, `lexsis_analytics.experiment`,
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
-`lexsis_drafts.page_replace`, `lexsis_drafts.page_update_section`,
+`lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
+mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
 `lexsis_drafts.page_split_create` (whole-page and product/collection template
 tests), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
 `lexsis_drafts.page_split_prepare` (freeze and render the arms of a draft
@@ -761,7 +762,8 @@ Read:
 - the asset handoff with `ASSETS_READY`;
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
 - `references/design-authoring.md`;
-- `references/hosted-design-review.md`.
+- `references/hosted-design-review.md`;
+- `references/review-loop.md` (offer a review link after hosted QA passes).
 
 Use exact Lexsis actions:
 
@@ -975,6 +977,169 @@ Never publish.
 
 ---
 
+# Skill: full-funnel-analysis
+
+> Analyze every live Lexsis page in a workspace that gets traffic (standalone pages, A/B test arms, template pages), find what works and what leaks on each, then turn the findings into approved improvements on the same pages without changing the URLs ads point to. Use when asked to analyze pages, drop-offs, conversion or orders for a brand. Not for building a new page or a new test.
+
+# Full-Funnel Analysis
+
+Work across the whole workspace, not one page. The job has two halves: find
+where the money comes from and where it leaks, then fix the leaks on the pages
+that already receive traffic. Brand-agnostic.
+
+Read `references/analytics.md` and `references/evidence-led-cro.md` before
+Step 1. Read `references/consumer-behavior-cro.md` before Step 4,
+`references/page-editing.md` before Step 6, and `references/ab-testing.md`
+before touching any page that is an arm of a running test.
+
+Resolve unfamiliar or newly available arguments through exact router/action
+discovery (`lexsis_discover`). Run independent reads together with
+`lexsis_batch`. Use the host's browser capability for Steps 3 and 6.
+
+Default window: the last 30 days. State the window in every table.
+
+## Step 1 - Find every page that gets traffic
+
+Read `lexsis_pages.list` (published pages), `lexsis_analytics.page_split_list`
+(running tests) and `lexsis_analytics.attribution` for the window.
+
+Keep every page or arm with real sessions in the window. For each, record:
+
+- URL(s), whether it is a standalone page, a test arm or a template page, and
+  its live or pinned version;
+- sessions, orders and revenue;
+- traffic sources: `utm_source`, `utm_campaign` and `utm_content`, meaning
+  which ads or creatives send people there.
+
+Flag pages with traffic and no orders, and ads pointing at pages that do not
+match their angle.
+
+## Step 2 - Pull the full funnel per page
+
+- `lexsis_analytics.page_funnel`: visitors -> CTA click -> add to cart ->
+  checkout -> order, with the rate at each step.
+- `lexsis_analytics.page_orders` and `lexsis_analytics.page_attribution`:
+  orders by creative, AOV, and which variants and packs people buy.
+- `lexsis_analytics.page`: section-level scroll reach and clicks, sticky-bar
+  views and clicks, page vitals (LCP p75, CLS) and the mobile vs desktop split,
+  wherever the response carries them.
+- Test arms: `lexsis_analytics.experiment` and
+  `lexsis_analytics.experiment_orders` for CVR, RPV, AOV, probability to beat
+  and the SRM check.
+- Template pages: the `resource`, `resource_funnel`, `resource_attribution`,
+  `resource_orders` and `resource_vitals` actions.
+- Infer checkout fees (shipping, COD) from order totals against item prices.
+
+Report a missing signal as missing. Do not fill a gap with an estimate.
+
+## Step 3 - See each page as a visitor
+
+Open every page at 375x812 and record:
+
+- the Add to cart position against the fold, the header height and the hero
+  image size;
+- whether the main offer is preselected and highlighted, and how clear the
+  pack picker is;
+- whether the sticky bar shows, whether the mobile menu works, and the price
+  against the free-delivery threshold;
+- whether the first screen matches the promise of the ads that send traffic
+  to it.
+
+A test link assigns one arm per visitor and keeps it. To see every arm, load
+the link as several fresh visitors (cleared cookies).
+
+## Step 4 - Insights: what works and what leaks
+
+Per page: the biggest drop-off stage, with numbers and the estimated lost
+orders and revenue.
+
+Across pages, compare winners with losers to find patterns, for example:
+
+- Add to cart on the first screen against below it;
+- a preselected low-price offer against a higher bundle;
+- proof placed high against low;
+- sticky bar seen against not seen;
+- an offer stack against a simple layout.
+
+Creative to page match: which creatives convert on which page, and which ads
+send traffic to the wrong page.
+
+Product and offer insights: which packs and prices people actually buy, where
+AOV comes from, and where fees at checkout kill orders.
+
+Separate insights backed by enough data from early signals, and label each one.
+
+## Step 5 - Turn insights into improvements
+
+For each page, list the fixes ranked by expected revenue impact. Each fix has:
+
+- the insight behind it (for example "page X converts 2x with Add to cart
+  above the fold, so move it up on Y and Z");
+- the exact change;
+- the pages it applies to.
+
+Carry what wins on one page over to similar pages.
+
+- Pages in a running A/B test: change only the arm being tested, keep a real
+  control, and refresh the test after publishing.
+- Standalone pages: edit and publish directly.
+- Brand-side asks go in a separate list with a draft message: shipping and COD
+  fees, Shopify settings, ad URLs, creative changes.
+
+Show mobile previews and wait for approval before any publish.
+
+## Step 6 - Apply, refresh, verify
+
+1. Edit with `lexsis_drafts.page_update_section` or `lexsis_drafts.page_patch`.
+   For larger edits follow `references/page-editing.md`.
+2. Publish with `lexsis_live_ops.publish`, after explicit approval.
+3. For test arms, run `lexsis_live_ops.experiment_refresh`: `status`, then
+   `start`, then `status` until the refresh is ready, then `apply`. Confirm each
+   arm's pinned version with `lexsis_analytics.page_split_get`.
+4. Verify on the real store URLs at 375x812:
+   - test links: 6 to 10 fresh visitors (cleared cookies, loaded in an iframe)
+     to confirm both arms and the new versions;
+   - standalone pages: a direct load.
+5. Record the change time for each page, so later readouts compare before
+   with after.
+
+## Guardrails
+
+- Never change the URLs ads point to. Improve the pages behind them.
+- Never call `lexsis_live_ops.scale_winner` unless the brand has explicitly
+  decided to end a test and send all traffic to one arm. Use
+  `lexsis_analytics.experiment` to check a winner.
+- Never stop or complete a test to pick up new page versions. Use
+  `lexsis_live_ops.experiment_refresh`. A completed test cannot be restarted
+  from the app. If one ends by mistake, stop and report it with the experiment
+  id.
+- Publishing, refresh, rollback and any live-traffic change need explicit user
+  approval.
+- Do not touch the brand's Shopify settings, products, prices or ads without
+  the brand's approval.
+- Section scripts use `section.querySelector`, not `document.getElementById`.
+  Every class needs a CSS rule. `StickyBar` `showAfter` needs a CSS selector.
+
+## Output
+
+1. A one-paragraph summary: where the money comes from and where it leaks.
+2. A table of every live page: traffic, orders, CVR, RPV, AOV, top creatives
+   and the biggest drop-off.
+3. Cross-page insights: what is working, what is leaking, creative to page
+   match, and product and offer patterns.
+4. A ranked improvement plan per page, each fix with its evidence, change and
+   expected impact.
+5. Changes applied: page versions, publish and refresh times, and verification
+   results.
+6. Brand-side asks, with a draft message.
+7. A readout plan: when to re-check each page and which metric decides (RPV,
+   then CVR, then AOV).
+
+Save the report as a project note:
+`<brand>/full-funnel-analysis-<date>.md`.
+
+---
+
 # Skill: optimize
 
 > Score an existing Lexsis page against the same page-type, design, proof, offer, asset and copy rules used to build pages, propose improvements as a strict optimization plan with real replacement copy and asset decisions, wait for approval, then apply the approved changes with version protection and hosted QA.
@@ -1004,6 +1169,7 @@ persisted source and review the hosted draft. Never publish.
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
+| `references/review-loop.md` | collecting reviewer comments through a review link and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
 
@@ -1738,6 +1904,9 @@ lexsis_live_ops({ action: "publish", args: { page_id } })
 
 Do not treat draft creation or a preview request as publishing approval.
 
+Do not publish while review-link threads are open unless the user says so; see
+`references/review-loop.md`.
+
 ## Quiz capture
 
 For a Quiz with saving enabled, follow `references/quiz-authoring.md`. Confirm
@@ -1798,7 +1967,10 @@ before authoring. Resolve unfamiliar MCP arguments through `lexsis_discover`.
    supported hooks, and managed motion for transitions. Preserve focus and
    reduced-motion behavior; do not invent runtime presets or custom state machines.
 6. Compile, repair blockers, then create or update the requested unpublished
-   draft with version protection. Keep source and QA in MCP; do not save local
+   draft with version protection. Write CLI first: when
+   `npx -y @lexsis/cli --version` prints a version, use a `lexsis_build`
+   `push_token` with `npx @lexsis/cli` `new` or `pull`/`diff`/`push`; with no
+   shell, make the same `lexsis_build` calls inline. Keep source and QA in MCP; do not save local
    JSON dumps, screenshot reports, or ad hoc page artifacts.
 7. If saving is requested, inspect the immutable page-version UUID using
    `lexsis_capture.quiz_inspect` and prepare its inactive policy with
@@ -1864,8 +2036,10 @@ Use these exact action slots:
 `lexsis_brand.navigation`, `lexsis_design.guide`;
 - assets: `lexsis_asset_library.search`, `lexsis_assets.view`;
 - shared chrome: `lexsis_pages.shared_sections`, `lexsis_pages.shared_section`,
-`lexsis_page_create.create`, `lexsis_drafts.shared_section_create`,
-`lexsis_drafts.shared_section_update`;
+`lexsis_drafts.shared_section_create`, `lexsis_drafts.shared_section_update`;
+- source page write: `lexsis_build.push_token` plus `npx @lexsis/cli new` in
+CLI mode (the default); inline mode only: `lexsis_build.commit` with `create` (last-resort fallback:
+`lexsis_pages.compile` then `lexsis_page_create.create`);
 - design guide write: `lexsis_drafts.theme_update` with `design_md`;
 - catalog: `lexsis_catalog.list`, `lexsis_catalog.get`,
 `lexsis_catalog.collections`;
@@ -1918,6 +2092,12 @@ workspaces, stores, or themes.
 
 `design.md` always binds to the store's default working theme. Save every
 additional selected theme as its own CSS file without merging theme systems.
+
+Probe the write mode once: run `npx -y @lexsis/cli --version`. It needs a
+shell and network access to npm and `api.trylexsis.com`. A printed version means CLI
+mode, the default for every page write in this and later skills. A failure
+means inline mode for this session; do not retry it. Record the mode and date
+in `setup.md`. It is information only: later sessions probe again.
 
 An initial run refreshes every context domain. A later run may refresh
 `brand`, `assets`, `design`, `shared-sections`, `products`, `persona`, `rules`,
@@ -1977,6 +2157,7 @@ Use these headings exactly. Keep prose compact and prefer short tables.
 - Workspace: <name> (`<workspace-id>`)
 - Store: <name/domain> (`<store-id>`)
 - Theme: <name> (`<theme-id>`)
+- Write mode: <cli or inline> (probed <date>)
 
 ## Saved stores
 | Workspace | Store | Domain | Default theme | Context path | Refreshed | Status |
@@ -2212,9 +2393,21 @@ Run after the Lexsis reads, for each selected store with a public site.
    and the user approves.
 4. If either is missing, ask for approval, then create one unpublished draft
    page titled `Shared sections source` containing `SiteHeader` and `Footer`
-   sections that match the live site, using `lexsis_page_create.create` with
-   the normal compile path. Read each island's live schema first; navigation
-   links come from verified store data only.
+   sections that match the live site. Read each island's live schema first;
+   navigation links come from verified store data only. Write it in the
+   probed write mode. The page is a tree of files: `lexsis.json` (section
+   order and `head`) and `sections/<id>.html`, each starting with its own
+   `<!-- section: id -->` line.
+   - CLI mode (default): write `lexsis.json`, `sections/site-header.html` and
+     `sections/site-footer.html` into a folder, call `lexsis_build`
+     `push_token` with no `page_id`, then run
+     `LEXSIS_TOKEN=<token> npx @lexsis/cli new ./shared-sections --slug <slug> --theme <theme_id> --title "Shared sections source" --dry-run`,
+     fix every diagnostic, and run it again without `--dry-run`.
+   - Inline mode (no shell): one `lexsis_build.commit` with no `page_id`, a
+     `create` object and the same files, `dry_run: true` first.
+   - Only when `lexsis_build` is unavailable: `lexsis_pages.compile` then
+     `lexsis_page_create.create` with `publish:false`.
+   Never show the token, echo it or write it into a file.
 5. Call `lexsis_drafts.shared_section_create` for each section, with names
    `Site header` and `Site footer`. Only source-backed pages can share sections.
 6. Record ids in `setup.md`. Never publish the source page.
@@ -2246,6 +2439,7 @@ selected theme CSS file;
 - each product appears once in `products.md`;
 - personas use stable ids and evidence labels;
 - unavailable domains appear in `setup.md`;
+- `setup.md` records the probed write mode and its date;
 - `setup.md` lists the shared header and footer ids, or says why they are absent;
 - local `design.md` matches the guide read back from Lexsis;
 - no credentials, authorization values, customer records, full review text,
@@ -2946,11 +3140,15 @@ Choose section order from the page-type contract, not from this protocol.
 1. Reuse the saved setup: workspace, store and `theme_id`; do not re-ask.
 2. Resolve products with `lexsis_catalog.list` (query) then
    `lexsis_catalog.get` (`product_ids`), and assets from the bound library.
-3. Compose complete source, compile it with `lexsis_pages.compile`, and fix
-   every `validation_issues` entry (`section_id` names the offending section).
-4. Create exactly one unpublished draft with `lexsis_page_create.create`
-   (`compile_id`, `publish: false`) and return its preview URL and version
-   as `DRAFT_CREATED`.
+3. Compose the complete page as files (`lexsis.json`, `sections/<id>.html`,
+   optional `styles/*.css`) and dry-run the create in the write mode from
+   `lexsis-mcp-contract.md` (Write Path): `npx @lexsis/cli new --dry-run` in
+   CLI mode, `lexsis_build.commit` with `create` and `dry_run: true` inline.
+   Fix every diagnostic (file and line name the offending section).
+4. Create exactly one unpublished draft by running the same call without the
+   dry run, and return its preview URL and version as `DRAFT_CREATED`. Only
+   when `lexsis_build` is unavailable: `lexsis_pages.compile`, then
+   `lexsis_page_create.create` (`compile_id`, `publish: false`).
 
 Changes to a page that already exists never create a new page: follow
 `references/page-editing.md`.
@@ -3820,6 +4018,37 @@ A class the compiler reports as `missing_tailwind_utility` must become a real
 Tailwind utility, a rule that actually styles it, or a data attribute if it
 only marks an element for script. Never add an empty rule to pass.
 
+### Shopping agent (`page_update_head`)
+
+A store can set up shopping agents (on-page chat widgets such as Helio) in
+Integrations. `get_page_context` returns `shopping_agent`: `available` (agents
+set up), `default` (what a page gets when it picks none), `provider` (what this
+page shows now) and `enabled`. A page shows at most one agent, so only one
+vendor script loads.
+
+Pick the page's agent with `assistant_provider`: an id from `available`,
+`"none"` for no chat (quizzes, checkout-like flows), or `"default"` to follow
+the store. It is saved as `head.assistant` in the draft; a live page needs a
+publish. Unknown ids are rejected.
+
+```json lexsis-args=update_page_head
+{
+  "page_id": "00000000-0000-4000-8000-000000000001",
+  "expected_version": 9,
+  "assistant_provider": "none"
+}
+```
+
+Never embed a vendor's chat script or call its events. To let shoppers ask a
+question, give a button or link `data-lx-assistant-prompt="<question>"`
+(optional `data-lx-assistant-variant="<variant gid>"`); a click opens the page's
+agent with that question sent. Add these only when `shopping_agent.enabled` is
+true. Agents add to the Lexsis cart themselves; nothing to author.
+
+## Review links
+
+For reviewer comments on a hosted draft, follow `review-loop.md`.
+
 ## Best Practices
 
 - Retain the intended change and returned version in the task handoff
@@ -3861,6 +4090,17 @@ The persisted page source and bundle are the baseline; the hosted draft is
 the only preview used by these workflows.
 
 ## Create one draft
+
+Create the draft in the write mode chosen by the probe in
+`lexsis-mcp-contract.md` (Write Path); `references/page-editing.md` (New page)
+has the full steps. CLI mode (default): `lexsis_build` `push_token` with no
+`page_id`, write the page folder, `npx @lexsis/cli new --dry-run`, then `new`.
+Inline mode (no shell): one `lexsis_build.commit` with `create`, `dry_run:
+true` first. Record the returned page id, version and preview URL in the task
+handoff and surface `DRAFT_CREATED` immediately; it is not a QA pass. Reuse an
+existing page id rather than spending another creation credit.
+
+### Fallback when `lexsis_build` is unavailable
 
 1. Confirm the workspace, store and theme binding through saved context or
    current MCP reads. Prepare `source` and structured `head` with a title.
@@ -6863,6 +7103,19 @@ consent combinations, save/edit/reload/retry, and the Forms response using
 capture. `lexsis_live_ops.quiz_deactivate` (W !) stops collection without deleting
 retained responses. Reuse explicit approval already given for the same scope.
 
+## Review loop (after hosted QA)
+
+See `review-loop.md`.
+
+| Call | Type | Purpose |
+|---|---|---|
+| `lexsis_pages.review_links_list` | R | reuse an active link |
+| `lexsis_drafts.review_link_create` | W | new link; token shown once |
+| `lexsis_pages.review_feedback` | R | all open threads by section |
+| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all threads |
+| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread |
+| `lexsis_drafts.review_link_revoke` | W | when the review is finished |
+
 ## Stage 3: Publish and Experiment
 
 | Call | Type | Purpose |
@@ -6905,14 +7158,14 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_campaigns` | `lexsis_campaigns.creatives`, `lexsis_campaigns.analyze`, `lexsis_campaigns.frames`, `lexsis_campaigns.personas`, `lexsis_campaigns.match_persona` |
 | `lexsis_brand` | `lexsis_brand.page_context` (call first: store kit, resolved CTA colour, warnings, voice, nav, inspiration kits), `lexsis_brand.context`, `lexsis_brand.brand_kit`, `lexsis_brand.list_themes`, `lexsis_brand.get_theme`, `lexsis_brand.navigation`, `lexsis_brand.compile_theme` |
 | `lexsis_catalog` | `lexsis_catalog.list`, `lexsis_catalog.get`, `lexsis_catalog.reviews_status`, `lexsis_catalog.reviews`, `lexsis_catalog.reviews_search`, `lexsis_catalog.review_collections`, `lexsis_catalog.review_collection_items` |
-| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get` |
+| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback`, `lexsis_pages.review_links_list` |
 | `lexsis_build` | `lexsis_build.get`, `lexsis_build.commit`, `lexsis_build.patch`, `lexsis_build.diff`, `lexsis_build.push_token` |
-| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare` |
+| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_link_create`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_link_revoke` (review loop: `review-loop.md`) |
 | `lexsis_page_create` | `lexsis_page_create.create` |
 | `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate` |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
-| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`) |
+| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`) |
 | `lexsis_capture` | `lexsis_capture.form_schemas`, `lexsis_capture.submissions`, `lexsis_capture.quiz_inspect`, `lexsis_capture.quiz_responses`, `lexsis_capture.quiz_response`, `lexsis_capture.network_access` (origins section JS may call through `lifecycle.fetch`) |
 | `lexsis_cart` | `lexsis_cart.get`, `lexsis_cart.capabilities`, `lexsis_cart.promotions`, `lexsis_cart.preview` |
 | `lexsis_support` | `lexsis_support.search_docs` |

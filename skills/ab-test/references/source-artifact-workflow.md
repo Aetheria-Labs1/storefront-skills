@@ -7,6 +7,17 @@ the only preview used by these workflows.
 
 ## Create one draft
 
+Create the draft in the write mode chosen by the probe in
+`lexsis-mcp-contract.md` (Write Path); `references/page-editing.md` (New page)
+has the full steps. CLI mode (default): `lexsis_build` `push_token` with no
+`page_id`, write the page folder, `npx @lexsis/cli new --dry-run`, then `new`.
+Inline mode (no shell): one `lexsis_build.commit` with `create`, `dry_run:
+true` first. Record the returned page id, version and preview URL in the task
+handoff and surface `DRAFT_CREATED` immediately; it is not a QA pass. Reuse an
+existing page id rather than spending another creation credit.
+
+### Fallback when `lexsis_build` is unavailable
+
 1. Confirm the workspace, store and theme binding through saved context or
    current MCP reads. Prepare `source` and structured `head` with a title.
    Include `theme_css` only when supplying page-wide CSS. Omitting the field

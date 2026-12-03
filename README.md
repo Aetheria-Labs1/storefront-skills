@@ -134,6 +134,7 @@ Invoke as `/name` (Claude Code) or `$name` (Codex); most also trigger automatica
 | `optimize` | Score an existing page, propose a strict optimization plan, apply approved changes |
 | `ab-test` | Analyze a Lexsis page URL, build verified challengers, and create or evaluate a draft A/B test |
 | `cart` | Inspect, assign, and edit cart profiles |
+| `full-funnel-analysis` | Analyze every live page that gets traffic, find what works and what leaks, and apply approved fixes without changing ad URLs |
 
 ## Workflow Sequence
 

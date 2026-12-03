@@ -108,6 +108,13 @@ SKILL_SHARED_REFERENCES = {
     "publish": {
         "workflow-intent.md",
     },
+    "full-funnel-analysis": {
+        "analytics.md",
+        "evidence-led-cro.md",
+        "consumer-behavior-cro.md",
+        "page-editing.md",
+        "ab-testing.md",
+    },
     "quiz": {
         "quiz-authoring.md",
     },

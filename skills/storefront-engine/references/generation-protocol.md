@@ -10,11 +10,15 @@ Choose section order from the page-type contract, not from this protocol.
 1. Reuse the saved setup: workspace, store and `theme_id`; do not re-ask.
 2. Resolve products with `lexsis_catalog.list` (query) then
    `lexsis_catalog.get` (`product_ids`), and assets from the bound library.
-3. Compose complete source, compile it with `lexsis_pages.compile`, and fix
-   every `validation_issues` entry (`section_id` names the offending section).
-4. Create exactly one unpublished draft with `lexsis_page_create.create`
-   (`compile_id`, `publish: false`) and return its preview URL and version
-   as `DRAFT_CREATED`.
+3. Compose the complete page as files (`lexsis.json`, `sections/<id>.html`,
+   optional `styles/*.css`) and dry-run the create in the write mode from
+   `lexsis-mcp-contract.md` (Write Path): `npx @lexsis/cli new --dry-run` in
+   CLI mode, `lexsis_build.commit` with `create` and `dry_run: true` inline.
+   Fix every diagnostic (file and line name the offending section).
+4. Create exactly one unpublished draft by running the same call without the
+   dry run, and return its preview URL and version as `DRAFT_CREATED`. Only
+   when `lexsis_build` is unavailable: `lexsis_pages.compile`, then
+   `lexsis_page_create.create` (`compile_id`, `publish: false`).
 
 Changes to a page that already exists never create a new page: follow
 `references/page-editing.md`.

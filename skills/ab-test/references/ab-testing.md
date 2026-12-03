@@ -86,9 +86,12 @@ For each approved challenger:
 2. Apply only its planned change.
 3. Compile the complete source and fix blocking compiler errors.
 4. Call `lexsis_drafts` action `page_duplicate` with a stable idempotency key.
-5. Apply the challenger change to the duplicate with `lexsis_build.patch` or
-   `lexsis_build.commit` (only the changed files, `base_version` from
-   `lexsis_build.get` on the duplicate).
+5. Apply the challenger change to the duplicate in the session's write mode,
+   following `references/page-editing.md` (Edit an existing page). CLI mode
+   (default): `lexsis_build` `push_token` with the duplicate's `page_id`,
+   `npx @lexsis/cli pull`, edit, `diff`, `push --dry-run`, `push`. Inline mode
+   (no shell): `lexsis_build.patch` or `lexsis_build.commit` (only the changed
+   files, `base_version` from `lexsis_build.get` on the duplicate).
 6. Record the duplicate page id, blueprint id, version and
    compile evidence.
 7. Run page integrity, affected commerce checks, and browser checks at mobile
@@ -167,6 +170,24 @@ If the call fails:
 The same action runs the test afterwards, each step after approval: `pause`
 serves the control to everyone, `resume` splits again, `stop` ends the test
 with no winner and cannot be undone.
+
+## Check Where a Test Is
+
+Every page-split test carries `lifecycle`; report it instead of `status` or
+`preparation_status`:
+
+- `draft`, `preparing`, `ready`: not started; `ready` means prepared.
+- `live`: running and the link is splitting traffic.
+- `paused`: everyone sees the control.
+- `ended`: stopped or a winner was picked; read `stop_reason`.
+- `needs_attention`: the test and its link disagree, or preparation failed.
+  Call `lexsis_analytics.page_split_get` with `include: ["routing"]` and
+  report the error.
+
+To list live or ended tests, pass `lifecycle` to
+`lexsis_analytics.page_split_list`. For who started, paused or stopped a test
+and why, use `include: ["audit"]`. To show one arm before or during the test,
+call `lexsis_analytics.page_split_preview` with its variant id.
 
 ## Evaluate
 
