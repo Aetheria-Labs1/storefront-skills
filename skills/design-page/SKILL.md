@@ -21,7 +21,7 @@ Read:
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
 - `references/design-authoring.md`;
 - `references/hosted-design-review.md`;
-- `references/review-loop.md` (offer a review link after hosted QA passes).
+- `references/review-loop.md` (after hosted QA passes, the preview URL takes comments).
 
 Use exact Lexsis actions:
 

@@ -47,7 +47,7 @@ lexsis_live_ops({ action: "publish", args: { page_id } })
 
 Do not treat draft creation or a preview request as publishing approval.
 
-Do not publish while review-link threads are open unless the user says so; see
+Do not publish while preview comment threads are open unless the user says so; see
 `references/review-loop.md`.
 
 ## Quiz capture
