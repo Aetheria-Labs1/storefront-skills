@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.17.0; 13 skills; 56 active islands -->
+     storefront-skills v9.18.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -763,7 +763,7 @@ Read:
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
 - `references/design-authoring.md`;
 - `references/hosted-design-review.md`;
-- `references/review-loop.md` (offer a review link after hosted QA passes).
+- `references/review-loop.md` (after hosted QA passes, the preview URL takes comments).
 
 Use exact Lexsis actions:
 
@@ -1169,7 +1169,7 @@ persisted source and review the hosted draft. Never publish.
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
-| `references/review-loop.md` | collecting reviewer comments through a review link and applying them |
+| `references/review-loop.md` | collecting reviewer comments on the preview and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
 
@@ -1904,7 +1904,7 @@ lexsis_live_ops({ action: "publish", args: { page_id } })
 
 Do not treat draft creation or a preview request as publishing approval.
 
-Do not publish while review-link threads are open unless the user says so; see
+Do not publish while preview comment threads are open unless the user says so; see
 `references/review-loop.md`.
 
 ## Quiz capture
@@ -7109,12 +7109,10 @@ See `review-loop.md`.
 
 | Call | Type | Purpose |
 |---|---|---|
-| `lexsis_pages.review_links_list` | R | reuse an active link |
-| `lexsis_drafts.review_link_create` | W | new link; token shown once |
 | `lexsis_pages.review_feedback` | R | all open threads by section |
 | `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all threads |
 | `lexsis_drafts.review_apply_done` | W | reply and resolve per thread |
-| `lexsis_drafts.review_link_revoke` | W | when the review is finished |
+| `lexsis_drafts.review_token_rotate` | W | only if a preview URL leaked |
 
 ## Stage 3: Publish and Experiment
 
@@ -7158,9 +7156,9 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_campaigns` | `lexsis_campaigns.creatives`, `lexsis_campaigns.analyze`, `lexsis_campaigns.frames`, `lexsis_campaigns.personas`, `lexsis_campaigns.match_persona` |
 | `lexsis_brand` | `lexsis_brand.page_context` (call first: store kit, resolved CTA colour, warnings, voice, nav, inspiration kits), `lexsis_brand.context`, `lexsis_brand.brand_kit`, `lexsis_brand.list_themes`, `lexsis_brand.get_theme`, `lexsis_brand.navigation`, `lexsis_brand.compile_theme` |
 | `lexsis_catalog` | `lexsis_catalog.list`, `lexsis_catalog.get`, `lexsis_catalog.reviews_status`, `lexsis_catalog.reviews`, `lexsis_catalog.reviews_search`, `lexsis_catalog.review_collections`, `lexsis_catalog.review_collection_items` |
-| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback`, `lexsis_pages.review_links_list` |
+| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback` |
 | `lexsis_build` | `lexsis_build.get`, `lexsis_build.commit`, `lexsis_build.patch`, `lexsis_build.diff`, `lexsis_build.push_token` |
-| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_link_create`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_link_revoke` (review loop: `review-loop.md`) |
+| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
 | `lexsis_page_create` | `lexsis_page_create.create` |
 | `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate` |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |

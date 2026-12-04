@@ -712,8 +712,7 @@
       "shared_section",
       "page_audiences_get",
       "comments_list",
-      "review_feedback",
-      "review_links_list"
+      "review_feedback"
     ],
     "lexsis_build": [
       "get",
@@ -763,9 +762,8 @@
       "comment_create",
       "comment_reply",
       "comment_resolve",
-      "review_link_create",
+      "review_token_rotate",
       "review_apply_done",
-      "review_link_revoke",
       "send_feedback"
     ],
     "lexsis_page_create": [
