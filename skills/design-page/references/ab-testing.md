@@ -129,7 +129,8 @@ schema. Supply:
 - the store id and a name;
 - one arm per page: the original page id as the control (`is_control`), each
   duplicate page id as a challenger;
-- approved labels and `weight_bps` summing to 10000;
+- a `label` on every arm (required; creation fails without it) and
+  `weight_bps` summing to 10000;
 - `primary_metric` and the hypothesis.
 
 Experiment creation is a reversible draft operation. Return
