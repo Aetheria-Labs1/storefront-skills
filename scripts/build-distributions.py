@@ -98,6 +98,7 @@ SKILL_SHARED_REFERENCES = {
         "page-editing.md",
         "qa-recipe.md",
         "quiz-authoring.md",
+        "segments.md",
         "offers/offer-ledger.md",
         "offers/offer-strategy.md",
         "offers/offer-stacking.md",

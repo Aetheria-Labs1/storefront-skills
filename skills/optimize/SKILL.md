@@ -28,6 +28,7 @@ persisted source and review the hosted draft. Never publish.
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
+| `references/segments.md` | when a change is for one audience only (a segment version, its link, holdout and results) |
 | `references/review-loop.md` | collecting reviewer comments on the preview and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
@@ -36,7 +37,8 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.compile`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
-`lexsis_analytics.attribution`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
+`lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
+`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
 `lexsis_asset_select.select`,
 `lexsis_asset_import.import`, `lexsis_asset_upload.upload`,

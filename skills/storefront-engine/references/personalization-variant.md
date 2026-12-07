@@ -27,7 +27,8 @@ approved differences. Keep its page id, version, preview URL and QA evidence.
 
 ## Routing boundary
 
-Discover the current experiment schema before recording weights, metrics or
-targeting. Do not invent persona-targeting fields or promise automatic
-individual personalization. Starting traffic or publishing variants requires
-separate explicit approval and a supported live operation.
+To show one audience its own version of a page, use segments:
+`references/segments.md`. Separate page variants are for A/B tests. Discover
+the current experiment schema before recording weights, metrics or targeting,
+and do not invent targeting fields. Starting traffic or publishing variants
+requires separate explicit approval and a supported live operation.
