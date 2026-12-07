@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.19.0; 13 skills; 56 active islands -->
+     storefront-skills v9.20.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -9,12 +9,13 @@
 
 # Skill: ab-test
 
-> Analyze an editable Lexsis landing-page URL, plan one controlled change, build verified challenger pages, and create or evaluate a draft A/B test. Use for URL-first storefront experimentation, not ordinary page editing.
+> Plan, build and evaluate a Lexsis A/B test. Starts from the hypothesis and what is compared, then picks the right method - Lexsis page vs the store's Shopify page, Lexsis vs Lexsis on a shareable link, product or collection template tests, a test inside one audience, or a segment holdout. Use for storefront experimentation, not ordinary page editing.
 
 # Create or Evaluate an A/B Test
 
 Read `references/ab-testing.md` and
-`references/consumer-behavior-cro.md`.
+`references/consumer-behavior-cro.md`. Read `references/segments.md` when the
+test is for one audience or the page has segments.
 
 For offer, positioning, or pricing hypotheses, also read
 `references/offers/offer-strategy.md`. Separate an actual price change from a
@@ -29,8 +30,10 @@ desktop and mobile widths. For Lexsis state, use
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
 `lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
 mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
-`lexsis_drafts.page_split_create` (whole-page and product/collection template
-tests), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
+`lexsis_drafts.page_split_create` and `lexsis_drafts.page_split_update`
+(Shopify-page, whole-page and product/collection template tests),
+`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set` and
+`lexsis_analytics.page_segments` (audiences, segment holdout and results), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
 `lexsis_drafts.page_split_prepare` (freeze and render the arms of a draft
 test), and `lexsis_drafts.experiment_create` (legacy blueprint variants). Bring
 a running test's arms up to date with `lexsis_live_ops.experiment_refresh` only
@@ -42,25 +45,31 @@ explicit approval that names the test and the step.
 
 Follow `references/ab-testing.md`:
 
-1. Open and visually inspect the supplied Lexsis or custom-domain URL.
-2. Resolve it to an editable Lexsis page and current source.
-3. Present evidence-based candidates tied to one shopper uncertainty or
-   behavioral pattern, then ask what the user wants to test.
-4. Write and approve one focused `ab-test-plan.md`.
-5. Confirm duplicate credits.
-6. Build challengers locally, using isolated sub-agents when available.
-7. Compile, duplicate, apply, and verify every challenger.
-8. Create the draft experiment only after variant approval, with the goal
-   the user chose: conversion rate (`cvr`) or revenue per visitor (`rpv`).
-9. Prepare the draft and wait until it is ready.
-10. Ask for approval to send live traffic, then start the test and report
-    every checked URL.
+1. Complete the intake: hypothesis, what is compared, who is in the test,
+   where the traffic comes from, metric and a traffic check. Ask for anything
+   missing.
+2. Choose the method from the Choose the Method table, tell the user which
+   one and why, and wait for agreement. A segment holdout or plain
+   personalization continues in `references/segments.md`, not below.
+3. Open and visually inspect the control URL: a Lexsis page, a custom-domain
+   page, or the store's own Shopify page for a Lexsis vs Shopify page test.
+4. Resolve every Lexsis arm to an editable page and current source.
+5. Write and approve one focused `ab-test-plan.md`.
+6. If a new challenger page is needed: confirm duplicate credits, build it
+   locally (isolated sub-agents when available), then compile, duplicate,
+   apply and verify it.
+7. Create the draft experiment only after variant approval, with the
+   method's arguments and the goal the user chose: conversion rate (`cvr`)
+   or revenue per visitor (`rpv`).
+8. Prepare the draft and wait until it is ready.
+9. Ask for approval to send live traffic, then start the test and report
+   every checked URL.
 
 Default to one control and one challenger. Do not use `page_variation`, do not
 let sub-agents perform paid or remote writes, and do not publish or start live
 traffic merely because the user approved the test plan.
 
-Return the control URL and page id, plan path, variant source and preview
+Return the chosen method, the control URL and page id (or theme path), plan path, variant source and preview
 paths, remote page ids, experiment id, goal metric, current state, the live
 URLs once started, and remaining evaluation steps.
 

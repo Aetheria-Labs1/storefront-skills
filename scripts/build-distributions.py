@@ -66,6 +66,7 @@ SKILL_SHARED_REFERENCES = {
     "ab-test": {
         "animation-system.md",
         "ab-testing.md",
+        "segments.md",
         "consumer-behavior-cro.md",
         "offers/offer-strategy.md",
     },

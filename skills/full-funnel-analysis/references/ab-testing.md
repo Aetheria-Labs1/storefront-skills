@@ -1,12 +1,102 @@
-# URL-First A/B Testing
+# A/B Testing
 
-Build a controlled Lexsis page experiment from an existing landing-page URL.
-The URL may use the Lexsis storefront domain or a connected custom domain, but
-the resolved page must belong to a workspace the user can edit.
+Lexsis supports several kinds of test. Do not build anything until the intake
+below is written down and one method is chosen and confirmed with the user.
+
+## Intake: What Every Test Needs First
+
+Write these down and show them to the user. If one is missing, ask; do not
+guess.
+
+1. Hypothesis, in one sentence: "Because <evidence>, changing <one thing> for
+   <who> will move <metric>." Evidence is analytics, a browser observation or
+   customer feedback, not a generic best practice.
+2. What is compared. Name the control and each challenger as one of: the
+   brand's own Shopify page, a Lexsis landing page, a Lexsis product template,
+   a Lexsis collection template, or one audience's version of a page.
+3. Who is in the test: all visitors, one campaign audience (UTM), or one
+   visitor audience such as returning visitors.
+4. Where the traffic comes from: a link the brand shares in ads, email or SMS,
+   or links for specific products or collections.
+5. Primary metric (`cvr` or `rpv`), protected elements, traffic weights and
+   stopping rule.
+6. Traffic check. Read `lexsis_analytics.page` (or `lexsis_analytics.resource`
+   for a product or collection) for recent visitors and orders. If the audience
+   is too small to reach a clear result in a reasonable time, say so and
+   recommend personalizing with a segment instead of testing.
+
+## Choose the Method
+
+Match the question to one row, tell the user which method it is and why, and
+continue only after they agree.
+
+| The question | Method | How it is set up |
+|---|---|---|
+| Is a Lexsis page better than the page the store has today? | Lexsis vs Shopify page | `lexsis_drafts.page_split_create`; the control arm is `theme_path` (a path on the store such as `/products/serum`), the challengers are Lexsis pages. Optional `holdout: true` keeps a standing baseline. |
+| Which of two or more Lexsis pages is better for traffic the brand sends? | Shareable link | `lexsis_drafts.page_split_create`; every arm is a `page_id`; no `resource_type`. |
+| Which product page design is better across products? | Product template test | `lexsis_drafts.page_split_create` with `resource_type: "product"` and `scope`. |
+| Which collection page design is better? | Collection template test | `lexsis_drafts.page_split_create` with `resource_type: "collection"` and `scope`. |
+| Which page is better for one audience only? | Audience-scoped test | One of the tests above plus `audience`, an id from `lexsis_pages.page_audiences_get` on the control page. |
+| Does this audience's own version beat the normal page? | Segment with holdout (not a split test) | `references/segments.md`: save the segment with `holdout_pct`, then read `lexsis_analytics.page_segments`. |
+| The audience is too small, or the message is simply right for them | Personalize, do not test | `references/segments.md`. |
+
+`lexsis_drafts.experiment_create` is the legacy blueprint-variant path. Use it
+only when the user asks for it by name.
+
+### Rules per method
+
+Lexsis vs Shopify page:
+
+- At most one theme arm and it is always the control. Lexsis does not edit
+  that page; inspect it in the browser only.
+- It runs on one experiment link for all traffic: no `resource_type` and no
+  `audience`.
+- Visitors on the theme arm are redirected to the store page and their orders
+  still count for that arm. It reports visitors, orders and revenue, not
+  section reach, scroll or clicks.
+- With `holdout: true` the theme arm keeps its share (10 to 20 percent is
+  typical), is never the winner, and the test does not end by itself.
+
+Shareable link:
+
+- One experiment link (`/e/<id>`) that the brand uses as the ad or email
+  destination. Only visitors who arrive through it are in the test.
+
+Product and collection template tests:
+
+- They run on their own per-product or per-collection experiment links
+  (`/e/products/<handle>/<id>`, `/e/collections/<handle>/<id>`), returned as
+  `live_urls`. The store's real product and collection URLs are never split,
+  so the brand must send traffic to these links.
+- `scope` chooses which products or collections run the test: `default`
+  (all), `handle`, `collection`, `tag`, `product_type` or `vendor`.
+- Every arm must be able to render every product or collection in scope. A
+  landing-page arm, or a template of the other type, needs `resource` (the
+  product or collection it shows).
+
+Audience-scoped tests:
+
+- Only visitors in that audience of the control page are split. Everyone else
+  sees the control and is not counted.
+- A campaign (UTM) audience works on any test without a theme arm. A visitor
+  audience (new or returning, visit number and so on) works only on a template
+  test; a shareable link refuses it.
+- While the test is a draft, running or paused, saving the control page's
+  audiences can return a 409 because the test depends on that rule.
+
+Segments and tests together:
+
+- A page's segment versions are not applied on experiment links. A page that
+  has segments shows its published version inside a test. Tell the user
+  before starting a test on such a page.
+- A segment holdout answers "segment version or normal page" for one
+  audience. A split test answers "page A or page B". Do not use UTMs as test
+  arms.
 
 ## Inspect and Resolve the Control
 
-Open the supplied URL with the browser capability available in the host:
+The control is a URL on the Lexsis storefront domain, a connected custom
+domain, or the brand's own Shopify store. Open the supplied URL with the browser capability available in the host:
 Codex's browser, Claude Code with Playwright, or an equivalent browser tool.
 Inspect desktop and mobile before proposing a test. Capture:
 
@@ -24,13 +114,16 @@ with `lexsis_pages` action `find`. Confirm the match with `get`,
 `edit_context`, and `source`. For a custom domain or root route that does not
 map cleanly to one page, compare the observed title and content with the
 candidate pages and ask the user only when more than one remains plausible.
-Stop if the URL is not an editable Lexsis page; for external inspiration,
-inspect the URL in the host browser.
+If the URL is the brand's own Shopify page, it is the theme arm of a Lexsis vs
+Shopify page test: record its path and do not try to edit it. Stop if the URL
+is neither an editable Lexsis page nor a page on the brand's store; for
+external inspiration, inspect the URL in the host browser.
 
 ## Define One Hypothesis
 
-After inspection, present the strongest testable opportunities and ask what
-the user wants to test. Supported scope includes:
+For a method that needs a new Lexsis challenger, present the strongest
+testable opportunities after inspection and ask what the user wants to test.
+Supported scope includes:
 
 - headline, supporting copy, offer, or CTA;
 - CSS, typography, spacing, color, or layout;
@@ -39,8 +132,6 @@ the user wants to test. Supported scope includes:
 - mobile presentation;
 - an island or commerce interaction supported by the current schema.
 
-Confirm the primary hypothesis, primary metric (`cvr`, `aov`, or `rpv`),
-protected elements, audience or segment, traffic weights, and stopping rule.
 Default to the control plus one challenger with equal traffic. Add more
 challengers only when the user explicitly asks and approves the additional
 credit cost.
@@ -69,6 +160,7 @@ subscriptions, and retain the existing promotional tier-badge rules.
 Write `ab-test-plan.md` with:
 
 - observed control evidence;
+- the intake answers and the chosen method;
 - hypothesis and rationale;
 - control and challenger definitions;
 - exact intended differences and protected elements;
@@ -124,11 +216,14 @@ Lexsis nominates a winner candidate on the chosen goal when one is
 statistically clear. A person always confirms it.
 
 After variant approval, call `lexsis_drafts.page_split_create` using the live
-schema. Supply:
+schema and the arguments of the chosen method (theme arm, `resource_type` and
+`scope`, `audience`, `holdout`). Change a draft with
+`lexsis_drafts.page_split_update`. Supply:
 
 - the store id and a name;
-- one arm per page: the original page id as the control (`is_control`), each
-  duplicate page id as a challenger;
+- one arm per page: the control (`is_control`) is the original page id, or
+  `theme_path` for a Lexsis vs Shopify page test; each challenger is a page
+  id;
 - a `label` on every arm (required; creation fails without it) and
   `weight_bps` summing to 10000;
 - `primary_metric` and the hypothesis.
