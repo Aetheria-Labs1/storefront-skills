@@ -7,6 +7,9 @@ it overrides; it is never a copy of the page.
 
 ## Segment or test
 
+The full list of test methods and when to use each is the Choose the Method
+table in `references/ab-testing.md`.
+
 - Use a segment when a known audience (a Klaviyo list, a retargeting
   campaign, returning visitors) needs a different message, offer or proof.
 - Personalize a small audience; do not test it. It will not reach a verdict.
