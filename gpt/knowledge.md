@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.18.1; 13 skills; 56 active islands -->
+     storefront-skills v9.19.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -1169,6 +1169,7 @@ persisted source and review the hosted draft. Never publish.
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
+| `references/segments.md` | when a change is for one audience only (a segment version, its link, holdout and results) |
 | `references/review-loop.md` | collecting reviewer comments on the preview and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
@@ -1177,7 +1178,8 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.compile`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
-`lexsis_analytics.attribution`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
+`lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
+`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
 `lexsis_asset_select.select`,
 `lexsis_asset_import.import`, `lexsis_asset_upload.upload`,
@@ -7163,7 +7165,7 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate` |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
-| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`) |
+| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
 | `lexsis_capture` | `lexsis_capture.form_schemas`, `lexsis_capture.submissions`, `lexsis_capture.quiz_inspect`, `lexsis_capture.quiz_responses`, `lexsis_capture.quiz_response`, `lexsis_capture.network_access` (origins section JS may call through `lifecycle.fetch`) |
 | `lexsis_cart` | `lexsis_cart.get`, `lexsis_cart.capabilities`, `lexsis_cart.promotions`, `lexsis_cart.preview` |
 | `lexsis_support` | `lexsis_support.search_docs` |

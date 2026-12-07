@@ -809,6 +809,7 @@
       "page_split_get",
       "page_split_preview",
       "page_funnel",
+      "page_segments",
       "page_attribution",
       "page_orders",
       "experiment_orders",
@@ -817,7 +818,10 @@
       "resource_attribution",
       "resource_orders",
       "resource_vitals",
-      "resource_views"
+      "resource_views",
+      "visitors",
+      "return_sources",
+      "visitor_journeys"
     ],
     "lexsis_capture": [
       "form_schemas",
