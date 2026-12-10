@@ -124,6 +124,9 @@ Show mobile previews and wait for approval before any publish.
    - standalone pages: a direct load.
 5. Record the change time for each page, so later readouts compare before
    with after.
+6. Update each page's block in the store's `pages.md`
+   (`references/page-portfolio.md`): proof status, CVR or RPV with the window,
+   and what changed.
 
 ## Guardrails
 

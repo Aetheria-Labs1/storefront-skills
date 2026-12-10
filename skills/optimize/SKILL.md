@@ -37,6 +37,7 @@ Compile fails on any of these. Full list and the lifecycle API:
 | `references/plan-page.md` | always; the shared block vocabulary (Asset slots decisions, Claim gate, Work queue owners, status labels) this skill reuses |
 | `references/evidence-led-cro.md`, `references/consumer-behavior-cro.md` | ordering evidence and forming one behavioural hypothesis |
 | `references/offers/offer-strategy.md`, `references/offers/offer-stacking.md` | diagnosing positioning, offer value, composition, or pricing |
+| `work/storefront/stores/<workspace-id>/<store-id>/pages.md`, `references/page-portfolio.md` | always: why the page exists, its protected and open-to-change parts, segments, tests and proof; update its block after applying |
 | `/audit` report | when one exists for this page version, start from its findings instead of rescoring |
 | the matching section of `references/industry-cro.md` | when the vertical is known |
 | `references/page-types/_index.md`, then the type file | scoring the page against its type contract (Above the fold, Proof, Offer and CTA, Imagery, Copy, Never, Checklist) |

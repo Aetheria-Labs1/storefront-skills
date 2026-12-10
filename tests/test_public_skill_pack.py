@@ -492,6 +492,22 @@ class PublicSkillPackTests(unittest.TestCase):
         self.assertIn("Sub-agents never spend credits", reference)
         self.assertFalse((SKILLS / "experiment").exists())
 
+    def test_page_memory_and_ad_batches_are_wired(self) -> None:
+        ab = (SKILLS / "ab-test" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("pages.md", ab)
+        self.assertIn("references/page-portfolio.md", ab)
+        self.assertIn("Ad batches", ab)
+        portfolio = (
+            SKILLS / "storefront-engine" / "references" / "page-portfolio.md"
+        ).read_text(encoding="utf-8")
+        for phrase in ("Why it exists", "Protected", "Open to change", "Proven",
+                       "Route each ad", "Pick the trigger", "ad_url", "UTM rule"):
+            self.assertIn(phrase, portfolio, phrase)
+        for skill in ("plan-page", "design-page", "optimize", "publish",
+                      "full-funnel-analysis", "setup"):
+            text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn("pages.md", text, skill)
+
     def test_public_skills_ship_no_local_page_qa_tooling(self) -> None:
         for skill in (
             "design-page",
@@ -538,7 +554,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.24.0", json.loads(path.read_text())["version"])
+            self.assertEqual("9.25.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [

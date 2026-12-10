@@ -60,10 +60,12 @@ SKILL_SHARED_REFERENCES = {
         "asset-prep.md",
     },
     "design-page": {
+        "page-portfolio.md",
         "design-authoring.md",
         "hosted-design-review.md",
     },
     "ab-test": {
+        "page-portfolio.md",
         "animation-system.md",
         "ab-testing.md",
         "segments.md",
@@ -85,6 +87,7 @@ SKILL_SHARED_REFERENCES = {
         "proof/",
     },
     "optimize": {
+        "page-portfolio.md",
         "industry-cro.md",
         "evidence-led-cro.md",
         "animation-system.md",
@@ -108,9 +111,11 @@ SKILL_SHARED_REFERENCES = {
         "proof/",
     },
     "publish": {
+        "page-portfolio.md",
         "workflow-intent.md",
     },
     "full-funnel-analysis": {
+        "page-portfolio.md",
         "analytics.md",
         "evidence-led-cro.md",
         "consumer-behavior-cro.md",
