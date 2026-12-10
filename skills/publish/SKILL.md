@@ -71,7 +71,9 @@ requests that action and the target page/version is clear.
 ## Return
 
 Report the published page, version, public URL, and whether the previous live
-version remains available for rollback. Include the MCP capability and action
+version remains available for rollback. Update the page's block in the store's
+`pages.md` (`references/page-portfolio.md`): live version, date, status and
+the reason for the change. Include the MCP capability and action
 evidence.
 
 ## Shared Sections

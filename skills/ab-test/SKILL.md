@@ -1,9 +1,24 @@
 ---
 name: ab-test
-description: Plan, build and evaluate a Lexsis A/B test. Starts from the hypothesis and what is compared, then picks the right method - Lexsis page vs the store's Shopify page, Lexsis vs Lexsis on a shareable link, product or collection template tests, a test inside one audience, or a segment holdout. Use for storefront experimentation, not ordinary page editing.
+description: Plan, build and evaluate Lexsis A/B tests and per-ad personalization, and keep the store's landing-page memory (pages.md). Routes a batch of ads to existing pages with segments (ad_url or UTM rule) before any new page, then picks the method - Lexsis vs Shopify page, Lexsis vs Lexsis, template, in-audience test or segment holdout. Use for experiments, ad-to-page routing and segments, not ordinary page editing.
 ---
 
-# Create or Evaluate an A/B Test
+# Test, Personalize and Remember Landing Pages
+
+Start every run with the store's page memory: read
+`work/storefront/stores/<workspace-id>/<store-id>/pages.md` and
+`references/page-portfolio.md`. Check it against live state (page versions,
+`page_audiences_get`, running tests), correct any drift, and know why each
+page exists, what may change on it and what it has proven before proposing
+anything. Write the outcome back to `pages.md` in the same turn as every
+publish, segment save, test start, stop or refresh, and user decision.
+
+When the user brings ads ("landing pages for these ads", a folder of
+creatives, a list of ad links), follow "Ad batches" in
+`references/page-portfolio.md`: watch each ad with its audio, route it to an
+existing page with a segment by default, propose a new page or a test only
+with a stated reason, get approval of the routing table, save the segments,
+QA each link, and return a paste-ready ad name and link table.
 
 Read `references/ab-testing.md` and
 `references/consumer-behavior-cro.md`. Read `references/segments.md` when the
@@ -61,6 +76,6 @@ Default to one control and one challenger. Do not use `page_variation`, do not
 let sub-agents perform paid or remote writes, and do not publish or start live
 traffic merely because the user approved the test plan.
 
-Return the chosen method, the control URL and page id (or theme path), plan path, variant source and preview
+Return the routing table when ads were routed, the `pages.md` changes, the chosen method, the control URL and page id (or theme path), plan path, variant source and preview
 paths, remote page ids, experiment id, goal metric, current state, the live
 URLs once started, and remaining evaluation steps.

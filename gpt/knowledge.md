@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.24.0; 13 skills; 57 active islands -->
+     storefront-skills v9.25.0; 13 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -9,9 +9,24 @@
 
 # Skill: ab-test
 
-> Plan, build and evaluate a Lexsis A/B test. Starts from the hypothesis and what is compared, then picks the right method - Lexsis page vs the store's Shopify page, Lexsis vs Lexsis on a shareable link, product or collection template tests, a test inside one audience, or a segment holdout. Use for storefront experimentation, not ordinary page editing.
+> Plan, build and evaluate Lexsis A/B tests and per-ad personalization, and keep the store's landing-page memory (pages.md). Routes a batch of ads to existing pages with segments (ad_url or UTM rule) before any new page, then picks the method - Lexsis vs Shopify page, Lexsis vs Lexsis, template, in-audience test or segment holdout. Use for experiments, ad-to-page routing and segments, not ordinary page editing.
 
-# Create or Evaluate an A/B Test
+# Test, Personalize and Remember Landing Pages
+
+Start every run with the store's page memory: read
+`work/storefront/stores/<workspace-id>/<store-id>/pages.md` and
+`references/page-portfolio.md`. Check it against live state (page versions,
+`page_audiences_get`, running tests), correct any drift, and know why each
+page exists, what may change on it and what it has proven before proposing
+anything. Write the outcome back to `pages.md` in the same turn as every
+publish, segment save, test start, stop or refresh, and user decision.
+
+When the user brings ads ("landing pages for these ads", a folder of
+creatives, a list of ad links), follow "Ad batches" in
+`references/page-portfolio.md`: watch each ad with its audio, route it to an
+existing page with a segment by default, propose a new page or a test only
+with a stated reason, get approval of the routing table, save the segments,
+QA each link, and return a paste-ready ad name and link table.
 
 Read `references/ab-testing.md` and
 `references/consumer-behavior-cro.md`. Read `references/segments.md` when the
@@ -69,7 +84,7 @@ Default to one control and one challenger. Do not use `page_variation`, do not
 let sub-agents perform paid or remote writes, and do not publish or start live
 traffic merely because the user approved the test plan.
 
-Return the chosen method, the control URL and page id (or theme path), plan path, variant source and preview
+Return the routing table when ads were routed, the `pages.md` changes, the chosen method, the control URL and page id (or theme path), plan path, variant source and preview
 paths, remote page ids, experiment id, goal metric, current state, the live
 URLs once started, and remaining evaluation steps.
 
@@ -794,6 +809,8 @@ Read:
 - `work/storefront/setup.md`;
 - the selected store's `brand.md`, `design.md`, `products.md`, `persona.md`,
   `rules.md`, and default theme CSS;
+- the selected store's `pages.md` (landing-page memory: why each page exists,
+  what may change, segments, tests, proof; `references/page-portfolio.md`);
 - the exact page plan with `PLAN_APPROVED <who> <date>`;
 - the asset handoff with `ASSETS_READY`;
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
@@ -1138,6 +1155,9 @@ Show mobile previews and wait for approval before any publish.
    - standalone pages: a direct load.
 5. Record the change time for each page, so later readouts compare before
    with after.
+6. Update each page's block in the store's `pages.md`
+   (`references/page-portfolio.md`): proof status, CVR or RPV with the window,
+   and what changed.
 
 ## Guardrails
 
@@ -1214,6 +1234,7 @@ Compile fails on any of these. Full list and the lifecycle API:
 | `references/plan-page.md` | always; the shared block vocabulary (Asset slots decisions, Claim gate, Work queue owners, status labels) this skill reuses |
 | `references/evidence-led-cro.md`, `references/consumer-behavior-cro.md` | ordering evidence and forming one behavioural hypothesis |
 | `references/offers/offer-strategy.md`, `references/offers/offer-stacking.md` | diagnosing positioning, offer value, composition, or pricing |
+| `work/storefront/stores/<workspace-id>/<store-id>/pages.md`, `references/page-portfolio.md` | always: why the page exists, its protected and open-to-change parts, segments, tests and proof; update its block after applying |
 | `/audit` report | when one exists for this page version, start from its findings instead of rescoring |
 | the matching section of `references/industry-cro.md` | when the vertical is known |
 | `references/page-types/_index.md`, then the type file | scoring the page against its type contract (Above the fold, Proof, Offer and CTA, Imagery, Copy, Never, Checklist) |
@@ -1683,9 +1704,15 @@ Always read:
 - `work/storefront/setup.md`;
 - the selected store's `brand.md`, `design.md`, `products.md`, `persona.md`,
   `rules.md`, and default theme CSS;
+- the selected store's `pages.md` when present (landing-page memory: why each
+  page exists, what may change on it, its segments, tests and proof);
 - `references/plan-page.md`;
 - `references/page-type-guide.md`;
 - `references/planning-rules.md`.
+
+Before planning a new page, check `pages.md`. If a live page already answers
+the angle, propose a segment on it (`/ab-test`) instead, unless the user
+confirms a new page and the reason is recorded.
 
 These three references are the base planning packet. General setup
 context is a map, not live commerce authority.
@@ -1999,7 +2026,9 @@ requests that action and the target page/version is clear.
 ## Return
 
 Report the published page, version, public URL, and whether the previous live
-version remains available for rollback. Include the MCP capability and action
+version remains available for rollback. Update the page's block in the store's
+`pages.md` (`references/page-portfolio.md`): live version, date, status and
+the reason for the change. Include the MCP capability and action
 evidence.
 
 ## Shared Sections
@@ -2138,6 +2167,7 @@ work/storefront/
             +-- products.md
             +-- persona.md
             +-- rules.md
+            +-- pages.md      (landing-page memory; written by later skills)
             +-- themes/
                 +-- <theme-id>.css
 ```
