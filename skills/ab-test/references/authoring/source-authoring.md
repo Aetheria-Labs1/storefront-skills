@@ -137,10 +137,45 @@ registered through `lifecycle` is cleaned up with the section.
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
 | `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
-| `track(action, props?)` | Report a moment in this section to analytics. `action` is lowercase snake_case; `opened`, `started`, `progressed`, `completed`, `outcome`, `claimed`, `dismissed` and `error` get ready-made rates. `props` takes ids and numbers only: `step` (0 to 999), `outcome`, `value`, `label`, `kind`. No free text and no personal data. Capped at 200 calls per section per page view. |
+| `track(action, props?)` | Report a moment in this section to analytics. See Section analytics below. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |
+
+### Section analytics
+
+A custom section (a game, a finder, a calculator, a popup) reports its own
+steps with `lifecycle.track`. Built-in analytics already covers page views,
+section reach, CTA clicks and cart activity; do not track those again.
+
+```js
+lifecycle.track("opened", { kind: "game_offer" });
+lifecycle.track("started");
+lifecycle.track("progressed", { step: 2 });
+lifecycle.track("outcome", { outcome: "b2g2" });
+lifecycle.track("claimed", { label: "b2g2" });
+lifecycle.track("dismissed");
+```
+
+- `action` is lowercase snake_case, starts with a letter, at most 40
+  characters. `opened`, `started`, `progressed`, `completed`, `outcome`,
+  `claimed`, `dismissed` and `error` get ready-made rates; any other valid
+  name shows as a custom step.
+- `props` takes only `step` (whole number, 0 to 999), `outcome`, `label`,
+  `kind` (ids: letters, digits and `_ . : -`, no spaces, at most 64
+  characters) and `value` (a number). Other keys are ignored.
+- The result of an `outcome` action goes in `outcome`. `value` takes a number,
+  so `{ value: "b2g2" }` loses the result.
+- Nothing reports an error. An invalid `action` drops the whole event; an
+  invalid prop drops that prop. The compiler does not check the arguments.
+- No free text and no personal data. Contact details go through a form.
+- At most 200 calls per section per page view. Preview and test visits are
+  not recorded, so check on the published URL.
+- `claimed` needs nothing extra to link to orders: the report counts orders
+  in the window from visitors who fired it. That shows who bought, not what
+  the section caused.
+
+Read the result with `lexsis_analytics.page_interactions({ page_id, period })`.
 
 ### Forms
 
