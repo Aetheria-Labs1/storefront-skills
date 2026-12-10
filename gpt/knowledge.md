@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.21.0; 13 skills; 56 active islands -->
+     storefront-skills v9.22.0; 13 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
