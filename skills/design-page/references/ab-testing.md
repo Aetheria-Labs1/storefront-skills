@@ -37,8 +37,8 @@ continue only after they agree.
 | Which product page design is better across products? | Product template test | `lexsis_drafts.page_split_create` with `resource_type: "product"` and `scope`. |
 | Which collection page design is better? | Collection template test | `lexsis_drafts.page_split_create` with `resource_type: "collection"` and `scope`. |
 | Which page is better for one audience only? | Audience-scoped test | One of the tests above plus `audience`, an id from `lexsis_pages.page_audiences_get` on the control page. |
-| Does this audience's own version beat the normal page? | Segment with holdout (not a split test) | `references/segments.md`: save the segment with `holdout_pct`, then read `lexsis_analytics.page_segments`. |
-| The audience is too small, or the message is simply right for them | Personalize, do not test | `references/segments.md`. |
+| Does this audience's own version beat the normal page? | Segment with holdout (not a split test) | `references/segments.md`: on a published page, save the segment with `holdout_pct`, then read `lexsis_analytics.page_segments`. |
+| The audience is too small, or the message is simply right for them | Personalize, do not test | `references/segments.md`; the page must be published. |
 
 `lexsis_drafts.experiment_create` is the legacy blueprint-variant path. Use it
 only when the user asks for it by name.
@@ -92,6 +92,27 @@ Segments and tests together:
 - A segment holdout answers "segment version or normal page" for one
   audience. A split test answers "page A or page B". Do not use UTMs as test
   arms.
+
+### Page test and per-ad message
+
+When ad traffic needs both a page test and a headline per ad, decide in this
+order:
+
+1. Is a page test running or planned for these ads? Then the ads point at
+   its `/e/` link and segments do not render there. Do not build segments
+   for those ads.
+2. Does each ad still need its own message during the test? Create one
+   audience-scoped test per ad audience (`audience` on
+   `lexsis_drafts.page_split_create`) and write the message into its arm
+   pages, or run one test per ad with its own arm pages and `/e/` link.
+3. Is there a winner? End the test, publish the winning page, point the ads
+   at its page URL with their UTMs, then add segments with `holdout_pct`.
+
+| Setup | Per-ad message | Page comparison | Cost |
+|---|---|---|---|
+| Ads on one `/e/` link | No: segment overrides do not render | Yes | Every ad gets the same arms |
+| Audience-scoped test or own arm pages per ad | Yes, written into the arm pages | Yes, inside each audience | One test, and one paid duplicate per arm, for each ad audience; each needs enough traffic |
+| Ads on the page URL with segments and a holdout | Yes, as section overrides | No: segment or normal page only | Needs a published page and no test on that traffic |
 
 ## Inspect and Resolve the Control
 
@@ -237,6 +258,11 @@ Call `lexsis_drafts.page_split_prepare` with step `start`. Preparing freezes
 every arm at its page's current version and renders it. It does not affect
 visitors and needs no extra approval beyond the approved plan.
 
+Step `start` can return `warnings` (an arm whose product is sold out or not
+active in Shopify; an arm page whose segment overrides the experiment link
+will not show). Stop, show each one to the user, and start the test only
+after they decide.
+
 Poll step `status` every few seconds until the run is `ready` or `failed`:
 
 - `ready`: continue to starting the test.
@@ -255,6 +281,12 @@ experiment creation or preparation as permission to route live traffic.
 
 After approval, call `lexsis_live_ops.page_split_control` with step `start`.
 Report every URL in the response with its checked state, not only the first.
+The response can carry the same `warnings` as prepare: relay each one.
+An experiment link is not live until the test is started: before that it
+shows "This test has not started yet". Do not hand it out as live.
+Starting does not publish the arm pages. A draft page can be an arm and stays
+a draft: the experiment link serves the versions frozen at prepare, and the
+page's own URL serves it only after `lexsis_live_ops.publish`.
 If the call fails:
 
 - `experiment_not_prepared`: prepare first.
@@ -266,6 +298,23 @@ If the call fails:
 The same action runs the test afterwards, each step after approval: `pause`
 serves the control to everyone, `resume` splits again, `stop` ends the test
 with no winner and cannot be undone.
+
+## Edit a Page in a Running Test
+
+The experiment link serves the arms frozen at prepare. After every edit to a
+page in a running or paused test, run `lexsis_live_ops.experiment_refresh`,
+or the link keeps serving the old version. A `lexsis_build` commit or patch
+on a page that is an arm of a running test returns `hints` naming the test
+and the refresh call: act on that hint.
+
+1. step `status`: per-arm `content_stale` and refresh progress.
+2. step `start`: re-renders every arm at its page's latest version beside the
+   live arms, which keep serving.
+3. step `apply` once `refresh.status` is `ready`: swaps all arms at once;
+   visitors keep their arm. Step `rollback` returns to the previous arms.
+
+`start`, `apply` and `rollback` each need the user's approval. Open the
+experiment link afterwards and confirm the edit is live.
 
 ## Check Where a Test Is
 

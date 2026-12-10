@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.20.0; 13 skills; 56 active islands -->
+     storefront-skills v9.21.0; 13 skills; 56 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -148,6 +148,10 @@ Pass or fail each, with the screenshot as evidence:
 
 Give each area 0 to 100 and one overall score. Unverified claims and
 compliance problems are blocking, whatever the score.
+
+Before marking a price mismatch as blocking, verify the price and compare-at
+price on the live store (the product page and `lexsis_catalog.get`). Never
+judge an asset by its file name: view it with `lexsis_assets.view`.
 
 ## Report
 
@@ -693,6 +697,10 @@ Upload each JPEG with `lexsis_asset_upload.upload`, with alt text stating the sl
 
 ## Phase 4: Ship on the page and check
 
+Before writing into a page, show the slide concepts for approval with
+`/visualize-page` or a static preview of the rendered slides. After approval,
+build on a new draft version of the page, never on the published version.
+
 ### Carousel markup (minimal, fast, accessible)
 
 - Build a scroll-snap track:
@@ -759,6 +767,25 @@ Leave out any slide whose evidence is missing, and say what was left out.
 Turn the approved specification into one verified unpublished Lexsis draft.
 This skill owns implementation schemas, source, CSS, compilation, draft
 creation or version-safe editing, hosted QA, and design approval.
+
+## Section script rules
+
+Compile fails on any of these. Full list and the lifecycle API:
+`references/authoring/source-authoring.md`.
+
+- Reach elements through `section` or `lifecycle.query`. Never
+  `document.querySelector`, `getElementById` or another global lookup.
+- Set text with `textContent` or build nodes. No dynamic `innerHTML =`.
+- No `window.location`, raw `fetch` or XHR, `localStorage`, `sessionStorage`,
+  `document.cookie`, `eval`, `import()` or `postMessage`. Use
+  `lifecycle.navigate`, `lifecycle.fetch` and `lifecycle.store`.
+- No `new MutationObserver` and no `.click()` on controls. Use
+  `lifecycle.observeMutations` and island events; run timers through
+  `lifecycle.timeout`, `interval` and `frame`.
+- A script is a plain function body: no `import` or `export`. Every
+  `<button>` needs a click listener in its own section.
+- Intervals and frames pause while the section is off screen. A popup or
+  overlay section needs `data-lx-eager` on its root element.
 
 ## Required Inputs
 
@@ -1160,6 +1187,25 @@ page, score it against the rules a new page is built to, write the same plan
 blocks a new page gets (final copy, an asset decision per section, a claim
 gate, a work queue), wait for approval, then apply the approved changes to the
 persisted source and review the hosted draft. Never publish.
+
+## Section script rules
+
+Compile fails on any of these. Full list and the lifecycle API:
+`references/authoring/source-authoring.md`.
+
+- Reach elements through `section` or `lifecycle.query`. Never
+  `document.querySelector`, `getElementById` or another global lookup.
+- Set text with `textContent` or build nodes. No dynamic `innerHTML =`.
+- No `window.location`, raw `fetch` or XHR, `localStorage`, `sessionStorage`,
+  `document.cookie`, `eval`, `import()` or `postMessage`. Use
+  `lifecycle.navigate`, `lifecycle.fetch` and `lifecycle.store`.
+- No `new MutationObserver` and no `.click()` on controls. Use
+  `lifecycle.observeMutations` and island events; run timers through
+  `lifecycle.timeout`, `interval` and `frame`.
+- A script is a plain function body: no `import` or `export`. Every
+  `<button>` needs a click listener in its own section.
+- Intervals and frames pause while the section is off screen. A popup or
+  overlay section needs `data-lx-eager` on its root element.
 
 ## References
 
@@ -1713,6 +1759,20 @@ occasion, certification, shipping, returns, and claim facts from authoritative
 sources when they are not available through Lexsis. Merchant-controlled
 conflicts return to the user.
 
+Before writing that a product or store has no reviews, call
+`lexsis_catalog.reviews` with `product_counts: true` (`limit: 1` is enough)
+and read `product_counts[]`: `product_id`, `product_handle`, `review_count`,
+`unique_review_count` and `average_rating` per product. Then read
+`lexsis_catalog.reviews` with each selected `product_id` (numeric id or
+GID) and `lexsis_catalog.reviews_search` for the page's themes (fall back
+to `reviews` when `index_status` is `indexing` or `unavailable`).
+`lexsis_catalog.reviews_status` reports `connected: false` for reviews
+imported by CSV even when reviews exist, so it never proves there are none.
+
+A claim the brand makes in its own ad video is accepted proof. Cite the video
+URL or file and the timestamp in the plan's proof ledger, with the wording
+copied exactly.
+
 For a supplied campaign message or creative, extract its promise, nouns, CTA,
 tone, claims, and visual cues from the material the user supplied. Do not
 invent a campaign context.
@@ -2143,6 +2203,7 @@ When material context remains unclear:
 - For private merchant decisions, conflicting positioning, unsupported claims,
   and missing facts that would change later page strategy, ask the user.
 - For every saved fact, retain the source URL or source action and the access/refresh date.
+- Cross-check legal and manufacturer facts (legal entity, manufacturer, address, licence numbers, country of origin) against the live product pages, not only the footer. Record a conflict as an open question.
 - If a fact cannot be verified, record the item as an open question.
 
 ### 3. Write store files
@@ -4730,6 +4791,8 @@ Saving is an unchecked choice; the visitor can continue without it. Contact
 collection has a separate unchecked choice. Analytics consent is independent:
 saving while analytics is denied can create a Forms response without events.
 Neither saving nor contact collection sends results by email or enrolls marketing.
+Captured leads stay in Lexsis Forms; nothing creates or updates a Shopify
+customer.
 
 The managed service protects answer/contact values. Forms submissions reference
 attempts rather than duplicating plaintext answers. When managed capture is
@@ -5882,6 +5945,14 @@ Columns:
 - **Section**: the canonical section id where it renders.
 - **Status**: `verified`, `pending` (may not render), `dropped` (with reason
   in the row).
+
+## Brand ad videos
+
+A claim the brand makes in its own ad video is an accepted proof source.
+Source: the brand's ad. Evidence: the video URL or file plus the timestamp
+where the claim is said or shown, with the wording copied exactly. Status may
+be `verified` on that citation. The Never column below still applies to the
+claim's kind.
 
 ## Verification required per kind
 
@@ -7566,6 +7637,19 @@ writing JS:
 - **`#hash` links** to an id not on the page are a warning, not an error, so
   you can add a link before the shared section that owns the id is synced.
 
+### When scripts run
+
+Section scripts run on load, after the islands that mount immediately have
+settled. `lifecycle.interval`, `frame` and `loop` callbacks, and the
+section's own `setInterval` and `requestAnimationFrame`, are paused while
+the section's wrapper is off screen; `setTimeout` and `lifecycle.timeout`
+are not. A popup or overlay whose wrapper sits below the fold therefore
+looks dead until the visitor scrolls to it.
+
+Put `data-lx-eager` on the root element of such a section: its script runs
+when hydration starts and its timers keep running off screen. Use it only
+for popups and overlays.
+
 ### Lifecycle API
 
 Section JS receives `section` (the root element) and `lifecycle`. Everything
@@ -7581,7 +7665,7 @@ registered through `lifecycle` is cleaned up with the section.
 | `observeMutations(target, cb, opts?)` | Managed `MutationObserver`, outside islands only. |
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
-| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. |
+| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |

@@ -73,6 +73,10 @@ Pass or fail each, with the screenshot as evidence:
 Give each area 0 to 100 and one overall score. Unverified claims and
 compliance problems are blocking, whatever the score.
 
+Before marking a price mismatch as blocking, verify the price and compare-at
+price on the live store (the product page and `lexsis_catalog.get`). Never
+judge an asset by its file name: view it with `lexsis_assets.view`.
+
 ## Report
 
 ```markdown

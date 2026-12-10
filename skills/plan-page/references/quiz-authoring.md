@@ -198,6 +198,8 @@ Saving is an unchecked choice; the visitor can continue without it. Contact
 collection has a separate unchecked choice. Analytics consent is independent:
 saving while analytics is denied can create a Forms response without events.
 Neither saving nor contact collection sends results by email or enrolls marketing.
+Captured leads stay in Lexsis Forms; nothing creates or updates a Shopify
+customer.
 
 The managed service protects answer/contact values. Forms submissions reference
 attempts rather than duplicating plaintext answers. When managed capture is

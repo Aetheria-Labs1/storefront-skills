@@ -108,6 +108,19 @@ writing JS:
 - **`#hash` links** to an id not on the page are a warning, not an error, so
   you can add a link before the shared section that owns the id is synced.
 
+### When scripts run
+
+Section scripts run on load, after the islands that mount immediately have
+settled. `lifecycle.interval`, `frame` and `loop` callbacks, and the
+section's own `setInterval` and `requestAnimationFrame`, are paused while
+the section's wrapper is off screen; `setTimeout` and `lifecycle.timeout`
+are not. A popup or overlay whose wrapper sits below the fold therefore
+looks dead until the visitor scrolls to it.
+
+Put `data-lx-eager` on the root element of such a section: its script runs
+when hydration starts and its timers keep running off screen. Use it only
+for popups and overlays.
+
 ### Lifecycle API
 
 Section JS receives `section` (the root element) and `lifecycle`. Everything
@@ -123,7 +136,7 @@ registered through `lifecycle` is cleaned up with the section.
 | `observeMutations(target, cb, opts?)` | Managed `MutationObserver`, outside islands only. |
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
-| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. |
+| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |

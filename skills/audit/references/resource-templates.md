@@ -70,6 +70,10 @@ a single page, plus the sample handles used for preview.
   in `productIds`.
 - On `ReviewList`, omit `averageRating` and `totalReviews`: the star summary
   comes from that product's reviews.
+- `ReviewList` `pagination` is `"loadMore"` (default) or `"pages"`; with
+  many reviews use `"pages"`. `minRating` (1 to 5) hides lower ratings: set
+  4 when the featured sort surfaces complaints. Use either prop only when
+  `lexsis_design.island_schema` lists it.
 - Most products have few or no reviews. What they show instead is a page
   setting, not an island prop, so the merchant can change it in the app
   (Page templates, "When a product has no reviews"). Never hardcode
