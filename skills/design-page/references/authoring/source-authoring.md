@@ -123,7 +123,7 @@ registered through `lifecycle` is cleaned up with the section.
 | `observeMutations(target, cb, opts?)` | Managed `MutationObserver`, outside islands only. |
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
-| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. |
+| `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |

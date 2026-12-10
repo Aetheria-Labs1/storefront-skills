@@ -40,6 +40,14 @@ Columns:
 - **Status**: `verified`, `pending` (may not render), `dropped` (with reason
   in the row).
 
+## Brand ad videos
+
+A claim the brand makes in its own ad video is an accepted proof source.
+Source: the brand's ad. Evidence: the video URL or file plus the timestamp
+where the claim is said or shown, with the wording copied exactly. Status may
+be `verified` on that citation. The Never column below still applies to the
+claim's kind.
+
 ## Verification required per kind
 
 | Kind | Minimum evidence before `verified` | Never |

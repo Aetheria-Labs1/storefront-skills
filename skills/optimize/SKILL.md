@@ -11,6 +11,23 @@ blocks a new page gets (final copy, an asset decision per section, a claim
 gate, a work queue), wait for approval, then apply the approved changes to the
 persisted source and review the hosted draft. Never publish.
 
+## Section script rules
+
+Compile fails on any of these. Full list and the lifecycle API:
+`references/authoring/source-authoring.md`.
+
+- Reach elements through `section` or `lifecycle.query`. Never
+  `document.querySelector`, `getElementById` or another global lookup.
+- Set text with `textContent` or build nodes. No dynamic `innerHTML =`.
+- No `window.location`, raw `fetch` or XHR, `localStorage`, `sessionStorage`,
+  `document.cookie`, `eval`, `import()` or `postMessage`. Use
+  `lifecycle.navigate`, `lifecycle.fetch` and `lifecycle.store`.
+- No `new MutationObserver` and no `.click()` on controls. Use
+  `lifecycle.observeMutations` and island events; run timers through
+  `lifecycle.timeout`, `interval` and `frame`.
+- A script is a plain function body: no `import` or `export`. Every
+  `<button>` needs a click listener in its own section.
+
 ## References
 
 | Reference | Read when |

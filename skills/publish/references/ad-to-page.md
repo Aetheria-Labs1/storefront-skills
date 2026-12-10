@@ -8,11 +8,15 @@ page contract owns anatomy.
 
 1. Resolve the bound workspace, store and product. Read the exact campaign
    message and creative supplied by the merchant. For video, inspect the real
-   source and select the frame the page must echo. Reconcile the audience with
-   the selected `persona.md` entry.
+   source and select the frame the page must echo. Check congruency against
+   the ad's audio transcript as well as its frames: spoken claims, offer and
+   product names count. If no transcript can be produced, say so; frames
+   alone are not a full check. Reconcile the audience with the selected
+   `persona.md` entry.
 2. Record the product/variant, hook, claimed outcome, awareness, scene, offer,
    CTA and destination. Separate verified product claims from ad language
-   that still needs evidence.
+   that still needs evidence. List the mismatches between page and ad for
+   each ad separately (headline, offer, price, product, claim, visual).
 3. Choose the page type through `references/page-types/_index.md`. Consult
    the matching traffic reference for entry context, not a second recipe.
 4. Execute `references/workflows/_how-to-read.md`, retaining the visual and

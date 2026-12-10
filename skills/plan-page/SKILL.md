@@ -92,6 +92,17 @@ occasion, certification, shipping, returns, and claim facts from authoritative
 sources when they are not available through Lexsis. Merchant-controlled
 conflicts return to the user.
 
+Before writing that a product or store has no reviews, query per product:
+`lexsis_catalog.reviews_status` (connected source and `unique_review_count`),
+`lexsis_catalog.reviews` with each selected `product_id`, and
+`lexsis_catalog.reviews_search` for the page's themes (fall back to `reviews`
+when `index_status` is `indexing` or `unavailable`). One empty lookup does
+not mean no reviews are connected.
+
+A claim the brand makes in its own ad video is accepted proof. Cite the video
+URL or file and the timestamp in the plan's proof ledger, with the wording
+copied exactly.
+
 For a supplied campaign message or creative, extract its promise, nouns, CTA,
 tone, claims, and visual cues from the material the user supplied. Do not
 invent a campaign context.

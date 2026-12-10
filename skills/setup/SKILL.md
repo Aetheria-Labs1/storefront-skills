@@ -117,6 +117,7 @@ When material context remains unclear:
 - For private merchant decisions, conflicting positioning, unsupported claims,
   and missing facts that would change later page strategy, ask the user.
 - For every saved fact, retain the source URL or source action and the access/refresh date.
+- Cross-check legal and manufacturer facts (legal entity, manufacturer, address, licence numbers, country of origin) against the live product pages, not only the footer. Record a conflict as an open question.
 - If a fact cannot be verified, record the item as an open question.
 
 ### 3. Write store files
