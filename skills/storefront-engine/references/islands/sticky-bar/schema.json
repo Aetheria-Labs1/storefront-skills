@@ -88,10 +88,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false,

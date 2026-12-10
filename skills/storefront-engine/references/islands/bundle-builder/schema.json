@@ -20,7 +20,7 @@
   ],
   "anti_patterns": [
     "Using without an effective Cart V2 profile: cart mutation can succeed without visible drawer feedback",
-    "Using without a discount: reduces incentive; bundle builders work best with visible savings",
+    "Showing bundleDiscount without promotionRef: the displayed savings are not enforced by Shopify",
     "Mixing incompatible products: bundle should make logical sense (e.g., phone + case + charger, not random items)",
     "Using layout:\"stacked\" with 5+ recommendations: becomes very tall; use horizontal layout or limit items"
   ],
@@ -116,6 +116,10 @@
       "required": false
     },
     "locale": {
+      "type": "string",
+      "required": false
+    },
+    "promotionRef": {
       "type": "string",
       "required": false
     }

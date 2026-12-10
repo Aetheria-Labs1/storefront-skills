@@ -30,8 +30,9 @@
       "type": "enum",
       "values": [
         "drawer-right",
-        "drawer-left",
         "bottom-sheet",
+        "headless",
+        "drawer-left",
         "modal",
         "fullscreen",
         "dropdown"
@@ -43,7 +44,73 @@
       "type": "object",
       "shape": {
         "mobile": "?string",
-        "tablet": "?string"
+        "tablet": "?string",
+        "desktop": "?string"
+      },
+      "required": false
+    },
+    "responsiveDesign": {
+      "type": "object",
+      "shape": {
+        "mobile": "?unknown",
+        "tablet": "?unknown",
+        "desktop": "?unknown"
+      },
+      "required": false
+    },
+    "sheet": {
+      "type": "object",
+      "shape": {
+        "sheet_height": "?string",
+        "top_gap": "?string",
+        "snap_points": "?array<number>",
+        "swipe_to_close": "?boolean",
+        "grab_handle": "?'hide' | 'show'",
+        "grab_handle_colour": "?string",
+        "corner_radius": "?string"
+      },
+      "required": false
+    },
+    "panel": {
+      "type": "object",
+      "shape": {
+        "width": "?string",
+        "max_width": "?string",
+        "background": "?string",
+        "shadow": "?'none' | 'soft' | 'raised'",
+        "border": "?string"
+      },
+      "required": false
+    },
+    "overlayDesign": {
+      "type": "object",
+      "shape": {
+        "colour": "?string",
+        "opacity": "?number",
+        "backdrop_blur": "?number"
+      },
+      "required": false
+    },
+    "motion": {
+      "type": "object",
+      "shape": {
+        "open": "?'none' | 'fade' | 'slide-right' | 'slide-left' | 'slide-up' | 'slide-down' | 'scale'",
+        "close": "?'none' | 'fade' | 'slide-right' | 'slide-left' | 'slide-up' | 'slide-down' | 'scale'",
+        "duration_ms": "?number",
+        "easing": "?'linear' | 'easeIn' | 'easeOut' | 'easeInOut'",
+        "respect_reduced_motion": "?boolean"
+      },
+      "required": false
+    },
+    "behaviour": {
+      "type": "object",
+      "shape": {
+        "close_on_overlay_click": "?boolean",
+        "close_on_escape": "?boolean",
+        "lock_body_scroll": "?boolean",
+        "focus_trap": "?boolean",
+        "return_focus": "?boolean",
+        "initial_focus": "?string"
       },
       "required": false
     },
@@ -76,10 +143,16 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "slide",
+            "fade"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false,
@@ -165,14 +238,18 @@
     "--lx-cart-panel-width",
     "--lx-surface-alt",
     "--lx-text-color",
-    "--lx-text-muted"
+    "--lx-text-muted",
+    "--lx-z-cart",
+    "--lx-z-modal"
   ],
   "parts": [
+    "above-title",
     "body",
     "close",
     "committed-content",
     "content",
     "drag-handle",
+    "floating-above",
     "footer",
     "header",
     "header-content",
@@ -182,7 +259,13 @@
     "overlay",
     "panel",
     "portal",
-    "scroll-region"
+    "scroll-region",
+    "sheet-backdrop",
+    "sheet-body",
+    "sheet-close",
+    "sheet-drag-handle",
+    "sheet-layer",
+    "sheet-panel"
   ],
   "authoring": {
     "format": "source-html",

@@ -45,7 +45,7 @@
               "srcSet": "?string",
               "srcSetWebp": "?string",
               "sizes": "?string",
-              "fit": "?'cover' | 'contain'",
+              "fit": "?'contain' | 'cover'",
               "objectPosition": "?string"
             }
           },
@@ -62,8 +62,8 @@
               "preview": "?object",
               "captionsUrl": "?string",
               "assetId": "?string",
-              "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'",
-              "fit": "?'cover' | 'contain'",
+              "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'",
+              "fit": "?'contain' | 'cover'",
               "objectPosition": "?string"
             }
           },
@@ -82,14 +82,14 @@
               "srcSet": "?string",
               "srcSetWebp": "?string",
               "sizes": "?string",
-              "fit": "?'cover' | 'contain'",
-              "objectFit": "?'cover' | 'contain'",
+              "fit": "?'contain' | 'cover'",
+              "objectFit": "?'contain' | 'cover'",
               "objectPosition": "?string",
               "sources": "?array<{}>",
               "preview": "?object",
               "captionsUrl": "?string",
               "assetId": "?string",
-              "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'"
+              "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'"
             }
           }
         ]
@@ -113,14 +113,14 @@
           "srcSet": "?string",
           "srcSetWebp": "?string",
           "sizes": "?string",
-          "fit": "?'cover' | 'contain'",
-          "objectFit": "?'cover' | 'contain'",
+          "fit": "?'contain' | 'cover'",
+          "objectFit": "?'contain' | 'cover'",
           "objectPosition": "?string",
           "sources": "?array<{type: ?'application/x-mpegURL' | 'application/vnd.apple.mpegurl' | 'application/dash+xml' | 'video/mp4' | 'video/webm' | 'video/ogg', url: string, width: ?number, height: ?number, bitrate: ?number}>",
           "preview": "?{url: string, type: 'video/mp4' | 'image/gif' | 'image/webp', poster: ?string}",
           "captionsUrl": "?string",
           "assetId": "?string",
-          "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'"
+          "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'"
         }
       },
       "shape": {
@@ -136,14 +136,14 @@
         "srcSet": "?string",
         "srcSetWebp": "?string",
         "sizes": "?string",
-        "fit": "?'cover' | 'contain'",
-        "objectFit": "?'cover' | 'contain'",
+        "fit": "?'contain' | 'cover'",
+        "objectFit": "?'contain' | 'cover'",
         "objectPosition": "?string",
         "sources": "?array<{type: ?'application/x-mpegURL' | 'application/vnd.apple.mpegurl' | 'application/dash+xml' | 'video/mp4' | 'video/webm' | 'video/ogg', url: string, width: ?number, height: ?number, bitrate: ?number}>",
         "preview": "?{url: string, type: 'video/mp4' | 'image/gif' | 'image/webp', poster: ?string}",
         "captionsUrl": "?string",
         "assetId": "?string",
-        "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'"
+        "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'"
       },
       "required": false,
       "deprecated": true,
@@ -231,8 +231,8 @@
     "variantMediaMode": {
       "type": "enum",
       "values": [
-        "focus",
         "filter",
+        "focus",
         "replace"
       ],
       "required": false,
@@ -246,17 +246,17 @@
       "type": "enum",
       "values": [
         "left",
-        "right",
+        "top",
         "bottom",
-        "top"
+        "right"
       ],
       "required": false
     },
     "objectFit": {
       "type": "enum",
       "values": [
-        "cover",
-        "contain"
+        "contain",
+        "cover"
       ],
       "required": false,
       "default": "cover"

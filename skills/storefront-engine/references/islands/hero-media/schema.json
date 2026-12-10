@@ -124,8 +124,8 @@
     "objectFit": {
       "type": "enum",
       "values": [
-        "cover",
-        "contain"
+        "contain",
+        "cover"
       ],
       "required": false,
       "default": "cover"

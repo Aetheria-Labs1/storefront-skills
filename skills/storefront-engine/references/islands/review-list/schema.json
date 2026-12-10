@@ -14,8 +14,10 @@
     "StickyBar"
   ],
   "anti_patterns": [
+    "Writing reviews, reviewer names, ratings, demographics or helpful counts yourself (Shopify App Store 1.1.4: never invent social proof; a static reviews[] is only for reviews copied word for word from the store's review data)",
     "Using both reviews[] and reviewsEndpoint (reviews[] takes priority; pick one mode)",
-    "Setting pageSize > 20 (too many DOM nodes; keep 5-10 for initial load)",
+    "Setting pageSize > 20 (the reviews API rejects a limit above 20; keep 5-10)",
+    "Leaving a large fetched list without pagination:\"pages\" (fetch mode shows one page and no control otherwise)",
     "Passing reviews without id field when helpfulEndpoint is set (votes need review identity)",
     "Using variant=\"stamped\" without demographics data (sidebar renders empty; use \"minimal\" instead)",
     "Writing reviewsEndpoint with a placeholder page id — omit it, the page supplies the endpoint at runtime",
@@ -129,13 +131,16 @@
       "type": "union",
       "anyOf": [
         {
+          "type": "enum",
+          "values": [
+            "$resource"
+          ]
+        },
+        {
           "type": "array",
           "items": {
             "type": "string"
           }
-        },
-        {
-          "type": "string"
         }
       ],
       "required": false
@@ -163,6 +168,19 @@
     },
     "fallbackScope": {
       "type": "string",
+      "required": false
+    },
+    "pagination": {
+      "type": "enum",
+      "values": [
+        "loadMore",
+        "pages"
+      ],
+      "required": false,
+      "default": "loadMore"
+    },
+    "minRating": {
+      "type": "number",
       "required": false
     }
   },
@@ -244,6 +262,10 @@
     "filters",
     "header",
     "load-more",
+    "page-next",
+    "page-prev",
+    "page-status",
+    "pagination",
     "review-list",
     "root",
     "sort",

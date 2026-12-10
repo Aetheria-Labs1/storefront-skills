@@ -112,8 +112,14 @@
     "--lx-text-muted"
   ],
   "parts": [
+    "line",
+    "line-label",
+    "line-value",
     "root",
-    "subtotal-hint"
+    "subtotal",
+    "subtotal-hint",
+    "subtotal-label",
+    "subtotal-value"
   ],
   "authoring": {
     "format": "source-html",

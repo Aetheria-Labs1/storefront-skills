@@ -1,0 +1,182 @@
+{
+  "contract_version": 2,
+  "name": "FormCapture",
+  "category": "engagement",
+  "capabilities": [],
+  "usage_hint": "Renders any merchant form from the Forms dashboard by formKey (phone, name, select, consent, etc.), validates it, and posts to the capture backend with field-level inline errors.",
+  "when_to_use": "For phone/SMS capture, multi-field lead forms, waitlists that need more than an email, surveys with select/radio answers, or any form the merchant created in Storefront Forms. Works inline or nested in a Modal island for pop-ups.",
+  "when_not_to_use": "For a single email newsletter field (use EmailCapture). For checkout or account data (Shopify handles that). For fully bespoke markup/behaviour, use section JS lifecycle.forms.submit instead.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "Modal (pop-up/exit-intent)",
+    "EmailCapture (separate placements)",
+    "Footer sections",
+    "HeroMinimal"
+  ],
+  "anti_patterns": [
+    "Inventing a formKey that does not exist in Storefront Forms (renders nothing on the live page; create the form first)",
+    "Overriding fields with keys that differ from the form schema (the server rejects or drops unknown keys)",
+    "Hiding the consent checkbox with CSS when the form has consent_text (submissions fail with consent_required)",
+    "Using inside a Modal without showOnce:true (re-prompts on every page load)",
+    "Long forms in a sm/md Modal (keep pop-ups to 1-3 fields; use an inline section for longer forms)"
+  ],
+  "props": {
+    "formKey": {
+      "type": "string",
+      "required": true
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "key": "string",
+          "type": "string",
+          "label": "string",
+          "required": "?boolean",
+          "placeholder": "?unknown | string",
+          "options": "?unknown | array<string>",
+          "default_country": "?unknown | string"
+        }
+      },
+      "shape": {
+        "key": "string",
+        "type": "string",
+        "label": "string",
+        "required": "?boolean",
+        "placeholder": "?unknown | string",
+        "options": "?unknown | array<string>",
+        "default_country": "?unknown | string"
+      },
+      "required": false
+    },
+    "heading": {
+      "type": "string",
+      "required": false
+    },
+    "description": {
+      "type": "string",
+      "required": false
+    },
+    "submitLabel": {
+      "type": "string",
+      "required": false,
+      "default": "Submit"
+    },
+    "successMessage": {
+      "type": "string",
+      "required": false,
+      "default": "Thanks! We got your details."
+    },
+    "consentText": {
+      "type": "string",
+      "required": false
+    },
+    "layout": {
+      "type": "enum",
+      "values": [
+        "stacked",
+        "inline"
+      ],
+      "required": false,
+      "default": "stacked"
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "default",
+        "compact",
+        "minimal"
+      ],
+      "required": false,
+      "default": "default"
+    },
+    "fieldOverrides": {
+      "type": "object",
+      "shape": {},
+      "required": false,
+      "default": "{}"
+    },
+    "messages": {
+      "type": "object",
+      "shape": {
+        "required": "?string",
+        "invalid_email": "?string",
+        "invalid_phone": "?string",
+        "invalid_number": "?string",
+        "invalid_option": "?string",
+        "invalid_checkbox": "?string",
+        "too_long": "?string",
+        "consent_required": "?string",
+        "unknown_form": "?string",
+        "form_archived": "?string",
+        "rate_limited": "?string",
+        "network_error": "?string",
+        "submit_failed": "?string"
+      },
+      "required": false,
+      "default": "{}"
+    },
+    "resetOnSuccess": {
+      "type": "boolean",
+      "required": false,
+      "default": "false"
+    }
+  },
+  "variants": [
+    "default",
+    "compact",
+    "minimal"
+  ],
+  "css_vars": [
+    "--lx-accent-color",
+    "--lx-accent-contrast",
+    "--lx-border-color",
+    "--lx-error-color",
+    "--lx-font-heading",
+    "--lx-form-gap",
+    "--lx-heading-color",
+    "--lx-input-bg",
+    "--lx-input-border",
+    "--lx-input-color",
+    "--lx-input-radius",
+    "--lx-label-color",
+    "--lx-submit-bg",
+    "--lx-submit-color",
+    "--lx-submit-radius",
+    "--lx-success-color",
+    "--lx-success-text",
+    "--lx-surface-alt",
+    "--lx-text-color",
+    "--lx-text-muted"
+  ],
+  "parts": [
+    "consent",
+    "description",
+    "error",
+    "field",
+    "form",
+    "heading",
+    "input",
+    "label",
+    "root",
+    "skeleton",
+    "status",
+    "submit",
+    "success"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

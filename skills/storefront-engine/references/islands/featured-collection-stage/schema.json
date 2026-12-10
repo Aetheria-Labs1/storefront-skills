@@ -67,7 +67,8 @@
           "media": "?array<object | object>",
           "options": "?array<object | object>",
           "variants": "?array<object | object>",
-          "variantId": "?string"
+          "variantId": "?string",
+          "requiresSellingPlan": "?boolean"
         }
       },
       "shape": {
@@ -87,7 +88,8 @@
         "media": "?array<object | object>",
         "options": "?array<object | object>",
         "variants": "?array<object | object>",
-        "variantId": "?string"
+        "variantId": "?string",
+        "requiresSellingPlan": "?boolean"
       },
       "required": false
     },
@@ -199,7 +201,7 @@
             "label": "?string",
             "triggerContent": "?string",
             "openCartOnAdd": "?boolean",
-            "picker": "?{desktop: ?'drawer-right', mobile: ?'bottom-sheet', title: ?string, closeOnAdd: ?boolean}"
+            "picker": "?{desktop: ?'drawer-right' | 'bottom-sheet', mobile: ?'bottom-sheet', title: ?string, closeOnAdd: ?boolean}"
           }
         }
       ],
@@ -220,10 +222,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false,
@@ -246,6 +253,11 @@
     "--lx-bg-color",
     "--lx-bg-surface",
     "--lx-border-color",
+    "--lx-cart-body-size",
+    "--lx-cart-control-radius",
+    "--lx-cart-font-family",
+    "--lx-cart-font-weight",
+    "--lx-cart-title-size",
     "--lx-error-color",
     "--lx-featured-active-opacity",
     "--lx-featured-active-scale",
@@ -417,6 +429,7 @@
     "--lx-shoppable-video-error-bg",
     "--lx-surface-alt",
     "--lx-text-color",
+    "--lx-text-muted",
     "--lx-video-bg",
     "--lx-video-button-bg",
     "--lx-video-button-color",
@@ -499,6 +512,7 @@
     "quick-add-product",
     "quick-add-product-copy",
     "quick-add-product-title",
+    "quick-add-purchase-options",
     "quick-add-selected-variant",
     "quick-add-sheet",
     "quick-add-status",

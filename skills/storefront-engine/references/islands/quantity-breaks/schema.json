@@ -87,8 +87,8 @@
       "type": "enum",
       "values": [
         "cards",
-        "columns",
         "list",
+        "columns",
         "pills"
       ],
       "required": false,
@@ -116,8 +116,8 @@
   },
   "variants": [
     "cards",
-    "columns",
     "list",
+    "columns",
     "pills"
   ],
   "css_vars": [

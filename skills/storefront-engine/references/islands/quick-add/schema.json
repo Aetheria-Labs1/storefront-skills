@@ -23,7 +23,8 @@
   "anti_patterns": [
     "Hardcoding a variant ID for a multi-variant product",
     "Using selector-driven custom triggers for new pages",
-    "Hiding sold-out state instead of disabling unavailable variants"
+    "Hiding sold-out state instead of disabling unavailable variants",
+    "Passing variant IDs from section JS; switch products with lx:product:select and a handle only"
   ],
   "props": {
     "product": {
@@ -46,9 +47,63 @@
         "available": "?boolean",
         "media": "?array<object | object>",
         "options": "?array<object | object>",
-        "variantId": "?string"
+        "variantId": "?string",
+        "requiresSellingPlan": "?boolean"
       },
       "required": true
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "image": "?string",
+          "variants": "?array<{id: string, title: string, price: string | object, available: ?boolean, availableForSale: ?boolean, selectedOptions: ?array<{}>, image: ?object | string | object}>",
+          "id": "?string",
+          "productId": "?string",
+          "shopifyProductId": "?string",
+          "handle": "?string",
+          "title": "?string",
+          "description": "?string",
+          "subtitle": "?string",
+          "badge": "?string",
+          "productUrl": "?string",
+          "price": "?string | {amount: string, currencyCode: string}",
+          "compareAtPrice": "?unknown | string | {amount: string, currencyCode: string}",
+          "availableForSale": "?boolean",
+          "available": "?boolean",
+          "media": "?array<object | object>",
+          "options": "?array<object | object>",
+          "variantId": "?string",
+          "requiresSellingPlan": "?boolean"
+        }
+      },
+      "shape": {
+        "image": "?string",
+        "variants": "?array<{id: string, title: string, price: string | object, available: ?boolean, availableForSale: ?boolean, selectedOptions: ?array<{}>, image: ?object | string | object}>",
+        "id": "?string",
+        "productId": "?string",
+        "shopifyProductId": "?string",
+        "handle": "?string",
+        "title": "?string",
+        "description": "?string",
+        "subtitle": "?string",
+        "badge": "?string",
+        "productUrl": "?string",
+        "price": "?string | {amount: string, currencyCode: string}",
+        "compareAtPrice": "?unknown | string | {amount: string, currencyCode: string}",
+        "availableForSale": "?boolean",
+        "available": "?boolean",
+        "media": "?array<object | object>",
+        "options": "?array<object | object>",
+        "variantId": "?string",
+        "requiresSellingPlan": "?boolean"
+      },
+      "required": false
+    },
+    "selectTarget": {
+      "type": "string",
+      "required": false
     },
     "render": {
       "type": "enum",
@@ -78,7 +133,7 @@
     "picker": {
       "type": "object",
       "shape": {
-        "desktop": "?'drawer-right'",
+        "desktop": "?'drawer-right' | 'bottom-sheet'",
         "mobile": "?'bottom-sheet'",
         "title": "?string",
         "closeOnAdd": "?boolean"
@@ -93,7 +148,7 @@
         "label": "?string",
         "triggerContent": "?string",
         "openCartOnAdd": "?boolean",
-        "picker": "?{desktop: ?'drawer-right', mobile: ?'bottom-sheet', title: ?string, closeOnAdd: ?boolean}"
+        "picker": "?{desktop: ?'drawer-right' | 'bottom-sheet', mobile: ?'bottom-sheet', title: ?string, closeOnAdd: ?boolean}"
       },
       "required": false
     },
@@ -107,10 +162,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false,
@@ -122,9 +182,16 @@
     "--lx-accent-color",
     "--lx-accent-contrast",
     "--lx-bg-color",
+    "--lx-bg-surface",
     "--lx-border-color",
+    "--lx-cart-body-size",
+    "--lx-cart-control-radius",
+    "--lx-cart-font-family",
+    "--lx-cart-font-weight",
+    "--lx-cart-title-size",
     "--lx-error-color",
     "--lx-focus-color",
+    "--lx-font-body",
     "--lx-font-heading",
     "--lx-muted-color",
     "--lx-quick-add-backdrop",
@@ -144,7 +211,8 @@
     "--lx-quick-add-z-index",
     "--lx-success-color",
     "--lx-surface-alt",
-    "--lx-text-color"
+    "--lx-text-color",
+    "--lx-text-muted"
   ],
   "parts": [
     "quick-add-backdrop",
@@ -165,6 +233,7 @@
     "quick-add-product",
     "quick-add-product-copy",
     "quick-add-product-title",
+    "quick-add-purchase-options",
     "quick-add-selected-variant",
     "quick-add-sheet",
     "quick-add-status",

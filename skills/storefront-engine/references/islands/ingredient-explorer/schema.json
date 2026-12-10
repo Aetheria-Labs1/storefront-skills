@@ -45,8 +45,8 @@
       "type": "enum",
       "values": [
         "grid",
-        "editorial",
-        "list"
+        "list",
+        "editorial"
       ],
       "required": false,
       "default": "grid"
@@ -69,8 +69,8 @@
   },
   "variants": [
     "grid",
-    "editorial",
-    "list"
+    "list",
+    "editorial"
   ],
   "css_vars": [
     "--lx-accent-color",
