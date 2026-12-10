@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.22.0; 13 skills; 57 active islands -->
+     storefront-skills v9.23.0; 13 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -7240,13 +7240,13 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_catalog` | `lexsis_catalog.list`, `lexsis_catalog.get`, `lexsis_catalog.reviews_status`, `lexsis_catalog.reviews`, `lexsis_catalog.reviews_search`, `lexsis_catalog.review_collections`, `lexsis_catalog.review_collection_items` |
 | `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback` |
 | `lexsis_build` | `lexsis_build.get`, `lexsis_build.commit`, `lexsis_build.patch`, `lexsis_build.diff`, `lexsis_build.push_token` |
-| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
+| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.form_schema_create`, `lexsis_drafts.form_schema_update`, `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` (forms: `authoring/source-authoring.md`), `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
 | `lexsis_page_create` | `lexsis_page_create.create` |
-| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate` |
+| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval) |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
-| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
-| `lexsis_capture` | `lexsis_capture.form_schemas`, `lexsis_capture.submissions`, `lexsis_capture.quiz_inspect`, `lexsis_capture.quiz_responses`, `lexsis_capture.quiz_response`, `lexsis_capture.network_access` (origins section JS may call through `lifecycle.fetch`) |
+| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_interactions` (what visitors did inside custom sections that call `lifecycle.track`), `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
+| `lexsis_capture` | `lexsis_capture.form_schemas`, `lexsis_capture.form_schema_get`, `lexsis_capture.submissions`, `lexsis_capture.submission_get`, `lexsis_capture.quiz_inspect`, `lexsis_capture.quiz_responses`, `lexsis_capture.quiz_response`, `lexsis_capture.network_access` (origins section JS may call through `lifecycle.fetch`) |
 | `lexsis_cart` | `lexsis_cart.get`, `lexsis_cart.capabilities`, `lexsis_cart.promotions`, `lexsis_cart.preview` |
 | `lexsis_support` | `lexsis_support.search_docs` |
 
@@ -7666,9 +7666,48 @@ registered through `lifecycle` is cleaned up with the section.
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
 | `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
+| `track(action, props?)` | Report a moment in this section to analytics. `action` is lowercase snake_case; `opened`, `started`, `progressed`, `completed`, `outcome`, `claimed`, `dismissed` and `error` get ready-made rates. `props` takes ids and numbers only: `step` (0 to 999), `outcome`, `value`, `label`, `kind`. No free text and no personal data. Capped at 200 calls per section per page view. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |
+
+### Forms
+
+A section submits to a form by its `form_key`. Find one with
+`lexsis_capture.form_schemas`, or read it in full with
+`lexsis_capture.form_schema_get`. When no form fits, create one; agree the
+fields and the consent wording with the user first.
+
+| Action | Use |
+|---|---|
+| `lexsis_drafts.form_schema_create` | Needs `store_id`, `name`, `form_key`, `fields`. `form_key` is lowercase snake_case, unique per store and permanent. |
+| `lexsis_drafts.form_schema_update` | Pass `expected_updated_at` from `form_schema_get`. `fields` and `settings` replace the stored value whole, so send the complete list. |
+| `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` | Turn a form off and on again. Entries are kept. A page that still submits to an archived form gets `form_archived`. |
+| `lexsis_capture.submissions`, `lexsis_capture.submission_get` | Read entries. Personal values are redacted. `submission_get` reports each forward delivery in `metadata.forwards`. |
+| `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` | Permanent. Ask the user first, every time. |
+
+Rules:
+
+- Field types are `email`, `phone`, `text`, `textarea`, `number`, `select`,
+  `radio`, `checkbox` and `date`. A form takes 1 to 30 fields with unique
+  snake_case keys. `select` and `radio` need at least two `options`.
+- There is no consent field type. Set `settings.consent_text`: the form then
+  shows a required consent checkbox and `forms.submit` needs `consent: true`.
+- A `phone` field accepts a 10-digit Indian number or E.164. Set
+  `default_country` (ISO-2) for another region.
+- `settings.forward_to` sends each accepted entry to a proxied connection.
+  The connection must already exist in `lexsis_capture.network_access`; only
+  the merchant can add one.
+- `STALE_SCHEMA` on update means the form changed: read it again and retry.
+- `BREAKING_CHANGE` on update means a removed or retyped field already holds
+  entries. Tell the user which keys are affected, then retry with
+  `confirm_breaking: true`.
+- Delete returns `NOT_ARCHIVED` or `HAS_ENTRIES` (with the count) unless the
+  form is archived and empty. Tell the user what will be lost, then retry with
+  `confirm_delete_entries: true`. Prefer archive when the user only wants the
+  form off.
+- The built-in forms `email_capture`, `notify_me` and `newsletter` cannot be
+  archived or deleted.
 
 ## Working examples
 
