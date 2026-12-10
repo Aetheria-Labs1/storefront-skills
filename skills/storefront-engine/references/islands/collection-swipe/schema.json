@@ -18,7 +18,7 @@
       }
     }
   ],
-  "usage_hint": "Mobile-only swipe deck for a live Shopify collection. One card at a time; swipe right (or tap the bag button) to add to bag, swipe left to pass, tap the left or right side of the photo to step through images. Renders and fetches nothing at 768px and wider.",
+  "usage_hint": "Mobile-only swipe deck for a live Shopify collection. One card at a time; swipe right (or tap the bag button) to add to bag, swipe left to pass, tap the left or right side of the photo to step through images. Shows a one-time swipe tutorial per session (tutorial=false to turn off; style via the tutorial part). Renders and fetches nothing at 768px and wider.",
   "when_to_use": "Use on collection pages as the mobile view, in the same section as a CollectionGrid that has hideOnMobile set, so desktop gets the full grid and mobile gets the deck.",
   "when_not_to_use": "Not as the only collection view (desktop would show nothing) and not for a handful of hand-picked products.",
   "defaultHydrate": "visible",
@@ -130,6 +130,15 @@
       "required": false,
       "default": "You have seen every piece."
     },
+    "tutorial": {
+      "type": "boolean",
+      "required": false,
+      "default": "true"
+    },
+    "tutorialText": {
+      "type": "string",
+      "required": false
+    },
     "__originalHtml": {
       "type": "string",
       "required": false
@@ -179,6 +188,9 @@
     "--lx-swipe-like-fg",
     "--lx-swipe-media-radius",
     "--lx-swipe-skip-color",
+    "--lx-swipe-tutorial-bg",
+    "--lx-swipe-tutorial-fg",
+    "--lx-swipe-tutorial-radius",
     "--lx-swipe-width",
     "--lx-text-color",
     "--lx-text-muted"
@@ -235,9 +247,13 @@
     "root",
     "skip",
     "sort",
+    "stage",
     "stamp-like",
     "stamp-skip",
     "toolbar",
+    "tutorial",
+    "tutorial-dismiss",
+    "tutorial-hand",
     "undo"
   ],
   "authoring": {

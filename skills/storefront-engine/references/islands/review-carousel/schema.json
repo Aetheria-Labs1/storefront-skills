@@ -3,8 +3,8 @@
   "name": "ReviewCarousel",
   "category": "social_proof",
   "capabilities": [],
-  "usage_hint": "Rotating customer review showcase with star ratings, typically placed below product info or before FAQ on PDPs. Supports static reviews array or runtime fetch from our reviews API.",
-  "when_to_use": "When you have 3+ customer reviews to display and want to build trust through social proof. Supports two modes: static reviews array (baked in) or fetch mode (reviewsEndpoint + productIds for live data from our API).",
+  "usage_hint": "Rotating customer review showcase with star ratings, typically placed below product info or before FAQ on PDPs. Loads the store's real reviews from our reviews API.",
+  "when_to_use": "When the store has 3+ real customer reviews to show. Use fetch mode: productIds \"$resource\" on a product template, a collectionId, or reviewsEndpoint. A static reviews array is only for reviews copied word for word from the store's review data or the merchant's brief.",
   "when_not_to_use": "For single reviews (just show the review card directly). For real-time streaming review feeds (this fetches a batch, not a live stream).",
   "defaultHydrate": "visible",
   "combine_with": [
@@ -16,7 +16,8 @@
     "Passing more than 12 reviews in static mode (carousel becomes too long; pre-filter to top reviews by rating/helpfulness)",
     "Using minimal variant with long review bodies (text doesn't truncate well; use grid or default instead)",
     "Setting interval below 3000ms (users can't read reviews; keep it ≥4000ms)",
-    "Mixing verified and unverified reviews without the verified flag (damages trust; always mark verified purchases)",
+    "Writing reviews, reviewer names, ratings or verified flags yourself (Shopify App Store 1.1.4: never invent social proof; with no real reviews, leave the island out)",
+    "Setting verified:true on a review the store's review data does not mark as verified",
     "Using both reviews[] and reviewsEndpoint (reviews[] takes priority; pick one mode)",
     "Writing reviewsEndpoint with a placeholder page id — omit it, the page supplies the endpoint at runtime"
   ],
@@ -60,13 +61,16 @@
       "type": "union",
       "anyOf": [
         {
+          "type": "enum",
+          "values": [
+            "$resource"
+          ]
+        },
+        {
           "type": "array",
           "items": {
             "type": "string"
           }
-        },
-        {
-          "type": "string"
         }
       ],
       "required": false

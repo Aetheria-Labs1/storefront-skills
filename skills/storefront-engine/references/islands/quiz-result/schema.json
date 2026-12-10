@@ -46,7 +46,8 @@
     "--lx-quiz-card-padding",
     "--lx-quiz-card-radius",
     "--lx-quiz-radius",
-    "--lx-quiz-result-card-bg"
+    "--lx-quiz-result-card-bg",
+    "--lx-quiz-skeleton"
   ],
   "parts": [
     "add-button",
@@ -66,9 +67,11 @@
     "result-product-body",
     "result-product-image",
     "result-product-link",
+    "result-product-skeleton",
     "result-product-title",
     "result-product-title-link",
     "result-products",
+    "result-products-loading",
     "result-reason",
     "result-title",
     "success",

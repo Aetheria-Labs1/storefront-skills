@@ -13,8 +13,8 @@
       "name": "cart:open"
     }
   ],
-  "usage_hint": "Build-your-own-box selector with exact item limits, repeat quantities, live pricing, and Shopify bundle-transform confirmation.",
-  "when_to_use": "Use for mix-and-match boxes where shoppers choose products or flavors and receive an enforced bundle price.",
+  "usage_hint": "Build-your-own-box selector with exact item limits, repeat quantities, live pricing, and Shopify bundle-transform confirmation. Omit \"bundle\" for a tiered \"pick any N\" picker: toggle cards, tier ladder, live savings and next-tier nudge; selected variants are added as plain cart lines in one batch and Shopify automatic discounts (linked via promotionRef) enforce the price.",
+  "when_to_use": "Use for mix-and-match boxes where shoppers choose products or flavors and receive an enforced bundle price, or (without bundle) for \"any 2 for X, all 3 for Y\" tiered offers backed by Shopify automatic discounts.",
   "when_not_to_use": "Use BundleBuilder for a fixed frequently-bought-together offer without slot rules.",
   "defaultHydrate": "immediate",
   "combine_with": [
@@ -26,7 +26,9 @@
   "anti_patterns": [
     "Publishing a discounted bundle without a configured Shopify Cart Transform",
     "Mixing currencies in one bundle",
-    "Allowing unavailable variants to fill required slots"
+    "Allowing unavailable variants to fill required slots",
+    "Omitting bundle and showing discounted tiers without promotionRef: the displayed price is not enforced by Shopify",
+    "Combining stickyBar with a StickyBar island on the same page: two fixed bottom bars overlap"
   ],
   "props": {
     "productIds": {
@@ -51,7 +53,32 @@
         "parentVariantId": "string",
         "title": "?string"
       },
-      "required": true
+      "required": false
+    },
+    "promotionRef": {
+      "type": "object",
+      "shape": {
+        "discountIds": "?array<string>",
+        "quantityPromotionId": "?string"
+      },
+      "required": false
+    },
+    "itemNoun": {
+      "type": "object",
+      "shape": {
+        "one": "string",
+        "other": "string"
+      },
+      "required": false
+    },
+    "nudgeText": {
+      "type": "string",
+      "required": false
+    },
+    "cards": {
+      "type": "object",
+      "shape": {},
+      "required": false
     },
     "minItems": {
       "type": "number",
@@ -96,8 +123,7 @@
     },
     "allowRepeats": {
       "type": "boolean",
-      "required": false,
-      "default": "true"
+      "required": false
     },
     "showProgress": {
       "type": "boolean",
@@ -111,13 +137,49 @@
     },
     "ctaText": {
       "type": "string",
-      "required": false,
-      "default": "Add Bundle to Cart"
+      "required": false
     },
     "requireTransformConfirmation": {
       "type": "boolean",
       "required": false,
       "default": "true"
+    },
+    "animate": {
+      "type": "union",
+      "anyOf": [
+        {
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "required": false,
+      "default": "true"
+    },
+    "presets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "label": "string",
+          "ids": "array<string>"
+        }
+      },
+      "shape": {
+        "label": "string",
+        "ids": "array<string>"
+      },
+      "required": false
+    },
+    "stickyBar": {
+      "type": "boolean",
+      "required": false
     }
   },
   "variants": [
@@ -130,17 +192,31 @@
     "--lx-bg-color",
     "--lx-bg-surface",
     "--lx-border-color",
+    "--lx-bundle-duration",
+    "--lx-bundle-ease",
+    "--lx-success-color",
     "--lx-text-color",
     "--lx-text-muted"
   ],
   "parts": [
     "add",
+    "card",
+    "card-check",
+    "card-desc",
+    "card-image",
+    "card-name",
+    "card-price",
+    "card-stepper",
+    "cards",
     "clear",
     "count",
     "cta",
     "empty",
     "error",
     "instruction",
+    "nudge",
+    "preset",
+    "presets",
     "product-card",
     "product-image",
     "product-title",
@@ -148,10 +224,19 @@
     "progress",
     "quantity-badge",
     "root",
+    "savings",
+    "slot-empty",
+    "slot-filled",
     "slots",
+    "sticky-bar",
+    "sticky-cta",
+    "sticky-summary",
     "subtotal",
     "summary",
     "summary-title",
+    "tier",
+    "tier-active",
+    "tiers",
     "total",
     "variant-select"
   ],

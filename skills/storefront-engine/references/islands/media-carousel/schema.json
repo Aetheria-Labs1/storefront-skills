@@ -39,7 +39,7 @@
               "srcSet": "?string",
               "srcSetWebp": "?string",
               "sizes": "?string",
-              "fit": "?'cover' | 'contain'",
+              "fit": "?'contain' | 'cover'",
               "objectPosition": "?string"
             }
           },
@@ -56,8 +56,8 @@
               "preview": "?object",
               "captionsUrl": "?string",
               "assetId": "?string",
-              "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'",
-              "fit": "?'cover' | 'contain'",
+              "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'",
+              "fit": "?'contain' | 'cover'",
               "objectPosition": "?string"
             }
           },
@@ -76,14 +76,14 @@
               "srcSet": "?string",
               "srcSetWebp": "?string",
               "sizes": "?string",
-              "fit": "?'cover' | 'contain'",
-              "objectFit": "?'cover' | 'contain'",
+              "fit": "?'contain' | 'cover'",
+              "objectFit": "?'contain' | 'cover'",
               "objectPosition": "?string",
               "sources": "?array<{}>",
               "preview": "?object",
               "captionsUrl": "?string",
               "assetId": "?string",
-              "provider": "?'cloudflare_stream' | 'cloudflare_cdn' | 'external'"
+              "provider": "?'external' | 'cloudflare_stream' | 'cloudflare_cdn'"
             }
           }
         ]
@@ -189,8 +189,8 @@
     "fit": {
       "type": "enum",
       "values": [
-        "cover",
-        "contain"
+        "contain",
+        "cover"
       ],
       "required": false,
       "default": "cover"
@@ -217,8 +217,8 @@
     "videoPlaybackMode": {
       "type": "enum",
       "values": [
-        "hover",
         "manual",
+        "hover",
         "active",
         "always-visible"
       ],
@@ -264,10 +264,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false,

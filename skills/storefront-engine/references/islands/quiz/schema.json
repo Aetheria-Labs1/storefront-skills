@@ -13,7 +13,7 @@
       "name": "cart:open"
     }
   ],
-  "usage_hint": "General-purpose deterministic quiz and guided-interaction engine with replaceable experience, input, and result renderers.",
+  "usage_hint": "General-purpose deterministic quiz and guided-interaction engine with replaceable experience, input, and result renderers. A result may set productSource {collection, filters:{priceMin,priceMax,productType,tag}, sort, limit<=8} (answer templates like \"{{budget}}\" allowed) to pull in-stock collection products at result time, ahead of hand-picked products. With behavior.showIntro:false a returning shopper sees a resume-only panel titled content.resumeTitle (default \"Pick up where you left off?\").",
   "when_to_use": "For product finders, profile quizzes, calculators, guided selling, assessments, recommendation journeys, or campaign interactions that need branching, scoring, product resolution, or Cart V2 handoff.",
   "when_not_to_use": "For a single static question, arbitrary runtime code, random reward allocation, coupon minting, medical diagnosis, or direct Shopify/ESP calls.",
   "defaultHydrate": "immediate",
@@ -46,6 +46,7 @@
         "description": "?string",
         "startLabel": "?string",
         "resumeLabel": "?string",
+        "resumeTitle": "?string",
         "restartLabel": "?string",
         "showRestart": "?boolean",
         "cardAction": "?'view' | 'add' | 'both'",
@@ -149,6 +150,7 @@
           "image": "?string",
           "badges": "?array<string>",
           "products": "?array<{productKey: string, quantity: ?number, reason: ?string, required: ?boolean}>",
+          "productSource": "?{collection: string, filters: ?object, sort: ?'manual' | 'best-selling' | 'title-ascending' | 'title-descending' | 'price-ascending' | 'price-descending' | 'created-ascending' | 'created-descending', limit: ?number}",
           "actions": "?array<{type: 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward' | 'offer', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
         }
       },
@@ -160,6 +162,7 @@
         "image": "?string",
         "badges": "?array<string>",
         "products": "?array<{productKey: string, quantity: ?number, reason: ?string, required: ?boolean}>",
+        "productSource": "?{collection: string, filters: ?object, sort: ?'manual' | 'best-selling' | 'title-ascending' | 'title-descending' | 'price-ascending' | 'price-descending' | 'created-ascending' | 'created-descending', limit: ?number}",
         "actions": "?array<{type: 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward' | 'offer', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
       },
       "required": true
@@ -227,6 +230,10 @@
       "items": {
         "type": "string"
       },
+      "required": false
+    },
+    "__productsPending": {
+      "type": "boolean",
       "required": false
     }
   },

@@ -134,10 +134,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false
@@ -154,6 +159,11 @@
     "--lx-bg-color",
     "--lx-bg-surface",
     "--lx-border-color",
+    "--lx-cart-body-size",
+    "--lx-cart-control-radius",
+    "--lx-cart-font-family",
+    "--lx-cart-font-weight",
+    "--lx-cart-title-size",
     "--lx-error-color",
     "--lx-featured-media-arrow-bg",
     "--lx-featured-media-arrow-border",
@@ -167,6 +177,7 @@
     "--lx-featured-media-dot-size",
     "--lx-featured-media-dots-bottom",
     "--lx-focus-color",
+    "--lx-font-body",
     "--lx-font-heading",
     "--lx-media-carousel-arrow-bg",
     "--lx-media-carousel-arrow-border",
@@ -295,6 +306,7 @@
     "quick-add-product",
     "quick-add-product-copy",
     "quick-add-product-title",
+    "quick-add-purchase-options",
     "quick-add-selected-variant",
     "quick-add-sheet",
     "quick-add-status",

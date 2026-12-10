@@ -80,8 +80,8 @@
     "type": {
       "type": "enum",
       "values": [
-        "text",
         "image",
+        "text",
         "color",
         "size_grid"
       ],

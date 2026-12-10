@@ -58,8 +58,8 @@
     "loadingIndicator": {
       "type": "enum",
       "values": [
-        "spinner",
-        "none"
+        "none",
+        "spinner"
       ],
       "required": false
     },
@@ -104,10 +104,15 @@
       "type": "union",
       "anyOf": [
         {
-          "type": "boolean"
+          "type": "enum",
+          "values": [
+            "spring",
+            "smooth",
+            "none"
+          ]
         },
         {
-          "type": "string"
+          "type": "boolean"
         }
       ],
       "required": false

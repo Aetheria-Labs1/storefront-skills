@@ -40,8 +40,8 @@
     "variant": {
       "type": "enum",
       "values": [
-        "inline",
         "card",
+        "inline",
         "banner"
       ],
       "required": false,
@@ -49,8 +49,8 @@
     }
   },
   "variants": [
-    "inline",
     "card",
+    "inline",
     "banner"
   ],
   "css_vars": [
