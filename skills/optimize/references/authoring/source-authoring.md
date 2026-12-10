@@ -137,9 +137,48 @@ registered through `lifecycle` is cleaned up with the section.
 | `navigate(url)` | Navigate with the allow-list above. |
 | `cart`, `onCart(cb)` | Cart snapshot and change subscription. |
 | `forms.schema(key)`, `forms.submit(key, data, {consent})` | Forms-dashboard forms. `submit` never throws; check `ok`. Entries stay in Lexsis Forms unless the form forwards them to a Network access connection; no Shopify customer is written. |
+| `track(action, props?)` | Report a moment in this section to analytics. `action` is lowercase snake_case; `opened`, `started`, `progressed`, `completed`, `outcome`, `claimed`, `dismissed` and `error` get ready-made rates. `props` takes ids and numbers only: `step` (0 to 999), `outcome`, `value`, `label`, `kind`. No free text and no personal data. Capped at 200 calls per section per page view. |
 | `store.session`, `store.local`, `store.onChange(cb)` | Store-wide key/value storage (`local` takes `{ttlDays}`). |
 | `guard(fn)` | Wrap a callback in the section's error and CPU budget. |
 | `addCleanup(fn)`, `setVisible(bool)` | Teardown hook; reveal-state control. |
+
+### Forms
+
+A section submits to a form by its `form_key`. Find one with
+`lexsis_capture.form_schemas`, or read it in full with
+`lexsis_capture.form_schema_get`. When no form fits, create one; agree the
+fields and the consent wording with the user first.
+
+| Action | Use |
+|---|---|
+| `lexsis_drafts.form_schema_create` | Needs `store_id`, `name`, `form_key`, `fields`. `form_key` is lowercase snake_case, unique per store and permanent. |
+| `lexsis_drafts.form_schema_update` | Pass `expected_updated_at` from `form_schema_get`. `fields` and `settings` replace the stored value whole, so send the complete list. |
+| `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` | Turn a form off and on again. Entries are kept. A page that still submits to an archived form gets `form_archived`. |
+| `lexsis_capture.submissions`, `lexsis_capture.submission_get` | Read entries. Personal values are redacted. `submission_get` reports each forward delivery in `metadata.forwards`. |
+| `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` | Permanent. Ask the user first, every time. |
+
+Rules:
+
+- Field types are `email`, `phone`, `text`, `textarea`, `number`, `select`,
+  `radio`, `checkbox` and `date`. A form takes 1 to 30 fields with unique
+  snake_case keys. `select` and `radio` need at least two `options`.
+- There is no consent field type. Set `settings.consent_text`: the form then
+  shows a required consent checkbox and `forms.submit` needs `consent: true`.
+- A `phone` field accepts a 10-digit Indian number or E.164. Set
+  `default_country` (ISO-2) for another region.
+- `settings.forward_to` sends each accepted entry to a proxied connection.
+  The connection must already exist in `lexsis_capture.network_access`; only
+  the merchant can add one.
+- `STALE_SCHEMA` on update means the form changed: read it again and retry.
+- `BREAKING_CHANGE` on update means a removed or retyped field already holds
+  entries. Tell the user which keys are affected, then retry with
+  `confirm_breaking: true`.
+- Delete returns `NOT_ARCHIVED` or `HAS_ENTRIES` (with the count) unless the
+  form is archived and empty. Tell the user what will be lost, then retry with
+  `confirm_delete_entries: true`. Prefer archive when the user only wants the
+  form off.
+- The built-in forms `email_capture`, `notify_me` and `newsletter` cannot be
+  archived or deleted.
 
 ## Working examples
 
