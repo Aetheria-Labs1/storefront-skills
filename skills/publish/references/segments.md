@@ -32,8 +32,9 @@ exist only for the sections of the published version. Publish first (with
 approval), then write segments.
 
 1. Read `lexsis_pages.page_audiences_get`: current `audiences.rules`,
-   `holdout_pct`, `section_ids` (the published sections an override can
-   target) and `segment_links`. An unpublished page has no `section_ids`.
+   `holdout_pct`, `holdout_effective` and `holdout_reason`, `section_ids`
+   (the published sections an override can target), `segment_links` and
+   `default_preview_url`. An unpublished page has no `section_ids`.
 2. Define the audience with conditions. Campaign: `utm_source`, `utm_medium`,
    `utm_campaign`, `utm_content`, `utm_term` with `equals`, `starts_with` or
    `contains`. Visitor: `visitor_type` (`new` or `returning`), `visit_number`,
@@ -42,26 +43,34 @@ approval), then write segments.
    `starts_with` over listing campaigns one by one. Put the most specific
    rule first.
 3. Write the version as overrides on published sections: `replace`
-   (`section_id` and `section`), `hide` (`section_id`), or `insert_after`
-   (`section_id` and a `section` with a new unique `id`). Give every override
-   section its own `css`; the page's compiled CSS may not cover new markup.
-   Override `html` is saved as written, not compiled. Follow "Override
-   rules" below.
+   (`section_id` and `section`), `hide` (`section_id`), `insert_after`
+   (`section_id` and a `section` with a new unique `id`), or `move`
+   (`section_id` and `after_section_id`). Give every override section its
+   own `css`; the page's compiled CSS may not cover new markup. Follow
+   "Override rules" below.
 4. Keep brand identity and true product facts. Every claim, review, offer and
    asset in an override meets the same proof, offer and asset rules as the
    base page.
 5. Show the user the audience, the changed sections and the copy, and wait
    for approval. A save goes live on the next visit with no publish step.
 6. Save with `lexsis_drafts.page_audiences_set`. It replaces the whole setup:
-   send every rule to keep and the current `holdout_pct`. Check the response's
-   `unknown_section_ids`; those overrides are skipped at render.
-7. Give the user `segment_links[].url` for each segment. That link always
-   shows the segment, even when the sending tool adds its own UTMs.
+   send every rule to keep and the current `holdout_pct`. On a published
+   page an override that names a section the page does not have fails the
+   save with `error_code: INVALID_OVERRIDE`: fix each `errors[].path` using
+   `valid_section_ids` and save again. Relay every entry of the response's
+   `warnings` to the user (a `replace` that drops islands, a page that is an
+   arm of an active test).
+7. Give the user `segment_links[].url` for each segment for Klaviyo,
+   WhatsApp and SMS sends and for QA. That link puts everyone who opens it
+   in the segment, even when the sending tool adds its own UTMs; the holdout
+   still applies. For ad links give the plain page URL plus the campaign's
+   UTMs, so the rules decide who is in the segment.
 
 8. QA each segment in a fresh incognito window. A browser remembers the
-   segment it landed in (30 days, or the tab where storage consent is
-   missing) and reloads into it on every later visit without UTMs, so a
-   reused window shows the earlier segment.
+   segment it landed in for 30 days (for the tab only where storage consent
+   is missing) and reloads the plain URL into it. To see the default page in
+   such a browser, open `default_preview_url` (the page with
+   `?lx_aud=default`).
 
 ### Example: `lexsis_drafts.page_audiences_set`
 
@@ -97,7 +106,8 @@ approval), then write segments.
               "html": "<section class=\"rt-offer\"><p>Free shipping on this order.</p></section>",
               "css": ".rt-offer{padding:16px;text-align:center}"
             }
-          }
+          },
+          { "op": "move", "section_id": "faq", "after_section_id": "hero" }
         ]
       }
     ]
@@ -106,24 +116,27 @@ approval), then write segments.
 ```
 
 `value` is always a string (`"2"`, `"true"`). `match` is `all` (default) or
-`any`. `replace` keeps the target's id; `hide` takes no `section`;
+`any`. `replace` keeps the target's id; `hide` and `move` take no `section`;
 `insert_after` needs a new `section.id`, and a 422 names an id that collides
 with the page's own sections. `section.js` is optional.
 
 ### Override rules
 
-- Never `replace` a section that holds an island (BuyBox, ProductGallery,
-  QuantityBreaks, ReviewList and so on). Override `html` is not compiled, so
-  `<lx-island>` markup in it never hydrates and the island vanishes.
-- To change copy in an island section, leave the section alone and
-  `insert_after` it a hidden section (`<div hidden></div>`) whose `js` sets
-  the new text on the h1, badge or subhead with `textContent`, for example
-  `document.querySelector('[data-section-id="hero"] h1').textContent = "..."`.
-  The script runs after the page hydrates, so the original text can flash
-  first. Tell the user.
-- There is no move op. To reorder, `hide` the original and `insert_after` a
-  copy under a new `section.id` that carries its own `css`. Do not move a
-  section with JS: the moved markup loses its CSS.
+- A `replace` must keep every island of the original section (BuyBox,
+  ProductGallery, QuantityBreaks, ReviewList and so on). Write each one as
+  on the page source: `<lx-island name="...">` with its JSON `<script>`
+  child. The save compiles them, and the stored `html` comes back in
+  compiled form. An island left out is removed for that segment; the save's
+  `warnings` names it.
+- `<lx-island>` markup that does not compile fails the save with
+  `error_code: INVALID_OVERRIDE`. An override is one section and takes no
+  motion modules.
+- To reorder, use `move`: the section goes right after `after_section_id`
+  (a published section, or one an earlier `insert_after` of the same rule
+  adds) and keeps its compiled CSS. It cannot place a section first; move
+  the other sections after it instead. Never move a section with JS.
+- Do not use `move` until the user confirms the platform release that
+  contains it is live: an older server drops the whole rule.
 
 `lexsis_drafts.page_audiences_clear` removes every segment. A 409 means a
 draft, running or paused test depends on a rule the save would drop or change.
@@ -131,9 +144,11 @@ draft, running or paused test depends on a rule the save would drop or change.
 ## Holdout and results
 
 `holdout_pct` (0 to 50) shows the published page to that share of matched
-visitors so the segment's lift can be measured. It applies only on custom
-domains and only where the store has holdout enabled; do not promise it
-elsewhere.
+visitors so the segment's lift can be measured. It needs a connected custom
+domain and the store's segment holdout switched on. Read `holdout_effective`
+on `page_audiences_get` or the save response: when it is `false`, no one is
+held out; tell the user `holdout_reason` and do not report a holdout as
+running.
 
 Read `lexsis_analytics.page_segments` for each segment against its holdout:
 visitors, orders, conversion, revenue per visitor, average order and a

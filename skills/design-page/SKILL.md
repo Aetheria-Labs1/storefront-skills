@@ -25,6 +25,8 @@ Compile fails on any of these. Full list and the lifecycle API:
   `lifecycle.timeout`, `interval` and `frame`.
 - A script is a plain function body: no `import` or `export`. Every
   `<button>` needs a click listener in its own section.
+- Intervals and frames pause while the section is off screen. A popup or
+  overlay section needs `data-lx-eager` on its root element.
 
 ## Required Inputs
 

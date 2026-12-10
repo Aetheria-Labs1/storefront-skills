@@ -258,6 +258,11 @@ Call `lexsis_drafts.page_split_prepare` with step `start`. Preparing freezes
 every arm at its page's current version and renders it. It does not affect
 visitors and needs no extra approval beyond the approved plan.
 
+Step `start` can return `warnings` (an arm whose product is sold out or not
+active in Shopify; an arm page whose segment overrides the experiment link
+will not show). Stop, show each one to the user, and start the test only
+after they decide.
+
 Poll step `status` every few seconds until the run is `ready` or `failed`:
 
 - `ready`: continue to starting the test.
@@ -276,6 +281,9 @@ experiment creation or preparation as permission to route live traffic.
 
 After approval, call `lexsis_live_ops.page_split_control` with step `start`.
 Report every URL in the response with its checked state, not only the first.
+The response can carry the same `warnings` as prepare: relay each one.
+An experiment link is not live until the test is started: before that it
+shows "This test has not started yet". Do not hand it out as live.
 Starting does not publish the arm pages. A draft page can be an arm and stays
 a draft: the experiment link serves the versions frozen at prepare, and the
 page's own URL serves it only after `lexsis_live_ops.publish`.
@@ -295,7 +303,9 @@ with no winner and cannot be undone.
 
 The experiment link serves the arms frozen at prepare. After every edit to a
 page in a running or paused test, run `lexsis_live_ops.experiment_refresh`,
-or the link keeps serving the old version:
+or the link keeps serving the old version. A `lexsis_build` commit or patch
+on a page that is an arm of a running test returns `hints` naming the test
+and the refresh call: act on that hint.
 
 1. step `status`: per-arm `content_stale` and refresh progress.
 2. step `start`: re-renders every arm at its page's latest version beside the

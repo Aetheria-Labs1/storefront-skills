@@ -784,6 +784,8 @@ Compile fails on any of these. Full list and the lifecycle API:
   `lifecycle.timeout`, `interval` and `frame`.
 - A script is a plain function body: no `import` or `export`. Every
   `<button>` needs a click listener in its own section.
+- Intervals and frames pause while the section is off screen. A popup or
+  overlay section needs `data-lx-eager` on its root element.
 
 ## Required Inputs
 
@@ -1202,6 +1204,8 @@ Compile fails on any of these. Full list and the lifecycle API:
   `lifecycle.timeout`, `interval` and `frame`.
 - A script is a plain function body: no `import` or `export`. Every
   `<button>` needs a click listener in its own section.
+- Intervals and frames pause while the section is off screen. A popup or
+  overlay section needs `data-lx-eager` on its root element.
 
 ## References
 
@@ -1755,12 +1759,15 @@ occasion, certification, shipping, returns, and claim facts from authoritative
 sources when they are not available through Lexsis. Merchant-controlled
 conflicts return to the user.
 
-Before writing that a product or store has no reviews, query per product:
-`lexsis_catalog.reviews_status` (connected source and `unique_review_count`),
-`lexsis_catalog.reviews` with each selected `product_id`, and
-`lexsis_catalog.reviews_search` for the page's themes (fall back to `reviews`
-when `index_status` is `indexing` or `unavailable`). One empty lookup does
-not mean no reviews are connected.
+Before writing that a product or store has no reviews, call
+`lexsis_catalog.reviews` with `product_counts: true` (`limit: 1` is enough)
+and read `product_counts[]`: `product_id`, `product_handle`, `review_count`,
+`unique_review_count` and `average_rating` per product. Then read
+`lexsis_catalog.reviews` with each selected `product_id` (numeric id or
+GID) and `lexsis_catalog.reviews_search` for the page's themes (fall back
+to `reviews` when `index_status` is `indexing` or `unavailable`).
+`lexsis_catalog.reviews_status` reports `connected: false` for reviews
+imported by CSV even when reviews exist, so it never proves there are none.
 
 A claim the brand makes in its own ad video is accepted proof. Cite the video
 URL or file and the timestamp in the plan's proof ledger, with the wording
@@ -7629,6 +7636,19 @@ writing JS:
   it can open a pop-up that lives in another section.
 - **`#hash` links** to an id not on the page are a warning, not an error, so
   you can add a link before the shared section that owns the id is synced.
+
+### When scripts run
+
+Section scripts run on load, after the islands that mount immediately have
+settled. `lifecycle.interval`, `frame` and `loop` callbacks, and the
+section's own `setInterval` and `requestAnimationFrame`, are paused while
+the section's wrapper is off screen; `setTimeout` and `lifecycle.timeout`
+are not. A popup or overlay whose wrapper sits below the fold therefore
+looks dead until the visitor scrolls to it.
+
+Put `data-lx-eager` on the root element of such a section: its script runs
+when hydration starts and its timers keep running off screen. Use it only
+for popups and overlays.
 
 ### Lifecycle API
 
