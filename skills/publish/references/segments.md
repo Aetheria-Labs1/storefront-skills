@@ -23,26 +23,34 @@ table in `references/ab-testing.md`.
   point at an `/e/` link, build no segments for them; give each ad its
   message through an audience-scoped test or its own arm page; after a
   winner, stop the test, add segments with a holdout, then point each ad at
-  its segment's `ad_url`.
+  its segment's `ad_url` or let a campaign-level UTM rule route it.
 
 ## Which link or rule
 
-Never ask a brand to add or rewrite UTMs for Lexsis. It will not do it
-across many ads, and it breaks the brand's own attribution.
+Ads have two routes, and both are normal. Pick per segment; one page can use
+both.
 
 | Traffic | Use | The brand changes |
 |---|---|---|
-| Ads (default) | `segment_links[].ad_url`, one per segment | The ad's website URL, once. UTMs and the ad account's URL parameters stay |
+| Ads: a whole campaign or ad set (retargeting, TOF/BOF, a source) | A UTM rule with `starts_with` or `contains` | Nothing if it already sends those UTMs; otherwise it sets them once, at campaign or ad-set level |
+| Ads: per creative or per ad message | `segment_links[].ad_url` | That ad's website URL. UTMs and the ad account's URL parameters stay |
 | Klaviyo, WhatsApp, SMS, QA | `segment_links[].url` | Nothing else |
-| Ads whose campaign or ad names already follow one pattern (`rt_`, `tof_`) | A UTM rule with `starts_with` or `contains` | Nothing |
 | Not ad traffic (returning, saved cart, first-touch source) | A visitor rule | Nothing |
 
-Before proposing a UTM rule for ads, read the ad account's URL parameters
-and its campaign and ad names: through an ads connector when one is
-connected (for Meta, the `url_tags` on the creatives), otherwise ask the user
-for them. Use a UTM rule only when one existing pattern covers the ads the
-segment is for. Otherwise use `ad_url`. A UTM that appears twice on a URL is
-matched on its first value.
+Read the ad account's URL parameters and its campaign and ad names: through
+an ads connector when one is connected (for Meta, the `url_tags` on the
+creatives), otherwise ask the user. Then pick per segment. Use a UTM rule
+when the segment is campaign-level: one rule covers every ad in the campaign,
+including ads added later. Use `ad_url` when the segment belongs to one ad.
+
+Never ask a brand to rewrite UTMs ad by ad. A brand may tag a campaign or ad
+set (for example `utm_campaign=rt_...` for retargeting) when it wants a
+campaign-level segment.
+
+When `lx_aud` and UTMs are both on a URL, `lx_aud` wins on that click. A
+later visit that lands with UTMs and no `lx_aud` is a new landing, decided by
+the UTM rules. A UTM that appears twice on a URL is matched on its first
+value.
 
 State these to the user with the links:
 
@@ -70,7 +78,7 @@ approval), then write segments.
    `has_saved_cart`, `is_known`. Every segment needs at least one condition. A segment
    reached only by its link gets one that no real traffic matches:
    `utm_campaign` `equals` `lexsis-<segment id>`. A UTM rule under "Which
-   link or rule" above matches the brand's existing convention with
+   link or rule" above matches a campaign naming convention with
    `starts_with` rather than listing campaigns one by one. Put the most specific rule
    first.
 3. Write the version as overrides on published sections: `replace`
@@ -92,8 +100,8 @@ approval), then write segments.
    `warnings` to the user (a `replace` that drops islands, a page that is an
    arm of an active test).
 7. Give the user the links as a list of segment name and link:
-   `segment_links[].ad_url` for ads (paste it as the ad's website URL and
-   change nothing else) and `segment_links[].url` for Klaviyo, WhatsApp and
+   `segment_links[].ad_url` for a segment that is per ad (paste it as that
+   ad's website URL and change nothing else) and `segment_links[].url` for Klaviyo, WhatsApp and
    SMS sends and for QA. Either link puts everyone who opens it in the
    segment, whatever UTMs sit next to it; the holdout still applies.
 
