@@ -15,7 +15,9 @@ of ads, Plan Campaign routes each ad to an existing page, segment or test
 before any new page is planned. Optimize
 scores and improves an existing page with the same plan blocks. Experiments,
 carts, and quizzes are independent operations. Audit is a read-only report
-that Optimize can act on. The fourteen
+that Optimize can act on. Product Motion plans and builds the page's one
+motion moment (called from Plan and Design, or on its own for hero loops,
+ads and reels). The fifteen
 public commands remain independently invokable; explicit skips are recorded in
 the task handoff.
 Pages are written CLI first: a local folder of files sent with

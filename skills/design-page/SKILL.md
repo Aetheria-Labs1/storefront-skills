@@ -119,6 +119,13 @@ Follow `references/design-authoring.md`.
    policies only from their approved rows and refreshed live facts.
 7. Author semantic source, scoped section styles, page-wide `theme_css`,
    required scripts, head data, and schema-valid islands.
+8. When the plan carries a `## Motion brief`, build that one moment as
+   `/product-motion` route A: author the end frame as static section HTML,
+   then one `application/lexsis-motion` block following
+   `references/motion-page-recipe.md`, `references/motion-choreography.md`
+   and `references/animation-system.md`. A hero loop video named in the
+   brief binds the uploaded MP4, WebM and poster from `ASSETS_READY`. No
+   other section gets entrance motion.
 
 When the plan's scope is a product or collection template, follow
 `references/resource-templates.md`: pass `resource_type` at compile and
@@ -189,7 +196,9 @@ Follow `references/hosted-design-review.md` against the hosted draft at 390,
 - fidelity to the approved plan, asset bindings, and optional visual
   decisions;
 - responsive hierarchy, typography, spacing, media crops, accessibility,
-  motion, and absence of generic design clutter;
+  motion (the motion brief's end frame, reduced-motion state, and that no
+  frame covers a product, headline or CTA), and absence of generic design
+  clutter;
 - exact copy, proof, offer, claim, policy, and product treatment;
 - island hydration and expected interaction;
 - real variant, cart, quantity, subtotal, sold-out, navigation, header, and

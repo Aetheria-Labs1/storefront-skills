@@ -122,7 +122,7 @@ complete them when replanning strategy, not during an unrelated scoped edit.
 **Layout rule.** <alignment, width, spacing, density>
 **Background rule.** <one page background and any single justified exception>
 **Bold moment.** <one memorable visual treatment>
-**Motion intent.** none | <one purposeful moment>
+**Motion intent.** none | <one purposeful moment> | product-motion <type id> (motion brief below)
 **Desktop structure.** <1280 layout summary>
 **Mobile structure.** <390 layout summary>
 **Generic-default check.** <at least three visible differences from a generic page>
@@ -131,6 +131,11 @@ complete them when replanning strategy, not during an unrelated scoped edit.
 
 The direction names visual decisions, not CSS, island props, or implementation
 details.
+
+When the motion intent is a product animation, append the `## Motion brief`
+block from `/product-motion` (type, point, where, products, beats, on-screen
+words, look, end frame, reduced motion, formats). Types and timing come from
+`references/motion-types.md` and `references/motion-choreography.md`.
 
 ## Section Specification
 

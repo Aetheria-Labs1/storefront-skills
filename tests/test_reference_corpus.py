@@ -153,6 +153,8 @@ class ReferenceCorpusTests(unittest.TestCase):
                 "resource-templates.md",
                 strategy,
                 "offers/offer-stacking.md",
+                "motion-types.md",
+                "motion-choreography.md",
             },
         )
 
