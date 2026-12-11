@@ -132,7 +132,8 @@ Invoke as `/name` (Claude Code) or `$name` (Codex); most also trigger automatica
 | `quiz` | Build product finders and branching journeys with real catalog results, optional response saving, and hosted QA |
 | `publish` | Release a `DESIGN_APPROVED` draft version only after explicit approval |
 | `optimize` | Score an existing page, propose a strict optimization plan, apply approved changes |
-| `ab-test` | Analyze a Lexsis page URL, build verified challengers, and create or evaluate a draft A/B test |
+| `plan-campaign` | Route a batch of ads to existing pages, segments or tests using the store's page memory (`pages.md`); stops at an approved `campaign-plan.md` |
+| `ab-test` | Carry out an approved campaign plan's segments and tests, or analyze a Lexsis page URL, build verified challengers, and create or evaluate a draft A/B test; keeps `pages.md` current |
 | `cart` | Inspect, assign, and edit cart profiles |
 | `full-funnel-analysis` | Analyze every live page that gets traffic, find what works and what leaks, and apply approved fixes without changing ad URLs |
 
@@ -163,6 +164,15 @@ The normal page workflow is:
 | `/plan-assets` | Mobile-first permanent bindings plus larger-screen outputs; `ASSETS_READY`, pending, or blocked |
 | `/design-page` | Canonical source and islands from approved inputs; `DRAFT_CREATED`, then `DESIGN_APPROVED` after hosted QA at 390/768/1280 |
 | `/publish` | Explicit release of the `DESIGN_APPROVED` page version |
+
+For a batch of ads, plan the campaign first and build pages only where the
+plan says so:
+
+```text
+/plan-campaign  (CAMPAIGN_PLAN_APPROVED)
+  → /ab-test     segments and tests on existing pages, then the ad links
+  → /plan-page   only for new pages the plan approved
+```
 
 When several saved stores or themes are available, every page records the
 selected `storeId` and `themeId`; it never silently switches themes. Commands

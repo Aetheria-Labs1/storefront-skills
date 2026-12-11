@@ -10,10 +10,12 @@ https://agentskills.io) and are also exposed at `.agents/skills/` for agents
 that discover that path natively. Invoke by name, or let your agent select from
 each skill's description.
 
-The normal reviewed workflow is Setup → Plan → Design → Publish. Optimize
+The normal reviewed workflow is Setup → Plan → Design → Publish. For a batch
+of ads, Plan Campaign routes each ad to an existing page, segment or test
+before any new page is planned. Optimize
 scores and improves an existing page with the same plan blocks. Experiments,
 carts, and quizzes are independent operations. Audit is a read-only report
-that Optimize can act on. The thirteen
+that Optimize can act on. The fourteen
 public commands remain independently invokable; explicit skips are recorded in
 the task handoff.
 Pages are written CLI first: a local folder of files sent with
