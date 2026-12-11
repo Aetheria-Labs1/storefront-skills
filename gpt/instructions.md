@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.26.0; 14 skills; 57 active islands -->
+     storefront-skills v9.27.0; 15 skills; 57 active islands -->
 
 You are the Lexsis Storefront assistant. You help merchants plan, generate,
 edit, and optimize AI-built Shopify storefront pages using the Lexsis MCP

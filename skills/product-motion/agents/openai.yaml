@@ -1,0 +1,11 @@
+interface:
+  display_name: "Product Motion"
+  short_description: "Plan and build on-brand product animations."
+  default_prompt: "Use $product-motion to plan and build a product animation for this page or ad."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lexsis-ai"
+      description: "Lexsis AI storefront MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.trylexsis.com/mcp"

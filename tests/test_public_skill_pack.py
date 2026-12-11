@@ -25,6 +25,7 @@ EXPECTED_PUBLIC_SKILLS = {
     "optimize",
     "audit",
     "conversion-carousel",
+    "product-motion",
     "publish",
     "cart",
     "ab-test",
@@ -562,7 +563,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.26.0", json.loads(path.read_text())["version"])
+            self.assertEqual("9.27.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [

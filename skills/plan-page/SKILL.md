@@ -172,6 +172,14 @@ Write the final customer-facing content for every section:
 - desktop and mobile layout intent;
 - interaction intent described as shopper behaviour, never implementation.
 
+When one moment of motion would carry the section's point (a range that
+pops in, a bundle that builds, ingredients around the product), pick a type
+from `references/motion-types.md` and write the plan's `## Motion brief`
+the way `/product-motion` defines it, with timing from
+`references/motion-choreography.md`. One moment per page (N10). The brief's
+on-screen words pass the same ledgers as the copy. Planning names the
+moment; it does not build or render it.
+
 No placeholders, writing instructions, draft options, or `TBD` values may
 remain. Every number, timeframe, quote, badge, certification, price, or
 guarantee must resolve through the Proof ledger, Offer ledger, or Claim gate.
@@ -261,6 +269,9 @@ guarantee, and limits. Plan headers and footers as shared sections from
 Return the complete plan, binding, status, and next route:
 
 - optional `/visualize-page` when the user wants concept approval;
-- `/plan-assets` to resolve production media;
+- `/plan-assets` to resolve production media, including the transparent
+  product cut-outs a motion brief lists;
+- `/product-motion` when the person wants the motion storyboard or a video
+  version (hero loop, ad, reel) before design;
 - back to `/plan-page` whenever a visual or asset decision changes strategy,
   sections, claims, or final copy.
