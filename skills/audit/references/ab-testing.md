@@ -105,14 +105,16 @@ order:
    audience-scoped test per ad audience (`audience` on
    `lexsis_drafts.page_split_create`) and write the message into its arm
    pages, or run one test per ad with its own arm pages and `/e/` link.
-3. Is there a winner? End the test, publish the winning page, point the ads
-   at its page URL with their UTMs, then add segments with `holdout_pct`.
+3. Is there a winner? End the test, publish the winning page, add segments
+   with `holdout_pct`, then point each ad at its segment's `ad_url`,
+   or let a campaign-level UTM rule route it (`references/segments.md`,
+   "Which link or rule").
 
 | Setup | Per-ad message | Page comparison | Cost |
 |---|---|---|---|
 | Ads on one `/e/` link | No: segment overrides do not render | Yes | Every ad gets the same arms |
 | Audience-scoped test or own arm pages per ad | Yes, written into the arm pages | Yes, inside each audience | One test, and one paid duplicate per arm, for each ad audience; each needs enough traffic |
-| Ads on the page URL with segments and a holdout | Yes, as section overrides | No: segment or normal page only | Needs a published page and no test on that traffic |
+| Ads routed to segments by `ad_url` or a UTM rule, with a holdout | Yes, as section overrides | No: segment or normal page only | Needs a published page and no test on that traffic |
 
 ## Inspect and Resolve the Control
 

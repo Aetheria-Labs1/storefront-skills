@@ -35,6 +35,8 @@ Read:
 - `work/storefront/setup.md`;
 - the selected store's `brand.md`, `design.md`, `products.md`, `persona.md`,
   `rules.md`, and default theme CSS;
+- the selected store's `pages.md` (landing-page memory: why each page exists,
+  what may change, segments, tests, proof; `references/page-portfolio.md`);
 - the exact page plan with `PLAN_APPROVED <who> <date>`;
 - the asset handoff with `ASSETS_READY`;
 - optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;

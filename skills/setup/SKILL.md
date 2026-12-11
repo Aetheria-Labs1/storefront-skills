@@ -52,6 +52,7 @@ work/storefront/
             +-- products.md
             +-- persona.md
             +-- rules.md
+            +-- pages.md      (landing-page memory; written by later skills)
             +-- themes/
                 +-- <theme-id>.css
 ```

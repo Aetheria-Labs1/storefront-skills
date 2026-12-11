@@ -22,8 +22,44 @@ table in `references/ab-testing.md`.
   test and per-ad message" in `references/ab-testing.md`. In short: while ads
   point at an `/e/` link, build no segments for them; give each ad its
   message through an audience-scoped test or its own arm page; after a
-  winner, stop the test, point the ads at the page URL, then add segments
-  with a holdout.
+  winner, stop the test, add segments with a holdout, then point each ad at
+  its segment's `ad_url` or let a campaign-level UTM rule route it.
+
+## Which link or rule
+
+Ads have two routes, and both are normal. Pick per segment; one page can use
+both.
+
+| Traffic | Use | The brand changes |
+|---|---|---|
+| Ads: a whole campaign or ad set (retargeting, TOF/BOF, a source) | A UTM rule with `starts_with` or `contains` | Nothing if it already sends those UTMs; otherwise it sets them once, at campaign or ad-set level |
+| Ads: per creative or per ad message | `segment_links[].ad_url` | That ad's website URL. UTMs and the ad account's URL parameters stay |
+| Klaviyo, WhatsApp, SMS, QA | `segment_links[].url` | Nothing else |
+| Not ad traffic (returning, saved cart, first-touch source) | A visitor rule | Nothing |
+
+Read the ad account's URL parameters and its campaign and ad names: through
+an ads connector when one is connected (for Meta, the `url_tags` on the
+creatives), otherwise ask the user. Then pick per segment. Use a UTM rule
+when the segment is campaign-level: one rule covers every ad in the campaign,
+including ads added later. Use `ad_url` when the segment belongs to one ad.
+
+Never ask a brand to rewrite UTMs ad by ad. A brand may tag a campaign or ad
+set (for example `utm_campaign=rt_...` for retargeting) when it wants a
+campaign-level segment.
+
+When `lx_aud` and UTMs are both on a URL, `lx_aud` wins on that click. A
+later visit that lands with UTMs and no `lx_aud` is a new landing, decided by
+the UTM rules. A UTM that appears twice on a URL is matched on its first
+value.
+
+State these to the user with the links:
+
+- The link is the Lexsis page URL (a connected custom domain or
+  `/a/lp/<handle>`). The Shopify `/pages/<handle>` copy has no segments.
+- One ad carries a test (`/e/` link) or a segment, not both.
+- The browser keeps the segment for 30 days. On a page that also has a
+  visitor rule the link works on the click and is not remembered. QA the
+  default page with `default_preview_url` or a private window.
 
 ## Write a segment version
 
@@ -39,9 +75,12 @@ approval), then write segments.
    `utm_campaign`, `utm_content`, `utm_term` with `equals`, `starts_with` or
    `contains`. Visitor: `visitor_type` (`new` or `returning`), `visit_number`,
    `days_since_last_visit`, `days_since_first_visit`, `first_touch_source`,
-   `has_saved_cart`, `is_known`. Prefer a naming convention matched with
-   `starts_with` over listing campaigns one by one. Put the most specific
-   rule first.
+   `has_saved_cart`, `is_known`. Every segment needs at least one condition. A segment
+   reached only by its link gets one that no real traffic matches:
+   `utm_campaign` `equals` `lexsis-<segment id>`. A UTM rule under "Which
+   link or rule" above matches a campaign naming convention with
+   `starts_with` rather than listing campaigns one by one. Put the most specific rule
+   first.
 3. Write the version as overrides on published sections: `replace`
    (`section_id` and `section`), `hide` (`section_id`), `insert_after`
    (`section_id` and a `section` with a new unique `id`), or `move`
@@ -60,11 +99,11 @@ approval), then write segments.
    `valid_section_ids` and save again. Relay every entry of the response's
    `warnings` to the user (a `replace` that drops islands, a page that is an
    arm of an active test).
-7. Give the user `segment_links[].url` for each segment for Klaviyo,
-   WhatsApp and SMS sends and for QA. That link puts everyone who opens it
-   in the segment, even when the sending tool adds its own UTMs; the holdout
-   still applies. For ad links give the plain page URL plus the campaign's
-   UTMs, so the rules decide who is in the segment.
+7. Give the user the links as a list of segment name and link:
+   `segment_links[].ad_url` for a segment that is per ad (paste it as that
+   ad's website URL and change nothing else) and `segment_links[].url` for Klaviyo, WhatsApp and
+   SMS sends and for QA. Either link puts everyone who opens it in the
+   segment, whatever UTMs sit next to it; the holdout still applies.
 
 8. QA each segment in a fresh incognito window. A browser remembers the
    segment it landed in for 30 days (for the tab only where storage consent

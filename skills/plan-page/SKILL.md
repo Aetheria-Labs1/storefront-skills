@@ -16,9 +16,16 @@ Always read:
 - `work/storefront/setup.md`;
 - the selected store's `brand.md`, `design.md`, `products.md`, `persona.md`,
   `rules.md`, and default theme CSS;
+- the selected store's `pages.md` when present (landing-page memory: why each
+  page exists, what may change on it, its segments, tests and proof);
 - `references/plan-page.md`;
 - `references/page-type-guide.md`;
 - `references/planning-rules.md`.
+
+Before planning a new page, check `pages.md`. If a live page already answers
+the angle, propose a segment on it instead (`/plan-campaign` when the page is
+for ads), unless the user
+confirms a new page and the reason is recorded.
 
 These three references are the base planning packet. General setup
 context is a map, not live commerce authority.
