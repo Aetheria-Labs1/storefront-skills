@@ -23,7 +23,8 @@ Always read:
 - `references/planning-rules.md`.
 
 Before planning a new page, check `pages.md`. If a live page already answers
-the angle, propose a segment on it (`/ab-test`) instead, unless the user
+the angle, propose a segment on it instead (`/plan-campaign` when the page is
+for ads), unless the user
 confirms a new page and the reason is recorded.
 
 These three references are the base planning packet. General setup

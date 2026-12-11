@@ -1,0 +1,11 @@
+interface:
+  display_name: "Plan Ad Campaign"
+  short_description: "Route a batch of ads to existing pages, segments or tests, and approve one campaign plan."
+  default_prompt: "Use $plan-campaign to watch these ads, check the store's landing-page memory, and produce an approval-ready plan that routes each ad to a page, segment or test with its link."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "lexsis-ai"
+      description: "Lexsis AI storefront MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.trylexsis.com/mcp"

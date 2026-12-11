@@ -9,8 +9,8 @@ build a new page per ad. This reference does two jobs:
    what it has proven. Every storefront skill reads it before deciding to
    build, edit, test or segment, and writes to it after a change.
 2. **Ad batches.** It sets the procedure for routing many ads to the existing
-   pages: watch each ad, pick the page, pick the trigger, write the segment,
-   and hand back the links.
+   pages. `/plan-campaign` runs steps 1 to 3 and specifies step 4 in an
+   approved `campaign-plan.md`. `/ab-test` carries out steps 4 and 5.
 
 ## The memory file
 
@@ -77,7 +77,9 @@ page.
 ## Ad batches: the procedure
 
 Use this when the user supplies several ads at once or asks for "landing
-pages for these ads".
+pages for these ads". Planning (steps 1 to 3, and the change spec of step 4)
+belongs to `/plan-campaign`; saving and QA (steps 4 and 5) belong to
+`/ab-test` once the plan is approved.
 
 ### 1. Watch every ad
 

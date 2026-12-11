@@ -28,6 +28,7 @@ EXPECTED_PUBLIC_SKILLS = {
     "publish",
     "cart",
     "ab-test",
+    "plan-campaign",
     "quiz",
     "full-funnel-analysis",
 }
@@ -496,7 +497,14 @@ class PublicSkillPackTests(unittest.TestCase):
         ab = (SKILLS / "ab-test" / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("pages.md", ab)
         self.assertIn("references/page-portfolio.md", ab)
-        self.assertIn("Ad batches", ab)
+        self.assertIn("/plan-campaign", ab)
+        self.assertIn("CAMPAIGN_PLAN_APPROVED", ab)
+        plan = (SKILLS / "plan-campaign" / "SKILL.md").read_text(encoding="utf-8")
+        for phrase in ("pages.md", "references/page-portfolio.md",
+                       "campaign-plan.md", "CAMPAIGN_PLAN_READY",
+                       "CAMPAIGN_PLAN_APPROVED", "plans only",
+                       "Never ask the brand\nto rewrite UTMs ad by ad"):
+            self.assertIn(phrase, plan, phrase)
         portfolio = (
             SKILLS / "storefront-engine" / "references" / "page-portfolio.md"
         ).read_text(encoding="utf-8")
@@ -554,7 +562,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.25.0", json.loads(path.read_text())["version"])
+            self.assertEqual("9.26.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [

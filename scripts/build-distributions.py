@@ -64,6 +64,12 @@ SKILL_SHARED_REFERENCES = {
         "design-authoring.md",
         "hosted-design-review.md",
     },
+    "plan-campaign": {
+        "page-portfolio.md",
+        "segments.md",
+        "ab-testing.md",
+        "ad-to-page.md",
+    },
     "ab-test": {
         "page-portfolio.md",
         "animation-system.md",
