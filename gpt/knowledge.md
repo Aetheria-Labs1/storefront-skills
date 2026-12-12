@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.27.0; 15 skills; 57 active islands -->
+     storefront-skills v9.28.0; 15 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -901,6 +901,11 @@ Follow `references/design-authoring.md`.
    and `references/animation-system.md`. A hero loop video named in the
    brief binds the uploaded MP4, WebM and poster from `ASSETS_READY`. No
    other section gets entrance motion.
+9. When the plan carries a `## Motion presets` table, write one
+   `application/lexsis-motion-preset` block per row in its section, with the
+   row's `data-motion-id`, trigger and params, and add every anchor it
+   names (`references/motion-presets.md`). Wire interactive results the way
+   the plan says. Fix every `motion_preset*` compile finding.
 
 When the plan's scope is a product or collection template, follow
 `references/resource-templates.md`: pass `resource_type` at compile and
@@ -974,6 +979,9 @@ Follow `references/hosted-design-review.md` against the hosted draft at 390,
   motion (the motion brief's end frame, reduced-motion state, and that no
   frame covers a product, headline or CTA), and absence of generic design
   clutter;
+- motion presets: every anchor exists, each trigger fires its preset once
+  per its limit on the hosted draft, games still open with reduced motion
+  on, and no preset covers a price, headline or CTA at 390;
 - exact copy, proof, offer, claim, policy, and product treatment;
 - island hydration and expected interaction;
 - real variant, cart, quantity, subtotal, sold-out, navigation, header, and
@@ -2019,6 +2027,13 @@ the way `/product-motion` defines it, with timing from
 on-screen words pass the same ledgers as the copy. Planning names the
 moment; it does not build or render it.
 
+Commerce moments (add to cart, a cart goal, a quiz step, a capture form, a
+real deadline or low stock, a festive mood) get motion presets, not custom
+motion. Map them with `references/motion-presets.md` and write the plan's
+`## Motion presets` table (section, moment, preset, trigger, key params,
+anchors, ledger rows). Respect its page budget, and route every code, count,
+deadline and point through the Offer or Proof ledger.
+
 No placeholders, writing instructions, draft options, or `TBD` values may
 remain. Every number, timeframe, quote, badge, certification, price, or
 guarantee must resolve through the Proof ledger, Offer ledger, or Claim gate.
@@ -2119,7 +2134,7 @@ Return the complete plan, binding, status, and next route:
 
 # Skill: product-motion
 
-> Plan and build one on-brand product animation (collage pop, lineup, ingredient orbit, callout draw-on, bundle build, scroll turn and more) from real product photos. Ships it live on a page as managed motion or renders it to video for heroes, ads and reels. Use alone, or when /plan-page names a motion moment.
+> Plan and build on-brand motion. Picks motion presets (confetti, fly to cart, free-shipping unlock, spin wheel, scratch card, countdown, low stock and more) for commerce moments, and builds one product animation (collage pop, lineup, bundle build and more) live on a page or as video for heroes, ads and reels. Use alone, or when /plan-page names a motion moment.
 
 # Product motion
 
@@ -2133,9 +2148,41 @@ across a page. `references/design-rules.md` N10 allows one orchestrated
 moment per page; this skill designs and builds that moment, and it also
 builds the same moment as a video for ads, reels and hero loops.
 
-Work in four phases: **understand → choose and storyboard → build → check
-and hand off**. Show the storyboard before you build, unless the person has
-told you to just go.
+Two kinds of motion, chosen first:
+
+- **Motion presets** for commerce moments: add-to-cart feedback, a cart goal,
+  a quiz step, a real deadline or low stock, a game that reveals a code, a
+  festive mood. They are JSON blocks the runtime animates. Follow
+  `references/motion-presets.md` and skip the storyboard; go straight to
+  "Presets" below.
+- **A product animation**: the page's one orchestrated moment, or a video.
+  Work in four phases: **understand → choose and storyboard → build → check
+  and hand off**. Show the storyboard before you build, unless the person
+  has told you to just go.
+
+A page can have both: presets for the moments, one product animation for the
+point.
+
+## Presets
+
+1. Map each moment to a preset with the table in
+   `references/motion-presets.md`. Read `vibe://docs/motion-presets` for the
+   exact params; note each preset's interaction kind (decorative, feedback,
+   interactive) and what the shopper does.
+2. Check the page budget (one game dialog, two decorative presets at once)
+   and the truth rules: codes in the Offer ledger and in Shopify; stock,
+   deadlines, points and counters from real data.
+3. Write one `application/lexsis-motion-preset` block per moment, in its
+   section, with a stable `data-motion-id`, and add the anchors it needs.
+4. For interactive presets, decide what happens with the `lx:motion_result`
+   (show a code, chain `points_float`, save to a wishlist app, end an
+   offer) and write it into the plan or the section.
+5. Compile; fix every `motion_preset*` finding. Hosted QA fires each trigger
+   with reduced motion on and off (`/design-page`).
+
+From `/plan-page` return the `## Motion presets` table; from `/design-page`
+build the blocks; standalone, edit the draft through `/design-page` or
+`/optimize`.
 
 Invocation modes:
 

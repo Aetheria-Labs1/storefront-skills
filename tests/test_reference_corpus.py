@@ -155,6 +155,7 @@ class ReferenceCorpusTests(unittest.TestCase):
                 "offers/offer-stacking.md",
                 "motion-types.md",
                 "motion-choreography.md",
+                "motion-presets.md",
             },
         )
 
