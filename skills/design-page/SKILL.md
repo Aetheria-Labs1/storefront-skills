@@ -126,6 +126,11 @@ Follow `references/design-authoring.md`.
    and `references/animation-system.md`. A hero loop video named in the
    brief binds the uploaded MP4, WebM and poster from `ASSETS_READY`. No
    other section gets entrance motion.
+9. When the plan carries a `## Motion presets` table, write one
+   `application/lexsis-motion-preset` block per row in its section, with the
+   row's `data-motion-id`, trigger and params, and add every anchor it
+   names (`references/motion-presets.md`). Wire interactive results the way
+   the plan says. Fix every `motion_preset*` compile finding.
 
 When the plan's scope is a product or collection template, follow
 `references/resource-templates.md`: pass `resource_type` at compile and
@@ -199,6 +204,9 @@ Follow `references/hosted-design-review.md` against the hosted draft at 390,
   motion (the motion brief's end frame, reduced-motion state, and that no
   frame covers a product, headline or CTA), and absence of generic design
   clutter;
+- motion presets: every anchor exists, each trigger fires its preset once
+  per its limit on the hosted draft, games still open with reduced motion
+  on, and no preset covers a price, headline or CTA at 390;
 - exact copy, proof, offer, claim, policy, and product treatment;
 - island hydration and expected interaction;
 - real variant, cart, quantity, subtotal, sold-out, navigation, header, and

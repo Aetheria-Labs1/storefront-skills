@@ -1,6 +1,6 @@
 ---
 name: product-motion
-description: Plan and build one on-brand product animation (collage pop, lineup, ingredient orbit, callout draw-on, bundle build, scroll turn and more) from real product photos. Ships it live on a page as managed motion or renders it to video for heroes, ads and reels. Use alone, or when /plan-page names a motion moment.
+description: Plan and build on-brand motion. Picks motion presets (confetti, fly to cart, free-shipping unlock, spin wheel, scratch card, countdown, low stock and more) for commerce moments, and builds one product animation (collage pop, lineup, bundle build and more) live on a page or as video for heroes, ads and reels. Use alone, or when /plan-page names a motion moment.
 ---
 
 # Product motion
@@ -15,9 +15,41 @@ across a page. `references/design-rules.md` N10 allows one orchestrated
 moment per page; this skill designs and builds that moment, and it also
 builds the same moment as a video for ads, reels and hero loops.
 
-Work in four phases: **understand → choose and storyboard → build → check
-and hand off**. Show the storyboard before you build, unless the person has
-told you to just go.
+Two kinds of motion, chosen first:
+
+- **Motion presets** for commerce moments: add-to-cart feedback, a cart goal,
+  a quiz step, a real deadline or low stock, a game that reveals a code, a
+  festive mood. They are JSON blocks the runtime animates. Follow
+  `references/motion-presets.md` and skip the storyboard; go straight to
+  "Presets" below.
+- **A product animation**: the page's one orchestrated moment, or a video.
+  Work in four phases: **understand → choose and storyboard → build → check
+  and hand off**. Show the storyboard before you build, unless the person
+  has told you to just go.
+
+A page can have both: presets for the moments, one product animation for the
+point.
+
+## Presets
+
+1. Map each moment to a preset with the table in
+   `references/motion-presets.md`. Read `vibe://docs/motion-presets` for the
+   exact params; note each preset's interaction kind (decorative, feedback,
+   interactive) and what the shopper does.
+2. Check the page budget (one game dialog, two decorative presets at once)
+   and the truth rules: codes in the Offer ledger and in Shopify; stock,
+   deadlines, points and counters from real data.
+3. Write one `application/lexsis-motion-preset` block per moment, in its
+   section, with a stable `data-motion-id`, and add the anchors it needs.
+4. For interactive presets, decide what happens with the `lx:motion_result`
+   (show a code, chain `points_float`, save to a wishlist app, end an
+   offer) and write it into the plan or the section.
+5. Compile; fix every `motion_preset*` finding. Hosted QA fires each trigger
+   with reduced motion on and off (`/design-page`).
+
+From `/plan-page` return the `## Motion presets` table; from `/design-page`
+build the blocks; standalone, edit the draft through `/design-page` or
+`/optimize`.
 
 Invocation modes:
 

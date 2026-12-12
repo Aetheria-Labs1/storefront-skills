@@ -55,10 +55,12 @@ SKILL_SHARED_REFERENCES = {
         "offers/offer-stacking.md",
         "motion-types.md",
         "motion-choreography.md",
+        "motion-presets.md",
     },
     "visualize-page": set(),
     "conversion-carousel": set(),
     "product-motion": {
+        "motion-presets.md",
         "motion-types.md",
         "motion-choreography.md",
         "motion-page-recipe.md",
@@ -78,6 +80,7 @@ SKILL_SHARED_REFERENCES = {
         "motion-types.md",
         "motion-choreography.md",
         "motion-page-recipe.md",
+        "motion-presets.md",
         "animation-system.md",
     },
     "plan-campaign": {
