@@ -92,8 +92,17 @@ or attachment inputs to this action. In inline-UI hosts,
 wait for the user's uploaded-asset message before using its asset ID and URL.
 Opening the panel is not evidence that an asset was uploaded.
 
-If the host has no inline UI, ask for a URL or conversation attachment and
-use `lexsis_asset_import.import` with that source instead. Do not repeatedly
+When the agent has a shell and the file is on its own disk (a render, a
+cut-out, a download), call `lexsis_asset_import.upload_url` with
+`workspace_id`, `theme_id`, `filename`, `content_type` and `size_bytes`. It
+returns a single-use ticket (15 minutes) and ready-to-run curl commands: run
+`direct` for files within `max_bytes`, otherwise follow `video_resumable` in
+order. Use the returned asset ID and URL; never send the file bytes through
+the conversation.
+
+If the host has neither an inline UI nor a shell, ask for a
+URL or conversation attachment and use `lexsis_asset_import.import` with that
+source instead. Do not repeatedly
 open an unsupported upload panel. Asset search and selection operate on
 existing library assets; neither is a local-file upload action.
 

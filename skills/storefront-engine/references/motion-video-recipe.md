@@ -102,5 +102,6 @@ ffmpeg -i out/feed.mp4 -vf "select='eq(n\,20)+eq(n\,45)+eq(n\,75)+eq(n\,160)',sc
   -frames:v 1 -fps_mode vfr out/contact.png
 ```
 
-Review the sheet at that size before uploading with
-`lexsis_asset_upload.upload`.
+Review the sheet at that size before uploading. From a shell, upload the
+render with `lexsis_asset_import.upload_url` and run the curl it returns;
+otherwise use `lexsis_asset_upload.upload`.

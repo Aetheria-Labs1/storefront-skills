@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.27.0; 15 skills; 57 active islands -->
+     storefront-skills v9.27.1; 15 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -4043,6 +4043,7 @@ instructions to render images at those CSS dimensions.
 | `lexsis_assets.view` | Inspect a candidate or output |
 | `lexsis_asset_import.import` | Import exactly one supplied source: URL, image data with MIME type, or conversation attachments |
 | `lexsis_asset_upload.upload` | Open the local image/video upload UI |
+| `lexsis_asset_import.upload_url` | Agents with a shell: get a single-use upload ticket and curl commands to upload a local image or video file |
 
 Import never opens upload UI. Upload is complete only after the user's
 uploaded-asset response. Without inline upload UI, request a URL or
@@ -4764,8 +4765,17 @@ or attachment inputs to this action. In inline-UI hosts,
 wait for the user's uploaded-asset message before using its asset ID and URL.
 Opening the panel is not evidence that an asset was uploaded.
 
-If the host has no inline UI, ask for a URL or conversation attachment and
-use `lexsis_asset_import.import` with that source instead. Do not repeatedly
+When the agent has a shell and the file is on its own disk (a render, a
+cut-out, a download), call `lexsis_asset_import.upload_url` with
+`workspace_id`, `theme_id`, `filename`, `content_type` and `size_bytes`. It
+returns a single-use ticket (15 minutes) and ready-to-run curl commands: run
+`direct` for files within `max_bytes`, otherwise follow `video_resumable` in
+order. Use the returned asset ID and URL; never send the file bytes through
+the conversation.
+
+If the host has neither an inline UI nor a shell, ask for a
+URL or conversation attachment and use `lexsis_asset_import.import` with that
+source instead. Do not repeatedly
 open an unsupported upload panel. Asset search and selection operate on
 existing library assets; neither is a local-file upload action.
 
@@ -7616,7 +7626,7 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_assets` | `lexsis_assets.capabilities`, `lexsis_assets.view` |
 | `lexsis_asset_library` | `lexsis_asset_library.search` |
 | `lexsis_asset_select` | `lexsis_asset_select.select` |
-| `lexsis_asset_import` | `lexsis_asset_import.import` |
+| `lexsis_asset_import` | `lexsis_asset_import.import`, `lexsis_asset_import.upload_url` (local file by curl, for agents with a shell) |
 | `lexsis_asset_upload` | `lexsis_asset_upload.upload` |
 | `lexsis_campaigns` | `lexsis_campaigns.creatives`, `lexsis_campaigns.analyze`, `lexsis_campaigns.frames`, `lexsis_campaigns.personas`, `lexsis_campaigns.match_persona` |
 | `lexsis_brand` | `lexsis_brand.page_context` (call first: store kit, resolved CTA colour, warnings, voice, nav, inspiration kits), `lexsis_brand.context`, `lexsis_brand.brand_kit`, `lexsis_brand.list_themes`, `lexsis_brand.get_theme`, `lexsis_brand.navigation`, `lexsis_brand.compile_theme` |
