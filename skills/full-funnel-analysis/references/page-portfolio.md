@@ -67,7 +67,8 @@ page.
 - Live state wins over the file. Before you act on a page, re-read its
   current version, `page_audiences_get` and running tests, and correct the
   block if it has drifted.
-- Write the block in the same turn as the change: publish, segment save,
+- Write the block in the same turn as the change: publish, segment draft
+  save, segment publish or restore,
   test start or stop, refresh, rollback, or user decision.
 - Record the reason, not only the action: "moved checked-by above the fold
   for the doctor ads", not "edited v5".
@@ -134,7 +135,9 @@ connector or by asking. Never ask the brand to rewrite UTMs ad by ad.
 In order of preference:
 
 1. **Hero copy** (eyebrow, H1, subhead) in the ad's own words, from the
-   transcript.
+   transcript. Write it as a `replace` of the hero section: start from
+   `lexsis_pages.section_source`, edit the copy and keep the section's
+   `<lx-island>` markup.
 2. **`move`** the proof that answers this ad up to just under the hero.
    Expert ad: the experts or "checked by" block. Parent testimonial ad: the
    reviews. Price objection: the objections or FAQ block.
@@ -150,29 +153,40 @@ brand's rules allow.
 
 Known behaviour:
 
-- A headline swapped by a hidden section's script appears about one second
-  after first paint, so visitors briefly see the default headline. Prefer
-  `replace` or `move` for copy that must be right at first paint, and tell
-  the user when the swap is script-based.
-- `page_audiences_set` replaces the whole rule list. Read the current rules,
+- Segment copy is server-rendered. Never change text with a section script
+  after load (an `insert_after` of a hidden section whose `js` rewrites the
+  hero): the visitor sees the default copy first and the layout shifts. A
+  draft with that pattern gets a `CLIENT_SIDE_SWAP:` warning and publish
+  refuses it. A theme-only change is a CSS-only `insert_after` with no `js`.
+  See "Segment copy is server-rendered" in `references/segments.md`.
+- `page_audiences_set` saves a draft and replaces the draft's whole rule
+  list. Read the current rules (the draft's, when one exists),
   keep every existing rule and `holdout_pct` unchanged, and put new
   specific rules before broader ones, because the first match wins.
-- Segments go live on save, with no draft step. Get the user's approval of
-  the routing table before saving.
-- The first load right after a save can show the old version. Reload before
-  judging.
+- A save is a draft and no visitor sees it. Read `draft.warnings`, then
+  give the user `draft.preview_links` and `draft.default_preview_url` to
+  review on a phone and on desktop.
+- Segments go live only with `lexsis_live_ops.page_audiences_publish`, sent
+  with the reviewed `draft.revision_id` as `expected_revision` after the
+  user explicitly approves. A later save makes a new revision and new
+  preview links: share those and ask again before publishing. Steps and errors: "Write a segment version" in
+  `references/segments.md`.
+- The first load right after a publish can show the old version. Reload
+  before judging.
 
 ### 5. QA and hand-off
 
-- Open every link in a fresh private window, because a segment sticks for 30
-  days. Check the hero text, the section order, that the buy box works, and
-  that the brand's UTMs and click ids survive. Only `lx_aud` should leave the
-  address bar.
-- Relay every `warnings` entry from the save, such as "this page is an arm
-  of a running test".
-- Give the user a paste-ready table: ad file or id, human ad name, and final
-  link (or the UTM rule to set at campaign level). Add one line on what the
-  brand must do.
+- QA the draft on its preview links before asking for approval, at phone
+  and desktop widths. After the publish, open every live link in a fresh
+  private window, because a segment sticks for 30 days. Check the hero
+  text, the section order, that the buy box works, and that the brand's
+  UTMs and click ids survive. Only `lx_aud` should leave the address bar.
+- Relay every `draft.warnings` entry from the save, such as "this page is
+  an arm of a running test".
+- After the publish, give the user a paste-ready table: ad file or id, human
+  ad name, and final live link from `segment_links` (or the UTM rule to set
+  at campaign level). Add one line on what the brand must do. Never hand
+  out a preview link as an ad or send link.
 - Update `pages.md`: segments, the ad routing rows, and status changes.
 
 ## When not to segment
