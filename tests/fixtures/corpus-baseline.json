@@ -660,7 +660,8 @@
       "import",
       "discover",
       "import_batch",
-      "import_status"
+      "import_status",
+      "upload_url"
     ],
     "lexsis_asset_upload": [
       "upload"

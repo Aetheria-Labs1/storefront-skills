@@ -14,7 +14,7 @@ class AssetToolSplitTests(unittest.TestCase):
     def test_documentation_does_not_route_import_through_upload(self) -> None:
         obsolete_action = re.compile(
             r"lexsis_asset_upload(?:\.import|`?\s+(?:→|action)\s+`?import"
-            r"|\(\{\s*action:\s*[\"']import[\"'])|lexsis_asset_import\.upload"
+            r"|\(\{\s*action:\s*[\"']import[\"'])|lexsis_asset_import\.upload\b"
         )
         documents = [
             *SKILLS.rglob("*.md"),
