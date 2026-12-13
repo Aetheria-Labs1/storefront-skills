@@ -123,6 +123,7 @@ complete them when replanning strategy, not during an unrelated scoped edit.
 **Background rule.** <one page background and any single justified exception>
 **Bold moment.** <one memorable visual treatment>
 **Motion intent.** none | <one purposeful moment> | product-motion <type id> (motion brief below)
+**Motion presets.** none | <count> moments (motion presets table below)
 **Desktop structure.** <1280 layout summary>
 **Mobile structure.** <390 layout summary>
 **Generic-default check.** <at least three visible differences from a generic page>
@@ -136,6 +137,12 @@ When the motion intent is a product animation, append the `## Motion brief`
 block from `/product-motion` (type, point, where, products, beats, on-screen
 words, look, end frame, reduced motion, formats). Types and timing come from
 `references/motion-types.md` and `references/motion-choreography.md`.
+
+When commerce moments get motion (add to cart, cart goal, quiz step, capture
+form, real deadline or low stock, festive mood), append the `## Motion
+presets` table from `references/motion-presets.md`: section, moment, preset,
+trigger, key params, anchors, ledger rows. Codes, counts, deadlines and
+points each cite their ledger row.
 
 ## Section Specification
 

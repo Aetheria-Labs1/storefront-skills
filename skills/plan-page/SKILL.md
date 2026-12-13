@@ -180,6 +180,13 @@ the way `/product-motion` defines it, with timing from
 on-screen words pass the same ledgers as the copy. Planning names the
 moment; it does not build or render it.
 
+Commerce moments (add to cart, a cart goal, a quiz step, a capture form, a
+real deadline or low stock, a festive mood) get motion presets, not custom
+motion. Map them with `references/motion-presets.md` and write the plan's
+`## Motion presets` table (section, moment, preset, trigger, key params,
+anchors, ledger rows). Respect its page budget, and route every code, count,
+deadline and point through the Offer or Proof ledger.
+
 No placeholders, writing instructions, draft options, or `TBD` values may
 remain. Every number, timeframe, quote, badge, certification, price, or
 guarantee must resolve through the Proof ledger, Offer ledger, or Claim gate.
