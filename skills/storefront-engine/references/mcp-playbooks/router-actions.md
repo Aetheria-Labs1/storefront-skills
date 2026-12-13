@@ -11,7 +11,7 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_assets` | `lexsis_assets.capabilities`, `lexsis_assets.view` |
 | `lexsis_asset_library` | `lexsis_asset_library.search` |
 | `lexsis_asset_select` | `lexsis_asset_select.select` |
-| `lexsis_asset_import` | `lexsis_asset_import.import` |
+| `lexsis_asset_import` | `lexsis_asset_import.import`, `lexsis_asset_import.upload_url` (local file by curl, for agents with a shell) |
 | `lexsis_asset_upload` | `lexsis_asset_upload.upload` |
 | `lexsis_campaigns` | `lexsis_campaigns.creatives`, `lexsis_campaigns.analyze`, `lexsis_campaigns.frames`, `lexsis_campaigns.personas`, `lexsis_campaigns.match_persona` |
 | `lexsis_brand` | `lexsis_brand.page_context` (call first: store kit, resolved CTA colour, warnings, voice, nav, inspiration kits), `lexsis_brand.context`, `lexsis_brand.brand_kit`, `lexsis_brand.list_themes`, `lexsis_brand.get_theme`, `lexsis_brand.navigation`, `lexsis_brand.compile_theme` |
