@@ -37,8 +37,8 @@ continue only after they agree.
 | Which product page design is better across products? | Product template test | `lexsis_drafts.page_split_create` with `resource_type: "product"` and `scope`. |
 | Which collection page design is better? | Collection template test | `lexsis_drafts.page_split_create` with `resource_type: "collection"` and `scope`. |
 | Which page is better for one audience only? | Audience-scoped test | One of the tests above plus `audience`, an id from `lexsis_pages.page_audiences_get` on the control page. |
-| Does this audience's own version beat the normal page? | Segment with holdout (not a split test) | `references/segments.md`: on a published page, save the segment with `holdout_pct`, then read `lexsis_analytics.page_segments`. |
-| The audience is too small, or the message is simply right for them | Personalize, do not test | `references/segments.md`; the page must be published. |
+| Does this audience's own version beat the normal page? | Segment with holdout (not a split test) | `references/segments.md`: on a published page, save the segment as a draft with `holdout_pct`, share its preview links, publish it with `lexsis_live_ops.page_audiences_publish` after approval, then read `lexsis_analytics.page_segments`. |
+| The audience is too small, or the message is simply right for them | Personalize, do not test | `references/segments.md`; the page must be published. The segment is saved as a draft, previewed, and published after approval. |
 
 `lexsis_drafts.experiment_create` is the legacy blueprint-variant path. Use it
 only when the user asks for it by name.
@@ -81,8 +81,9 @@ Audience-scoped tests:
 - A campaign (UTM) audience works on any test without a theme arm. A visitor
   audience (new or returning, visit number and so on) works only on a template
   test; a shareable link refuses it.
-- While the test is a draft, running or paused, saving the control page's
-  audiences can return a 409 because the test depends on that rule.
+- While the test is a draft, running or paused, publishing or restoring the
+  control page's audiences can return a 409 (`AUDIENCE_IN_USE`) because the
+  test depends on that rule. Saving a draft does not check this.
 
 Segments and tests together:
 
@@ -105,10 +106,11 @@ order:
    audience-scoped test per ad audience (`audience` on
    `lexsis_drafts.page_split_create`) and write the message into its arm
    pages, or run one test per ad with its own arm pages and `/e/` link.
-3. Is there a winner? End the test, publish the winning page, add segments
-   with `holdout_pct`, then point each ad at its segment's `ad_url`,
-   or let a campaign-level UTM rule route it (`references/segments.md`,
-   "Which link or rule").
+3. Is there a winner? End the test, publish the winning page, save the
+   segments as a draft with `holdout_pct`, share the preview links, and
+   publish them after approval. Then point each ad at its segment's live
+   `ad_url`, or let a campaign-level UTM rule route it
+   (`references/segments.md`, "Which link or rule").
 
 | Setup | Per-ad message | Page comparison | Cost |
 |---|---|---|---|

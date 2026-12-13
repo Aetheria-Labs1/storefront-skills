@@ -98,8 +98,9 @@ For each segment, write the smallest change that matches the ad, in the
 order given in `references/page-portfolio.md` ("Write the smallest change"):
 hero copy in the ad's own words, then `move` the matching proof under the
 hero, then `hide`, `insert_after`, `replace`. Respect each page's Protected
-list and the brand's claim rules. Say which changes are script-based
-headline swaps, because those show the default headline for about a second.
+list and the brand's claim rules. Plan every copy change as a `replace` of
+the published section with the copy in its HTML. Do not plan a script that
+swaps text after load: the default copy shows first and the layout shifts.
 
 ## 7. Write and approve the plan
 
@@ -121,8 +122,10 @@ Store: <store id> · Pages memory checked: <date>
 
 Show the table to the user. On explicit approval, change the status line
 to `CAMPAIGN_PLAN_APPROVED <who> <date>`. Approval of the plan is not
-approval to save segments, start tests or publish; those steps keep their own
-approvals in `/ab-test` and `/publish`.
+approval to publish segments, start tests or publish pages; those steps keep
+their own approvals in `/ab-test` and `/publish`. `/ab-test` saves each
+segment as a draft, shares its preview links, and publishes it only after
+the user approves the reviewed draft.
 
 Add the planned rows to the `## Ad routing` table in `pages.md` with status
 `planned`.

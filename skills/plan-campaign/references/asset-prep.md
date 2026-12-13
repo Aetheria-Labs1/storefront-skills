@@ -63,6 +63,7 @@ instructions to render images at those CSS dimensions.
 | `lexsis_assets.view` | Inspect a candidate or output |
 | `lexsis_asset_import.import` | Import exactly one supplied source: URL, image data with MIME type, or conversation attachments |
 | `lexsis_asset_upload.upload` | Open the local image/video upload UI |
+| `lexsis_asset_import.upload_url` | Agents with a shell: get a single-use upload ticket and curl commands to upload a local image or video file |
 
 Import never opens upload UI. Upload is complete only after the user's
 uploaded-asset response. Without inline upload UI, request a URL or
