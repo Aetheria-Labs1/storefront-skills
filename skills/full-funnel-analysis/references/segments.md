@@ -60,17 +60,31 @@ State these to the user with the links:
 - The browser keeps the segment for 30 days. On a page that also has a
   visitor rule the link works on the click and is not remembered. QA the
   default page with `default_preview_url` or a private window.
+- These links exist only for published segments. A draft has preview links
+  instead, and those are for review only.
 
 ## Write a segment version
 
 Segments need a published page. Overrides target `section_ids`, and those
-exist only for the sections of the published version. Publish first (with
-approval), then write segments.
+exist only for the sections of the published version. Publish the page first
+(with approval), then write segments.
 
-1. Read `lexsis_pages.page_audiences_get`: current `audiences.rules`,
-   `holdout_pct`, `holdout_effective` and `holdout_reason`, `section_ids`
-   (the published sections an override can target), `segment_links` and
-   `default_preview_url`. An unpublished page has no `section_ids`.
+A segment is built as a draft, reviewed on preview links, and published only
+after the user approves it. `lexsis_drafts.page_audiences_set` never changes
+what a visitor sees. Only `lexsis_live_ops.page_audiences_publish` and
+`lexsis_live_ops.page_audiences_restore` do.
+
+1. Read `lexsis_pages.page_audiences_get`. `audiences`, `segment_links` and
+   the top-level `default_preview_url` describe what visitors get today.
+   `draft` is the unpublished config (`revision_id`, `audiences`,
+   `updated_at`, `created_by`, `warnings`, `preview_links`,
+   `default_preview_url`, `preview_expires_at`), and
+   `has_unpublished_changes` says whether it differs from what is served.
+   Also read `holdout_pct`, `holdout_effective`, `holdout_reason` and
+   `section_ids` (the published sections an override can target). An
+   unpublished page has no `section_ids`. When a draft already exists, tell
+   the user, and start from `draft.audiences` instead of `audiences` so its
+   changes are not lost.
 2. Define the audience with conditions. Campaign: `utm_source`, `utm_medium`,
    `utm_campaign`, `utm_content`, `utm_term` with `equals`, `starts_with` or
    `contains`. Visitor: `visitor_type` (`new` or `returning`), `visit_number`,
@@ -81,35 +95,104 @@ approval), then write segments.
    link or rule" above matches a campaign naming convention with
    `starts_with` rather than listing campaigns one by one. Put the most specific rule
    first.
-3. Write the version as overrides on published sections: `replace`
-   (`section_id` and `section`), `hide` (`section_id`), `insert_after`
-   (`section_id` and a `section` with a new unique `id`), or `move`
-   (`section_id` and `after_section_id`). Give every override section its
+3. Write the version as overrides on published sections: `patch`
+   (`section_id` and `blocks`), `replace` (`section_id` and `section`),
+   `hide` (`section_id`), `insert_after` (`section_id` and a `section` with
+   a new unique `id`), or `move` (`section_id` and `after_section_id`). Use
+   `patch` for copy, image and link changes (see "Patch: change single
+   elements"). Give every override section its
    own `css`; the page's compiled CSS may not cover new markup. Follow
-   "Override rules" below.
+   "Segment copy is server-rendered" and "Override rules" below.
 4. Keep brand identity and true product facts. Every claim, review, offer and
    asset in an override meets the same proof, offer and asset rules as the
    base page.
-5. Show the user the audience, the changed sections and the copy, and wait
-   for approval. A save goes live on the next visit with no publish step.
-6. Save with `lexsis_drafts.page_audiences_set`. It replaces the whole setup:
-   send every rule to keep and the current `holdout_pct`. On a published
-   page an override that names a section the page does not have fails the
+5. Save the draft with `lexsis_drafts.page_audiences_set`. It replaces the
+   draft's whole setup: send every rule to keep and the current
+   `holdout_pct`. Pass `expected_updated_at` (`draft.updated_at` from step 1)
+   when a draft existed; a 409 with `error_code: STALE_DRAFT` means someone
+   changed the draft since: read it again, merge, and save again. The
+   response has `status: "draft"`, `live: false`, `next_step` and `draft`.
+   Every save makes a new revision: `draft.revision_id` changes, and the
+   preview links of the earlier save stop working. Always use the
+   `draft.revision_id` and `draft.preview_links` of the latest save.
+   Its `segment_links` still describe what is published, not this draft. An
+   override that names a section the published page does not have fails the
    save with `error_code: INVALID_OVERRIDE`: fix each `errors[].path` using
-   `valid_section_ids` and save again. Relay every entry of the response's
-   `warnings` to the user (a `replace` that drops islands, a page that is an
-   arm of an active test).
-7. Give the user the links as a list of segment name and link:
-   `segment_links[].ad_url` for a segment that is per ad (paste it as that
-   ad's website URL and change nothing else) and `segment_links[].url` for Klaviyo, WhatsApp and
-   SMS sends and for QA. Either link puts everyone who opens it in the
-   segment, whatever UTMs sit next to it; the holdout still applies.
+   `valid_section_ids` and save again. A `patch` that names an element the
+   section does not have fails with `error_code: UNKNOWN_BLOCKS`: read the
+   section's elements again and use the ids in `section_blocks`.
+6. Read `draft.warnings`. Fix every warning that starts with
+   `CLIENT_SIDE_SWAP:` (see "Segment copy is server-rendered") and save
+   again; publish refuses a draft that has one. A warning that starts with
+   `Publishing will be refused:` means a test depends on a rule the draft
+   drops or changes: keep that rule or tell the user the test must end
+   first. Relay every other warning to the user (a `replace` that drops
+   islands, a page that is an arm of an active test).
+7. QA the draft on its preview links, at phone and desktop widths:
+   `draft.preview_links[]` (`segment_id`, `name`, `url`), one per segment,
+   and `draft.default_preview_url`, the same page with no segment. Check the
+   hero text, the section order and that the buy box works. The copy must be
+   right in the first paint, with no text change and no layout shift after
+   load.
+8. Give the user the preview links as a list of segment name and link, plus
+   `draft.default_preview_url`, and ask them to review on a phone and on
+   desktop. Say these facts with the links: they are signed and work until
+   `draft.preview_expires_at` (7 days from the read that returned them)
+   and only until this draft is saved again, published or discarded; they
+   render the draft on the published page version;
+   opening one does not put the browser in the segment, is not counted in
+   analytics and is never held out. Preview links are for review only.
+   Never put one in an ad or a send.
+9. Wait for the user's explicit approval to publish the segments on that
+   page. Approval of a plan or of the copy is not approval to publish. If
+   the draft is saved again after the review, the approval no longer
+   holds: read the new `draft.revision_id`, share the new
+   `draft.preview_links`, and ask again.
+10. Publish with `lexsis_live_ops.page_audiences_publish`:
+    `expected_revision` is the `draft.revision_id` the user reviewed, and
+    `change_note` (optional, up to 200 characters) says what changed. The
+    segments are live from the next render. Errors: `NO_DRAFT` (nothing to
+    publish; save a draft first), `STALE_REVISION` (the draft was saved again or
+    replaced after the review, so it is not the revision the user
+    reviewed: read it, share its new preview links, ask again), `AUDIENCE_IN_USE` (a draft, running or paused test depends on a
+    rule the publish would drop or change; keep the rule or end the test),
+    `CLIENT_SIDE_SWAP` (rewrite the override as a `replace`, save, review
+    and publish again). Send `allow_client_swap: true` only when the script
+    is genuinely interactive and the user, told that it shifts the layout,
+    asks for exactly that.
+11. Only now give the user the live links, from the publish response, as a
+    list of segment name and link: `segment_links[].ad_url` for a segment
+    that is per ad (paste it as that ad's website URL and change nothing
+    else) and `segment_links[].url` for Klaviyo, WhatsApp and SMS sends.
+    Either link puts everyone who opens it in the segment, whatever UTMs sit
+    next to it; the holdout still applies. Live links exist only for
+    published segments and are the only links to use in sends and ads.
+12. Check each live link once in a fresh incognito window. A browser
+    remembers the segment it landed in for 30 days (for the tab only where
+    storage consent is missing) and reloads the plain URL into it. When a
+    visitor is reloaded into a remembered or visitor-rule segment, the page
+    is hidden for that moment (at most 2.5 seconds) so the default version
+    does not flash first. To see the default page in such a browser, open
+    the top-level `default_preview_url` (the page with `?lx_aud=default`).
 
-8. QA each segment in a fresh incognito window. A browser remembers the
-   segment it landed in for 30 days (for the tab only where storage consent
-   is missing) and reloads the plain URL into it. To see the default page in
-   such a browser, open `default_preview_url` (the page with
-   `?lx_aud=default`).
+`lexsis_drafts.page_audiences_discard` drops the draft and its preview links
+stop working; what visitors get does not change.
+`lexsis_drafts.page_audiences_clear` saves a draft with no rules: the
+segments are removed only when that draft is published, with the same
+approval as any publish.
+
+### Undo a publish
+
+1. Read `lexsis_pages.page_audiences_history`: the draft and every config the
+   page has served, newest first. Each entry has `revision_id`, `status`,
+   `created_by`, `change_note`, dates, the segment ids and names, and
+   `holdout_pct`. The entry with status `published` is served now. An
+   earlier config that a later publish replaced is the one to restore.
+2. Show the user the revision to go back to and wait for explicit approval.
+3. Call `lexsis_live_ops.page_audiences_restore` with that `revision_id`. It
+   serves that config again from the next render, as a new revision. The
+   current draft is kept. `AUDIENCE_IN_USE` means a test depends on rules the
+   restore would drop or change.
 
 ### Example: `lexsis_drafts.page_audiences_set`
 
@@ -130,10 +213,10 @@ approval), then write segments.
         "overrides": [
           {
             "op": "replace",
-            "section_id": "benefits",
+            "section_id": "hero",
             "section": {
-              "html": "<section class=\"rt-benefits\"><h2>Welcome back</h2><p>Your pick is still in stock.</p></section>",
-              "css": ".rt-benefits{padding:48px 16px}"
+              "html": "<section class=\"rt-hero\"><h1>Welcome back</h1><p>Your pick is still in stock.</p><a href=\"#buy\">Finish your order</a></section>",
+              "css": ".rt-hero{padding:48px 16px}"
             }
           },
           { "op": "hide", "section_id": "press" },
@@ -157,7 +240,101 @@ approval), then write segments.
 `value` is always a string (`"2"`, `"true"`). `match` is `all` (default) or
 `any`. `replace` keeps the target's id; `hide` and `move` take no `section`;
 `insert_after` needs a new `section.id`, and a 422 names an id that collides
-with the page's own sections. `section.js` is optional.
+with the page's own sections. `section.js` is optional and is only for
+interaction, never for changing text. The response is a draft: nothing above
+is live until `lexsis_live_ops.page_audiences_publish`.
+
+### Segment copy is server-rendered
+
+A segment's copy must be in the first HTML response. Section scripts run
+after the page has painted, so text changed by a script shows the default
+copy first and then shifts the layout.
+
+- A copy, image or link change is a `patch` of the published section's
+  elements (see "Patch: change single elements"). The rest of the section
+  stays the parent page's, so later edits to the parent still reach the
+  segment.
+- When the segment needs different structure (more or fewer elements, a
+  different layout), use a `replace` of the published section. Read the
+  section with `lexsis_pages.section_source`, edit the copy, keep its
+  `<lx-island>` markup, and send the result as `section.html`. The `replace`
+  of `hero` in the example above is this pattern (that hero has no islands).
+- A theme-only change (colours, spacing, a background) is an `insert_after`
+  whose `section` has `css` and no `js`.
+- Never change text with a section script after load. The wrong pattern is
+  an `insert_after` of a hidden section whose `js` sets `textContent` or
+  `innerHTML` on another section:
+
+```json
+{
+  "op": "insert_after",
+  "section_id": "hero",
+  "section": {
+    "id": "rt-swap",
+    "html": "<div hidden></div>",
+    "js": "document.querySelector('#hero h1').textContent = 'Welcome back'"
+  }
+}
+```
+
+A draft with that pattern comes back with a warning that starts with
+`CLIENT_SIDE_SWAP:`, and publish refuses it with
+`error_code: CLIENT_SIDE_SWAP`. Rewrite it as a `patch`, or as a `replace`
+when the structure differs, and save again.
+
+### Patch: change single elements
+
+A `patch` changes named elements of one published section and leaves
+everything else as the parent page has it.
+
+1. Read the section's elements: `lexsis_pages.page_audiences_get` with
+   `page_id` and `section_id`. `section_blocks.blocks[]` lists each element
+   with `id` (10 hex characters), `tag`, `text`, `has_children`, and for
+   images and links `src`, `alt` and `href`.
+2. Send the changes keyed by element id:
+
+```json
+{
+  "op": "patch",
+  "section_id": "hero",
+  "blocks": {
+    "967a8eb90c": { "text": "Welcome back" },
+    "88c07fd5fa": { "text": "See the offer", "attrs": { "href": "#offers" } },
+    "509762d877": { "attrs": { "src": "https://cdn.example.com/a.jpg", "alt": "Bundle" } }
+  }
+}
+```
+
+- Each element takes `text`, `attrs` (for example `href`, `src`, `alt`) or
+  `style` (CSS property and value), at least one of them. Event handler
+  attributes are refused.
+- Set `text` on an element with `has_children: false`. Setting it on an
+  element with children replaces those children.
+- A patch takes 1 to 40 elements. One section takes one `patch` per segment.
+- Element ids come from the published section's structure. Never invent
+  one, and never reuse ids from another section or page.
+- The save records the section's structure with the override. Send the
+  override back unchanged on later saves; do not edit `base_hash`.
+
+### Stale overrides
+
+When the parent page is published again, an override can stop fitting it.
+`page_audiences_get` returns `stale_overrides[]` for the published segments
+and `draft.stale_overrides[]` for the draft, each with `audience_id`,
+`section_id`, `op` and `reason`:
+
+- `structure_changed` (a `patch`): the section's elements changed, so the
+  patch is not applied and the segment shows the parent's section. Read the
+  elements again and save the patch with the new ids.
+- `section_changed` (a `replace`): the parent section was edited after the
+  segment's copy of it was written. The segment still shows its own copy.
+  Compare the two and rebuild the `replace` from the new parent section
+  when the parent's change should reach the segment.
+- `section_missing`: the section was removed from the page. Drop the
+  override or point it at another section.
+
+Check `stale_overrides` whenever you read a page's segments and after every
+publish of the parent page, and tell the user which segments need a rebuild.
 
 ### Override rules
 
@@ -165,8 +342,8 @@ with the page's own sections. `section.js` is optional.
   ProductGallery, QuantityBreaks, ReviewList and so on). Write each one as
   on the page source: `<lx-island name="...">` with its JSON `<script>`
   child. The save compiles them, and the stored `html` comes back in
-  compiled form. An island left out is removed for that segment; the save's
-  `warnings` names it.
+  compiled form. An island left out is removed for that segment;
+  `draft.warnings` names it.
 - `<lx-island>` markup that does not compile fails the save with
   `error_code: INVALID_OVERRIDE`. An override is one section and takes no
   motion modules.
@@ -176,9 +353,6 @@ with the page's own sections. `section.js` is optional.
   the other sections after it instead. Never move a section with JS.
 - Do not use `move` until the user confirms the platform release that
   contains it is live: an older server drops the whole rule.
-
-`lexsis_drafts.page_audiences_clear` removes every segment. A 409 means a
-draft, running or paused test depends on a rule the save would drop or change.
 
 ## Holdout and results
 
@@ -200,8 +374,12 @@ filter.
 
 ## Limits
 
-- 20 segments per page, 10 conditions and 20 overrides per segment.
+- 20 segments per page, 10 conditions and 20 overrides per segment. A
+  `patch` changes up to 40 elements.
 - Segments apply where Lexsis renders the page live: a connected custom
   domain and `/a/lp/<handle>` on the store. The Shopify `/pages/<handle>` copy
   is a static snapshot.
 - Segments are not access control: anyone can open a segment link.
+- One draft per page. A save replaces the whole draft with a new revision.
+- Preview links work for 7 days and only for the revision they were made
+  for. Saving again, publishing or discarding the draft ends them.

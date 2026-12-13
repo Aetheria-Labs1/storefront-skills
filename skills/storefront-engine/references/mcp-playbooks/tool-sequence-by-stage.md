@@ -114,6 +114,30 @@ See `review-loop.md`.
 | `lexsis_analytics.experiment` | R | evaluate |
 | `lexsis_live_ops.scale_winner` | W ! | legacy experiments only |
 
+## Segments (on a published page)
+
+See `segments.md`. A save is a draft; only the two `lexsis_live_ops` calls
+change what visitors get.
+
+| Order | Call | Type | Purpose |
+|---|---|---|---|
+| 1 | `lexsis_pages.page_audiences_get` | R | served rules, live `segment_links`, `section_ids`, and `draft` |
+| 2 | `lexsis_pages.section_source` | R | source of each section a `replace` will change |
+| 3 | `lexsis_drafts.page_audiences_set` | W | save the draft; read `draft.warnings` and fix `CLIENT_SIDE_SWAP:` |
+| 4 | share `draft.preview_links` and `draft.default_preview_url` | - | user reviews on phone and desktop; wait for approval |
+| 5 | `lexsis_live_ops.page_audiences_publish` | W ! | publish the reviewed `draft.revision_id` as `expected_revision`; `STALE_REVISION` if the draft was saved after the review |
+| 6 | hand out `segment_links[].url` and `.ad_url` | - | live links, only after the publish |
+| 7 | `lexsis_analytics.page_segments` | R | results against the holdout |
+
+Every save in step 3 makes a new `draft.revision_id` and ends the earlier
+preview links. After any re-save, repeat step 4 with the new links before
+step 5.
+
+`lexsis_drafts.page_audiences_clear` (W) saves an empty draft and
+`lexsis_drafts.page_audiences_discard` (W) drops the draft. To undo a publish:
+`lexsis_pages.page_audiences_history` (R), then
+`lexsis_live_ops.page_audiences_restore` (W !) with the chosen `revision_id`.
+
 ## Invariants
 
 - Asset search and view precede generation.
@@ -121,5 +145,7 @@ See `review-loop.md`.
 - Concepts never fill production slots.
 - `ASSETS_READY` requires permanent verified bindings.
 - Page creation is not publication.
+- A segment save is a draft. Preview links are for review; live segment
+  links exist only after `lexsis_live_ops.page_audiences_publish`.
 - No `lexsis_live_ops` call runs without explicit approval for the named
   resource and version.

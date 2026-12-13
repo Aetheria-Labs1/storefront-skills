@@ -48,7 +48,7 @@ Compile fails on any of these. Full list and the lifecycle API:
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
-| `references/segments.md` | when a change is for one audience only (a segment version, its link, holdout and results) |
+| `references/segments.md` | when a change is for one audience only (a segment version saved as a draft, its preview links, publishing after approval, its live link, holdout and results) |
 | `references/review-loop.md` | collecting reviewer comments on the preview and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
@@ -58,7 +58,8 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
 `lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
-`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
+`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`,
+`lexsis_drafts.page_audiences_discard`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
 `lexsis_asset_select.select`,
 `lexsis_asset_import.import`, `lexsis_asset_upload.upload`,
@@ -71,6 +72,17 @@ mode, the default) or `lexsis_build.get`, `lexsis_build.patch`,
 router/action discovery. A zero-result directory lookup does not make page or
 analytics data unavailable. If the actual live read fails, state that
 limitation; generic CRO guidance is not a substitute for live evidence.
+
+A change for one audience is a segment, not a page edit. Save it as a draft
+with `lexsis_drafts.page_audiences_set`, read `draft.warnings`, and give the
+user `draft.preview_links` and `draft.default_preview_url` to review on a
+phone and on desktop. The draft is not live. Publish it with
+`lexsis_live_ops.page_audiences_publish` (the reviewed `draft.revision_id` as
+`expected_revision`) only after the user explicitly approves that draft, and
+hand out live `segment_links` only after that. Every save makes a new
+`draft.revision_id` and new preview links: after any re-save, share the new
+links and ask again. Follow
+`references/segments.md`.
 
 ## Confirm the Objective
 

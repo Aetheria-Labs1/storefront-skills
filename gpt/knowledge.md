@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.27.1; 15 skills; 57 active islands -->
+     storefront-skills v9.28.0; 15 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -19,15 +19,18 @@ Start every run with the store's page memory: read
 `page_audiences_get`, running tests), correct any drift, and know why each
 page exists, what may change on it and what it has proven before proposing
 anything. Write the outcome back to `pages.md` in the same turn as every
-publish, segment save, test start, stop or refresh, and user decision.
+publish, segment draft save, segment publish or restore, test start, stop
+or refresh, and user decision.
 
 When the user brings a batch of ads and there is no approved plan, run
 `/plan-campaign` first. With a `campaign-plan.md` marked
-`CAMPAIGN_PLAN_APPROVED`, carry out its segment and test rows: get approval
-to save, write the segments (steps 4 and 5 of "Ad batches" in
-`references/page-portfolio.md`), set up the tests below, QA each link, and
-return the paste-ready ad name and link table. Mark each executed row `live`
-in `pages.md`.
+`CAMPAIGN_PLAN_APPROVED`, carry out its segment and test rows: save the
+segments as a draft (steps 4 and 5 of "Ad batches" in
+`references/page-portfolio.md`), QA the draft on its preview links, give the
+user the preview links, publish the segments only after explicit approval,
+set up the tests below, check each live link, and return the paste-ready ad
+name and link table. Mark a segment row `live` in `pages.md` only after its
+publish.
 
 Read `references/ab-testing.md` and
 `references/consumer-behavior-cro.md`. Read `references/segments.md` when the
@@ -48,8 +51,11 @@ desktop and mobile widths. For Lexsis state, use
 mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
 `lexsis_drafts.page_split_create` and `lexsis_drafts.page_split_update`
 (Shopify-page, whole-page and product/collection template tests),
-`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set` and
-`lexsis_analytics.page_segments` (audiences, segment holdout and results), `lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
+`lexsis_pages.page_audiences_get`, `lexsis_pages.page_audiences_history`,
+`lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`,
+`lexsis_drafts.page_audiences_discard` and `lexsis_analytics.page_segments`
+(audiences, segment drafts and their preview links, holdout and results),
+`lexsis_analytics.page_split_get`, `lexsis_analytics.page_split_list`,
 `lexsis_drafts.page_split_prepare` (freeze and render the arms of a draft
 test), and `lexsis_drafts.experiment_create` (legacy blueprint variants). Bring
 a running test's arms up to date with `lexsis_live_ops.experiment_refresh` only
@@ -58,6 +64,17 @@ after explicit approval.
 Use `lexsis_live_ops.page_split_control` (start, pause, resume, stop, winner),
 `lexsis_live_ops.publish` and `lexsis_live_ops.scale_winner` only after
 explicit approval that names the test and the step.
+
+Segments are built as a draft. `lexsis_drafts.page_audiences_set` saves a
+draft that no visitor sees. Read `draft.warnings`, give the user
+`draft.preview_links` and `draft.default_preview_url` to review on a phone
+and on desktop, and wait. Use `lexsis_live_ops.page_audiences_publish` (with
+the reviewed `draft.revision_id` as `expected_revision`) and
+`lexsis_live_ops.page_audiences_restore` only after explicit approval that
+names the page. Every save makes a new `draft.revision_id` and new preview
+links, and ends the earlier ones: after any re-save, share the new links and
+ask for approval again. Hand out live `segment_links` only after the publish. Steps,
+errors and the server-rendered copy rule are in `references/segments.md`.
 
 Follow `references/ab-testing.md`:
 
@@ -1255,7 +1272,7 @@ Compile fails on any of these. Full list and the lifecycle API:
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
-| `references/segments.md` | when a change is for one audience only (a segment version, its link, holdout and results) |
+| `references/segments.md` | when a change is for one audience only (a segment version saved as a draft, its preview links, publishing after approval, its live link, holdout and results) |
 | `references/review-loop.md` | collecting reviewer comments on the preview and applying them |
 | `references/authoring/css-and-styling.md`, `references/animation-system.md` | before any CSS, class or motion change |
 | `references/lexsis-design-capabilities.md` | optional deeper design guidance |
@@ -1265,7 +1282,8 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
 `lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
-`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
+`lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`,
+`lexsis_drafts.page_audiences_discard`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
 `lexsis_asset_select.select`,
 `lexsis_asset_import.import`, `lexsis_asset_upload.upload`,
@@ -1278,6 +1296,17 @@ mode, the default) or `lexsis_build.get`, `lexsis_build.patch`,
 router/action discovery. A zero-result directory lookup does not make page or
 analytics data unavailable. If the actual live read fails, state that
 limitation; generic CRO guidance is not a substitute for live evidence.
+
+A change for one audience is a segment, not a page edit. Save it as a draft
+with `lexsis_drafts.page_audiences_set`, read `draft.warnings`, and give the
+user `draft.preview_links` and `draft.default_preview_url` to review on a
+phone and on desktop. The draft is not live. Publish it with
+`lexsis_live_ops.page_audiences_publish` (the reviewed `draft.revision_id` as
+`expected_revision`) only after the user explicitly approves that draft, and
+hand out live `segment_links` only after that. Every save makes a new
+`draft.revision_id` and new preview links: after any re-save, share the new
+links and ask again. Follow
+`references/segments.md`.
 
 ## Confirm the Objective
 
@@ -1796,8 +1825,9 @@ For each segment, write the smallest change that matches the ad, in the
 order given in `references/page-portfolio.md` ("Write the smallest change"):
 hero copy in the ad's own words, then `move` the matching proof under the
 hero, then `hide`, `insert_after`, `replace`. Respect each page's Protected
-list and the brand's claim rules. Say which changes are script-based
-headline swaps, because those show the default headline for about a second.
+list and the brand's claim rules. Plan every copy change as a `replace` of
+the published section with the copy in its HTML. Do not plan a script that
+swaps text after load: the default copy shows first and the layout shifts.
 
 ## 7. Write and approve the plan
 
@@ -1819,8 +1849,10 @@ Store: <store id> · Pages memory checked: <date>
 
 Show the table to the user. On explicit approval, change the status line
 to `CAMPAIGN_PLAN_APPROVED <who> <date>`. Approval of the plan is not
-approval to save segments, start tests or publish; those steps keep their own
-approvals in `/ab-test` and `/publish`.
+approval to publish segments, start tests or publish pages; those steps keep
+their own approvals in `/ab-test` and `/publish`. `/ab-test` saves each
+segment as a draft, shares its preview links, and publishes it only after
+the user approves the reviewed draft.
 
 Add the planned rows to the `## Ad routing` table in `pages.md` with status
 `planned`.
@@ -7601,6 +7633,30 @@ See `review-loop.md`.
 | `lexsis_analytics.experiment` | R | evaluate |
 | `lexsis_live_ops.scale_winner` | W ! | legacy experiments only |
 
+## Segments (on a published page)
+
+See `segments.md`. A save is a draft; only the two `lexsis_live_ops` calls
+change what visitors get.
+
+| Order | Call | Type | Purpose |
+|---|---|---|---|
+| 1 | `lexsis_pages.page_audiences_get` | R | served rules, live `segment_links`, `section_ids`, and `draft` |
+| 2 | `lexsis_pages.section_source` | R | source of each section a `replace` will change |
+| 3 | `lexsis_drafts.page_audiences_set` | W | save the draft; read `draft.warnings` and fix `CLIENT_SIDE_SWAP:` |
+| 4 | share `draft.preview_links` and `draft.default_preview_url` | - | user reviews on phone and desktop; wait for approval |
+| 5 | `lexsis_live_ops.page_audiences_publish` | W ! | publish the reviewed `draft.revision_id` as `expected_revision`; `STALE_REVISION` if the draft was saved after the review |
+| 6 | hand out `segment_links[].url` and `.ad_url` | - | live links, only after the publish |
+| 7 | `lexsis_analytics.page_segments` | R | results against the holdout |
+
+Every save in step 3 makes a new `draft.revision_id` and ends the earlier
+preview links. After any re-save, repeat step 4 with the new links before
+step 5.
+
+`lexsis_drafts.page_audiences_clear` (W) saves an empty draft and
+`lexsis_drafts.page_audiences_discard` (W) drops the draft. To undo a publish:
+`lexsis_pages.page_audiences_history` (R), then
+`lexsis_live_ops.page_audiences_restore` (W !) with the chosen `revision_id`.
+
 ## Invariants
 
 - Asset search and view precede generation.
@@ -7608,6 +7664,8 @@ See `review-loop.md`.
 - Concepts never fill production slots.
 - `ASSETS_READY` requires permanent verified bindings.
 - Page creation is not publication.
+- A segment save is a draft. Preview links are for review; live segment
+  links exist only after `lexsis_live_ops.page_audiences_publish`.
 - No `lexsis_live_ops` call runs without explicit approval for the named
   resource and version.
 
@@ -7631,11 +7689,11 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_campaigns` | `lexsis_campaigns.creatives`, `lexsis_campaigns.analyze`, `lexsis_campaigns.frames`, `lexsis_campaigns.personas`, `lexsis_campaigns.match_persona` |
 | `lexsis_brand` | `lexsis_brand.page_context` (call first: store kit, resolved CTA colour, warnings, voice, nav, inspiration kits), `lexsis_brand.context`, `lexsis_brand.brand_kit`, `lexsis_brand.list_themes`, `lexsis_brand.get_theme`, `lexsis_brand.navigation`, `lexsis_brand.compile_theme` |
 | `lexsis_catalog` | `lexsis_catalog.list`, `lexsis_catalog.get`, `lexsis_catalog.reviews_status`, `lexsis_catalog.reviews`, `lexsis_catalog.reviews_search`, `lexsis_catalog.review_collections`, `lexsis_catalog.review_collection_items` |
-| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback` |
+| `lexsis_pages` | `lexsis_pages.list`, `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`, `lexsis_pages.content`, `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.inspect`, `lexsis_pages.diff`, `lexsis_pages.integrity`, `lexsis_pages.qa`, `lexsis_pages.compile`, `lexsis_pages.compile_artifact`, `lexsis_pages.page_audiences_get` (what the page serves, plus the segment draft and its preview links), `lexsis_pages.page_audiences_history`, `lexsis_pages.comments_list`, `lexsis_pages.review_feedback` |
 | `lexsis_build` | `lexsis_build.get`, `lexsis_build.commit`, `lexsis_build.patch`, `lexsis_build.diff`, `lexsis_build.push_token` |
-| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.form_schema_create`, `lexsis_drafts.form_schema_update`, `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` (forms: `authoring/source-authoring.md`), `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
+| `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.form_schema_create`, `lexsis_drafts.form_schema_update`, `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` (forms: `authoring/source-authoring.md`), `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_audiences_discard` (segment drafts; not live until `lexsis_live_ops.page_audiences_publish`: `segments.md`), `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
 | `lexsis_page_create` | `lexsis_page_create.create` |
-| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval) |
+| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval), `lexsis_live_ops.page_audiences_publish` (make the reviewed segment draft live; explicit approval), `lexsis_live_ops.page_audiences_restore` (serve an earlier segment revision again; explicit approval) |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
 | `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_interactions` (what visitors did inside custom sections that call `lifecycle.track`), `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
