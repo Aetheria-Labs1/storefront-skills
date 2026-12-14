@@ -97,16 +97,20 @@ See `review-loop.md`.
 
 | Call | Type | Purpose |
 |---|---|---|
-| `lexsis_pages.review_feedback` | R | all open threads by section |
-| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all threads |
-| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread |
-| `lexsis_drafts.review_token_rotate` | W | only if a preview URL leaked |
+| `lexsis_pages.review_feedback` | R | all open threads by section; cart threads have `target: "cart"` |
+| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all page threads |
+| `lexsis_cart.get`; `lexsis_drafts.cart_edit`, `.cart_promotions_edit` | W | fix cart threads in the cart profile, never in the page |
+| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread; a cart note names the new cart version |
+| `lexsis_drafts.review_token_rotate` | W | only if a review or preview URL leaked |
 
 ## Stage 3: Publish and Experiment
 
 | Call | Type | Purpose |
 |---|---|---|
-| `lexsis_live_ops.publish` | W ! | publish the named approved version |
+| `lexsis_live_ops.publish` | W ! | publish the named approved version; only the page changed |
+| `lexsis_live_ops.cart_publish` | W ! | only the cart changed, or the cart was never published |
+| `lexsis_live_ops.publish_with_cart` | W ! | page draft and cart draft in one commit; neither goes live if either fails |
+| `lexsis_live_ops.cart_rollback`, `.rollback` | W ! | undo a joint publish to `previous.cart_version` and `previous.page_version`, then publish together again |
 | `lexsis_analytics.page`, `.timeseries`, `.attribution` | R | performance read |
 | `lexsis_drafts.page_duplicate`, `.page_split_create` | W | draft challengers and the test |
 | `lexsis_drafts.page_split_prepare` | W | freeze and render the arms; poll until ready |

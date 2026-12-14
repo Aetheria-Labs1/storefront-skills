@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.28.0; 15 skills; 57 active islands -->
+     storefront-skills v9.29.0; 15 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -330,6 +330,31 @@ and history because a lost response does not prove the write failed.
    Lexsis starts no browser; open returned URLs in your own browser and inspect
    mobile/desktop. Sample carts are in memory, block checkout and never touch
    `lx_cartId`. Computed estimates do not prove Shopify discount readiness.
+8. To review the cart with its page, send the page's `review_url` exactly as
+   returned, not a fixture URL. That cart is
+   the reviewer's own real cart, kept separate from their normal store cart,
+   with the cart draft's design. Prices and discounts are live, and checkout
+   places a real order that Lexsis tags `lexsis_review` and treats as a test
+   order. Rewards not live in Shopify yet stay hidden until the cart is
+   published. With no unpublished draft the link shows the live cart.
+
+## Cart review loop
+
+1. `lexsis_pages.review_feedback {page_id}`: cart threads are sections with
+   `target: "cart"` and `cart_module_id`; each thread has `cart_profile_id`,
+   `cart_version` and `cart_mode`.
+2. Fix a cart thread in the cart profile, never in the page:
+   `lexsis_cart.get`, then `lexsis_drafts.cart_edit`, or
+   `lexsis_drafts.cart_promotions_edit` for promotions.
+3. Close it with `lexsis_drafts.review_apply_done` and a note naming the new
+   cart version. `lexsis_drafts.comment_reply` and
+   `lexsis_drafts.comment_resolve` work on cart threads too.
+4. When the page draft and the cart draft should go live together, use
+   `lexsis_live_ops.publish_with_cart` with `{page_id, cart_profile_id,
+   expected_page_version, expected_cart_version}` after explicit approval of
+   both exact versions: if either side fails, neither goes live. The cart
+   must already have been published once. Use `cart_publish` when only the
+   cart changed. Errors and undo: `references/cart-profile-management.md`.
 
 Use real catalog and review data in custom modules. For example, a rotating
 review strip above checkout should use `ReviewCarousel` with an active review
@@ -2436,6 +2461,33 @@ Do not treat draft creation or a preview request as publishing approval.
 
 Do not publish while preview comment threads are open unless the user says so; see
 `references/review-loop.md`.
+
+## Page and cart together
+
+When the page draft and its cart draft were reviewed together
+(`references/review-loop.md`), publish both in one commit instead of two
+calls. Run the gate above for the page, then obtain explicit approval naming
+the exact page version and cart version, and call:
+
+```text
+lexsis_live_ops({ action: "publish_with_cart", args: { page_id, cart_profile_id, expected_page_version, expected_cart_version } })
+```
+
+If either side fails, neither goes live. Use plain `publish` when only the
+page changed and `cart_publish` when only the cart changed.
+
+- The cart must already have been published once; a never-published cart
+  needs `lexsis_live_ops.cart_publish` first.
+- `VERSION_CONFLICT`: re-read and re-review, then ask for approval of the
+  current versions.
+- `page_cart_mismatch`: the page does not use that cart.
+- `SHARED_CART_CONFIRMATION_REQUIRED` with `pages`: other live pages use the
+  same cart. Show those pages to the user and retry with
+  `confirm_shared_cart: true` only after they agree.
+- The result has `previous: {page_version, cart_version}`. To undo, call
+  `lexsis_live_ops.cart_rollback` to `previous.cart_version` (this makes a
+  cart draft) and `lexsis_live_ops.rollback` for the page to
+  `previous.page_version`, then publish together again.
 
 ## Quiz capture
 
@@ -4965,6 +5017,28 @@ Persisted draft bundles are immutable exact-byte objects in shared storage.
 Use the returned `/v/{slug}?preview=1` URL for hosted review. `/bundle/{hash}`
 is a local development and parity-test route and must never be reported as a
 production preview.
+
+## Publishing a page with its cart
+
+`lexsis_live_ops.publish_with_cart {page_id, cart_profile_id,
+expected_page_version, expected_cart_version}` publishes the page draft and
+its cart draft in one commit: if either side fails, neither goes live. It
+requires explicit user approval of the exact page and cart versions. Use
+plain `lexsis_live_ops.publish` when only the page changed and
+`lexsis_live_ops.cart_publish` when only the cart changed.
+
+- The cart must already have been published once. A never-published cart
+  needs `lexsis_live_ops.cart_publish` first.
+- `VERSION_CONFLICT`: re-read both drafts and review them again before
+  asking for approval of the current versions.
+- `page_cart_mismatch`: the page does not use that cart.
+- `SHARED_CART_CONFIRMATION_REQUIRED` with `pages`: other live pages use the
+  same cart. Show those pages to the user and retry with
+  `confirm_shared_cart: true` only after they agree.
+- The result has `previous: {page_version, cart_version}`. To undo, call
+  `lexsis_live_ops.cart_rollback` to `previous.cart_version` (this makes a
+  cart draft) and `lexsis_live_ops.rollback` for the page to
+  `previous.page_version`, then publish together again.
 
 ## Reporting a Defect
 
@@ -7663,16 +7737,20 @@ See `review-loop.md`.
 
 | Call | Type | Purpose |
 |---|---|---|
-| `lexsis_pages.review_feedback` | R | all open threads by section |
-| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all threads |
-| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread |
-| `lexsis_drafts.review_token_rotate` | W | only if a preview URL leaked |
+| `lexsis_pages.review_feedback` | R | all open threads by section; cart threads have `target: "cart"` |
+| `lexsis_build.get`, `.patch`, `.commit` | W | one edit for all page threads |
+| `lexsis_cart.get`; `lexsis_drafts.cart_edit`, `.cart_promotions_edit` | W | fix cart threads in the cart profile, never in the page |
+| `lexsis_drafts.review_apply_done` | W | reply and resolve per thread; a cart note names the new cart version |
+| `lexsis_drafts.review_token_rotate` | W | only if a review or preview URL leaked |
 
 ## Stage 3: Publish and Experiment
 
 | Call | Type | Purpose |
 |---|---|---|
-| `lexsis_live_ops.publish` | W ! | publish the named approved version |
+| `lexsis_live_ops.publish` | W ! | publish the named approved version; only the page changed |
+| `lexsis_live_ops.cart_publish` | W ! | only the cart changed, or the cart was never published |
+| `lexsis_live_ops.publish_with_cart` | W ! | page draft and cart draft in one commit; neither goes live if either fails |
+| `lexsis_live_ops.cart_rollback`, `.rollback` | W ! | undo a joint publish to `previous.cart_version` and `previous.page_version`, then publish together again |
 | `lexsis_analytics.page`, `.timeseries`, `.attribution` | R | performance read |
 | `lexsis_drafts.page_duplicate`, `.page_split_create` | W | draft challengers and the test |
 | `lexsis_drafts.page_split_prepare` | W | freeze and render the arms; poll until ready |
@@ -7740,7 +7818,7 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_build` | `lexsis_build.get`, `lexsis_build.commit`, `lexsis_build.patch`, `lexsis_build.diff`, `lexsis_build.push_token` |
 | `lexsis_drafts` | `lexsis_drafts.asset_generate`, `lexsis_drafts.theme_update`, `lexsis_drafts.page_replace`, `lexsis_drafts.page_patch`, `lexsis_drafts.page_attach_bundle`, `lexsis_drafts.page_update_section`, `lexsis_drafts.page_remove_section`, `lexsis_drafts.page_move_section`, `lexsis_drafts.page_update_head`, `lexsis_drafts.page_record_qa`, `lexsis_drafts.page_duplicate`, `lexsis_drafts.page_variation`, `lexsis_drafts.template_create`, `lexsis_drafts.template_update`, `lexsis_drafts.template_apply`, `lexsis_drafts.experiment_create`, `lexsis_drafts.cart_set`, `lexsis_drafts.cart_edit`, `lexsis_drafts.review_collection_create`, `lexsis_drafts.set_resource_template`, `lexsis_drafts.set_review_fallback`, `lexsis_drafts.send_feedback`, `lexsis_drafts.quiz_prepare`, `lexsis_drafts.form_schema_create`, `lexsis_drafts.form_schema_update`, `lexsis_drafts.form_schema_archive`, `lexsis_drafts.form_schema_unarchive` (forms: `authoring/source-authoring.md`), `lexsis_drafts.page_audiences_set`, `lexsis_drafts.page_audiences_clear`, `lexsis_drafts.page_audiences_discard` (segment drafts; not live until `lexsis_live_ops.page_audiences_publish`: `segments.md`), `lexsis_drafts.page_split_create`, `lexsis_drafts.page_split_update`, `lexsis_drafts.page_split_prepare`, `lexsis_drafts.comment_create`, `lexsis_drafts.comment_reply`, `lexsis_drafts.comment_resolve`, `lexsis_drafts.review_apply_done`, `lexsis_drafts.review_token_rotate` (review loop: `review-loop.md`) |
 | `lexsis_page_create` | `lexsis_page_create.create` |
-| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval), `lexsis_live_ops.page_audiences_publish` (make the reviewed segment draft live; explicit approval), `lexsis_live_ops.page_audiences_restore` (serve an earlier segment revision again; explicit approval) |
+| `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.publish_with_cart` (page draft + cart draft, one commit), `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval), `lexsis_live_ops.page_audiences_publish` (make the reviewed segment draft live; explicit approval), `lexsis_live_ops.page_audiences_restore` (serve an earlier segment revision again; explicit approval) |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
 | `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_interactions` (what visitors did inside custom sections that call `lifecycle.track`), `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
