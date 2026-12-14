@@ -782,6 +782,7 @@
       "delete",
       "rollback",
       "cart_publish",
+      "publish_with_cart",
       "cart_rollback",
       "cart_set_default",
       "template_publish",

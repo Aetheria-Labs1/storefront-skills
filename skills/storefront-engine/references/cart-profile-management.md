@@ -87,6 +87,30 @@ Publish responses return consistent top-level and `profile.used_by`, plus
 `changed_fields` and `pages_affected` (live pages using this profile). Replaying
 an already-published version returns no changed fields.
 
+## Cart review with a page
+
+Signed fixture URLs above are for isolated cart checks. To review a cart
+together with its page, send the page's `review_url`, exactly as returned
+(send `preview_url` only when no `review_url` is present). The cart on that link is the reviewer's own real cart,
+kept separate from their normal store cart, with the cart draft's design.
+Prices and discounts are live. Checkout places a real order, which Lexsis
+tags `lexsis_review` and treats as a test order. Rewards that are not live
+in Shopify yet stay hidden until the cart is published. With no unpublished
+draft, the link shows the live cart.
+
+Cart comment loop:
+
+1. `lexsis_pages.review_feedback {page_id}`. Cart threads are sections with
+   `target: "cart"` and `cart_module_id`; each thread has `cart_profile_id`,
+   `cart_version` and `cart_mode`.
+2. `lexsis_cart.get` with that `cart_profile_id`, then fix every cart thread
+   in the profile with `lexsis_drafts.cart_edit`, or
+   `lexsis_drafts.cart_promotions_edit` for promotions. Never fix a cart
+   thread in the page.
+3. `lexsis_drafts.review_apply_done` with a `note` naming the new cart
+   version. `lexsis_drafts.comment_reply` and `lexsis_drafts.comment_resolve`
+   work on cart threads too.
+
 ## Edit-loop response and CSS contract
 
 Draft writes return compact summaries by default; `response:"full"` returns
@@ -234,6 +258,7 @@ Capabilities report `lifecycle_access: "mcp_with_approval"` and
 | `lexsis_drafts` | `cart_assign_campaign` | `campaign_id`, `cart_profile_id` (nullable) |
 | `lexsis_live_ops` | `cart_publish` | `cart_profile_id`, `expected_version`, `allow_partial:false`, `skip_reward_ids:[]` |
 | `lexsis_live_ops` | `cart_rollback` | `cart_profile_id`, `target_version` |
+| `lexsis_live_ops` | `publish_with_cart` | `page_id`, `cart_profile_id`, `expected_page_version`, `expected_cart_version`, optional `confirm_shared_cart` |
 | `lexsis_live_ops` | `cart_set_default` | `store_id`, `cart_profile_id` |
 
 Presets: `default`, `subscription`, `aov_booster`. Creation and duplication are
@@ -319,6 +344,23 @@ campaign/page assignment change live resolution and require approval plus
 publish access. Campaign assignment is under drafts but is not draft-only.
 Archive blocks default or assigned profiles unless `reassign_to` is a published
 replacement in the same store. It preserves assignment priority/enabled state.
+
+`lexsis_live_ops.publish_with_cart` publishes a page draft and its cart draft
+in one commit: if either side fails, neither goes live. It needs explicit
+approval of both exact versions, and the cart must already have been
+published once; a never-published cart needs `cart_publish` first. Use
+`cart_publish` when only the cart changed and plain `lexsis_live_ops.publish`
+when only the page changed.
+
+- `VERSION_CONFLICT`: re-read both drafts and review them again.
+- `page_cart_mismatch`: the page does not use that cart.
+- `SHARED_CART_CONFIRMATION_REQUIRED` with `pages`: other live pages use the
+  same cart. Show those pages to the user and retry with
+  `confirm_shared_cart: true` only after they agree.
+- The result has `previous: {page_version, cart_version}`. To undo, call
+  `cart_rollback` to `previous.cart_version` (this makes a cart draft) and
+  `lexsis_live_ops.rollback` for the page to `previous.page_version`, then
+  publish together again.
 
 Shopify has no cross-mutation transaction. On failure the publisher compensates
 created/retired discounts; an unconfirmed cleanup returns

@@ -354,6 +354,21 @@ publish of the parent page, and tell the user which segments need a rebuild.
 - Do not use `move` until the user confirms the platform release that
   contains it is live: an older server drops the whole rule.
 
+## Reviewing segments
+
+The page's `review_url` (`review-loop.md`) and each draft preview link
+(`draft.preview_links`) have a toolbar with a Controls panel.
+
+- The Visitor tab has the same fields as segment conditions: UTM source,
+  medium, campaign, content and term; visitor type, visit number, days since
+  last visit, days since first visit, first touch source, has a saved cart
+  and is identified. It shows which segment that visitor gets, and Apply
+  reloads the page as that visitor.
+- "View as segment" picks a segment by name and fills the fields.
+- Limit, state it to the user: this checks the rules and the rendered page.
+  It does not exercise how a live browser works out visit counts or days,
+  which only runs for real visitors.
+
 ## Holdout and results
 
 `holdout_pct` (0 to 50) shows the published page to that share of matched

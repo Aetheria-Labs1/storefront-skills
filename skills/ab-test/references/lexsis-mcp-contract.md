@@ -214,6 +214,28 @@ Use the returned `/v/{slug}?preview=1` URL for hosted review. `/bundle/{hash}`
 is a local development and parity-test route and must never be reported as a
 production preview.
 
+## Publishing a page with its cart
+
+`lexsis_live_ops.publish_with_cart {page_id, cart_profile_id,
+expected_page_version, expected_cart_version}` publishes the page draft and
+its cart draft in one commit: if either side fails, neither goes live. It
+requires explicit user approval of the exact page and cart versions. Use
+plain `lexsis_live_ops.publish` when only the page changed and
+`lexsis_live_ops.cart_publish` when only the cart changed.
+
+- The cart must already have been published once. A never-published cart
+  needs `lexsis_live_ops.cart_publish` first.
+- `VERSION_CONFLICT`: re-read both drafts and review them again before
+  asking for approval of the current versions.
+- `page_cart_mismatch`: the page does not use that cart.
+- `SHARED_CART_CONFIRMATION_REQUIRED` with `pages`: other live pages use the
+  same cart. Show those pages to the user and retry with
+  `confirm_shared_cart: true` only after they agree.
+- The result has `previous: {page_version, cart_version}`. To undo, call
+  `lexsis_live_ops.cart_rollback` to `previous.cart_version` (this makes a
+  cart draft) and `lexsis_live_ops.rollback` for the page to
+  `previous.page_version`, then publish together again.
+
 ## Reporting a Defect
 
 `lexsis_drafts` action `send_feedback` files a bug or gap with the Lexsis dev

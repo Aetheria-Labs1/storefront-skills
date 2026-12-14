@@ -106,6 +106,31 @@ and history because a lost response does not prove the write failed.
    Lexsis starts no browser; open returned URLs in your own browser and inspect
    mobile/desktop. Sample carts are in memory, block checkout and never touch
    `lx_cartId`. Computed estimates do not prove Shopify discount readiness.
+8. To review the cart with its page, send the page's `review_url` exactly as
+   returned, not a fixture URL. That cart is
+   the reviewer's own real cart, kept separate from their normal store cart,
+   with the cart draft's design. Prices and discounts are live, and checkout
+   places a real order that Lexsis tags `lexsis_review` and treats as a test
+   order. Rewards not live in Shopify yet stay hidden until the cart is
+   published. With no unpublished draft the link shows the live cart.
+
+## Cart review loop
+
+1. `lexsis_pages.review_feedback {page_id}`: cart threads are sections with
+   `target: "cart"` and `cart_module_id`; each thread has `cart_profile_id`,
+   `cart_version` and `cart_mode`.
+2. Fix a cart thread in the cart profile, never in the page:
+   `lexsis_cart.get`, then `lexsis_drafts.cart_edit`, or
+   `lexsis_drafts.cart_promotions_edit` for promotions.
+3. Close it with `lexsis_drafts.review_apply_done` and a note naming the new
+   cart version. `lexsis_drafts.comment_reply` and
+   `lexsis_drafts.comment_resolve` work on cart threads too.
+4. When the page draft and the cart draft should go live together, use
+   `lexsis_live_ops.publish_with_cart` with `{page_id, cart_profile_id,
+   expected_page_version, expected_cart_version}` after explicit approval of
+   both exact versions: if either side fails, neither goes live. The cart
+   must already have been published once. Use `cart_publish` when only the
+   cart changed. Errors and undo: `references/cart-profile-management.md`.
 
 Use real catalog and review data in custom modules. For example, a rotating
 review strip above checkout should use `ReviewCarousel` with an active review

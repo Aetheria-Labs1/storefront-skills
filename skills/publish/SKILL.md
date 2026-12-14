@@ -50,6 +50,33 @@ Do not treat draft creation or a preview request as publishing approval.
 Do not publish while preview comment threads are open unless the user says so; see
 `references/review-loop.md`.
 
+## Page and cart together
+
+When the page draft and its cart draft were reviewed together
+(`references/review-loop.md`), publish both in one commit instead of two
+calls. Run the gate above for the page, then obtain explicit approval naming
+the exact page version and cart version, and call:
+
+```text
+lexsis_live_ops({ action: "publish_with_cart", args: { page_id, cart_profile_id, expected_page_version, expected_cart_version } })
+```
+
+If either side fails, neither goes live. Use plain `publish` when only the
+page changed and `cart_publish` when only the cart changed.
+
+- The cart must already have been published once; a never-published cart
+  needs `lexsis_live_ops.cart_publish` first.
+- `VERSION_CONFLICT`: re-read and re-review, then ask for approval of the
+  current versions.
+- `page_cart_mismatch`: the page does not use that cart.
+- `SHARED_CART_CONFIRMATION_REQUIRED` with `pages`: other live pages use the
+  same cart. Show those pages to the user and retry with
+  `confirm_shared_cart: true` only after they agree.
+- The result has `previous: {page_version, cart_version}`. To undo, call
+  `lexsis_live_ops.cart_rollback` to `previous.cart_version` (this makes a
+  cart draft) and `lexsis_live_ops.rollback` for the page to
+  `previous.page_version`, then publish together again.
+
 ## Quiz capture
 
 For a Quiz with saving enabled, follow `references/quiz-authoring.md`. Confirm
