@@ -57,7 +57,9 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.compile`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
-`lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
+`lexsis_analytics.attribution`, `lexsis_analytics.overview`,
+`lexsis_analytics.breakdown`, `lexsis_analytics.signals`,
+`lexsis_analytics.page_segments`,
 `lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`,
 `lexsis_drafts.page_audiences_discard`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
@@ -86,11 +88,20 @@ links and ask again. Follow
 
 ## Confirm the Objective
 
-Start by confirming:
+Read before asking. `lexsis_analytics.breakdown` (`source`, `campaign`,
+`device`, with `page_id` once the page is known) shows the audience and the
+traffic source; `lexsis_analytics.overview` shows which pages carry the
+revenue and how they moved; `lexsis_analytics.signals` shows what to look at
+first (a CVR drop, slow vitals). State what you read with its window, and ask
+only for what the data cannot show. Where these actions are unavailable, ask
+as before (`references/lexsis-mcp-contract.md`).
+
+Then confirm:
 
 1. Target outcome: conversion, add-to-cart, AOV, bounce, trust, mobile UX,
-   speed, or SEO.
-2. Target page, audience, and traffic source.
+   speed, or SEO. Propose one from `signals` when the user has none.
+2. Target page, audience, and traffic source: confirm what the data shows;
+   ask only when it is empty or `low_sample`.
 3. Diagnosis only, or permission to edit after approval.
 4. Copy, sections, SEO fields, or offers that must remain unchanged.
 
@@ -106,7 +117,10 @@ run setup automatically.
    media, head.
 2. `lexsis_analytics.page`, `.timeseries`, `.attribution` for the outcome
    window: conversion, bounce, device split, drop-off by section, traffic
-   source. Analytics and observed behaviour outrank generic patterns.
+   source. Record `lexsis_analytics.overview` for the same window as the
+   "before"; after the change is live, read it again (or `.page` with
+   `from`/`to`) to judge before against after. Analytics and observed
+   behaviour outrank generic patterns.
 3. The host browser at 390, 768 and 1280: screenshots, first screen, sticky
    elements, hydration, console.
 4. `lexsis_assets.view` on every image the page shows: identity, job, crop,

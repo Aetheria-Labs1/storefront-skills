@@ -37,7 +37,9 @@ Use the host's available browser capability to inspect the supplied URL at
 desktop and mobile widths. For Lexsis state, use
 `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`,
 `lexsis_pages.source`, `lexsis_pages.compile`, `lexsis_pages.integrity`,
-`lexsis_analytics.page`, `lexsis_analytics.experiment`,
+`lexsis_analytics.page`, `lexsis_analytics.experiment` (both take `period`
+or `from`/`to`), `lexsis_analytics.overview` and `lexsis_analytics.signals`
+(what to test, and the store-wide trend a result is read against),
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
 `lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
 mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
