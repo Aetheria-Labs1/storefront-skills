@@ -159,13 +159,6 @@ class ReferenceCorpusTests(unittest.TestCase):
             },
         )
 
-    def test_gpt_receives_complete_offer_strategy_once(self) -> None:
-        strategy = (REFERENCES / "offers/offer-strategy.md").read_text().strip()
-        built = BUILDER.build_gpt()["gpt/knowledge.md"]
-        checked_in = (ROOT / "gpt/knowledge.md").read_text()
-        self.assertEqual(built.count(strategy), 1)
-        self.assertEqual(checked_in.count(strategy), 1)
-
     def test_all_original_checklists_and_workflow_sections_survive(self) -> None:
         for name, expected in BASELINE["checklists"].items():
             with self.subTest(page_type=name):

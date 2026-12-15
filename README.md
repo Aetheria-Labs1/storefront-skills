@@ -1,6 +1,6 @@
 # Lexsis AI — Storefront Skills
 
-> Native AI workflows for building high-converting Shopify storefront pages, carts, and experiments. One canonical skill set ([Agent Skills standard](https://agentskills.io)), consumable from Claude Code, OpenAI Codex, Cursor, and custom GPTs.
+> Native AI workflows for building high-converting Shopify storefront pages, carts, and experiments. One canonical skill set ([Agent Skills standard](https://agentskills.io)), consumable from Claude Code, OpenAI Codex, Cursor, and ChatGPT.
 
 ## The one-line install
 
@@ -73,17 +73,11 @@ connects with OAuth on first use.
 - **Just the tools, any eligible account:** chatgpt.com/plugins → **+** →
   **Add custom MCP server** → `https://mcp.trylexsis.com/mcp` → OAuth →
   **Create as a plugin**. This gives the Lexsis tools without the skills.
-- **Plus / personal accounts:** use the Custom GPT below.
+- **Plus / personal accounts:** there is no packaged install of the skills.
+  If your account can add a custom MCP server, use the tools-only route above.
 
 `chatgpt/plugin.json` and `chatgpt/mcp.json` are generated; `chatgpt/skills`
 links to `skills/`.
-
-## Install (Custom GPT)
-
-1. Copy `gpt/instructions.md` → paste into GPT Instructions
-2. Upload `gpt/knowledge.md` as a Knowledge file
-
-Both files are **generated** from the canonical skills by `scripts/build-distributions.py` — never edit them by hand.
 
 ## What's Included
 
@@ -213,7 +207,7 @@ network access), skills write pages through [`@lexsis/cli`](https://www.npmjs.co
 the page is a local folder of files, and `new`, `pull`, `diff` and `push` turn
 it into draft versions. The skills fetch a 15-minute token from the MCP
 (`lexsis_build` action `push_token`); nothing to configure. Without a shell
-(claude.ai chat, Custom GPT) they make the same `lexsis_build` calls inline.
+(claude.ai chat, ChatGPT) they make the same `lexsis_build` calls inline.
 The CLI never publishes.
 
 ## Optional Capabilities
@@ -238,16 +232,15 @@ storefront-skills/
 ├── .agents/skills → skills/         ← Codex + Cursor native discovery (symlink)
 ├── codex/                           ← Codex plugin manifest + MCP config
 ├── chatgpt/                         ← GENERATED — ChatGPT plugin (manifest + OAuth MCP)
-├── gpt/                             ← GENERATED — custom GPT instructions + knowledge
 ├── cursor/                          ← pointer README (Cursor needs no copies)
-└── scripts/build-distributions.py   ← regenerates Claude/GPT outputs and validates everything
+└── scripts/build-distributions.py   ← regenerates generated outputs and validates everything
 ```
 
 One source of truth: edit `skills/`, run `python3 scripts/build-distributions.py`,
 commit. The repository root is also the Claude plugin package, preventing
 duplicate skill paths during `npx skills update`. CI fails on drift.
 
-The Claude and Codex plugins plus the GPT distribution package the shared
+The Claude, Codex and ChatGPT plugins package the shared
 `storefront-engine/references/` corpus. Public skill entrypoints remain
 self-contained: the build copies each consumed shared reference into that
 skill's own `references/` directory. Clients that install individual skills

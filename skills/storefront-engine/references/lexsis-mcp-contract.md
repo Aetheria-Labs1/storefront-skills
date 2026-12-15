@@ -46,7 +46,7 @@ npm and `api.trylexsis.com`.
     show a token to the user, echo it or write it into a file; pass it as the
     `LEXSIS_TOKEN` variable of the command only.
 - **Inline mode** (no shell, the probe fails, or the network is sandboxed, as
-  in claude.ai chat, a GPT or a locked-down Cowork): `lexsis_build` actions
+  in claude.ai chat, ChatGPT or a locked-down Cowork): `lexsis_build` actions
   `get`, `patch`, `commit` and `diff` as tool calls. Same compile, same
   diagnostics, same versions.
 
