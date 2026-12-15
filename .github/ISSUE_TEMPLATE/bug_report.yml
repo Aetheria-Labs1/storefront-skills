@@ -27,7 +27,7 @@ body:
         - Claude Code
         - OpenAI Codex
         - Cursor
-        - Custom GPT
+        - ChatGPT plugin
         - Other
     validations:
       required: true

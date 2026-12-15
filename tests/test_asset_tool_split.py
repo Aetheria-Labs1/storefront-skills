@@ -18,7 +18,6 @@ class AssetToolSplitTests(unittest.TestCase):
         )
         documents = [
             *SKILLS.rglob("*.md"),
-            *(ROOT / "gpt").glob("*.md"),
             *(ROOT / "agents").glob("*.md"),
         ]
         stale = [

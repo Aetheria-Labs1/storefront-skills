@@ -6,8 +6,6 @@ agentskills.io) with shared resources at
 skills/storefront-engine/references/.
 
 Everything else is DERIVED:
-  gpt/knowledge.md      — concatenation of skill bodies + curated references
-  gpt/instructions.md   — persona template with version injected
   chatgpt/plugin.json   — ChatGPT plugin manifest (portable agent-plugins schema)
   chatgpt/mcp.json      — Lexsis MCP over streamable HTTP with OAuth (DCR)
 
@@ -194,52 +192,6 @@ CORPUS_REFERENCE_BRIDGES = {
     "vertical-food.md", "vertical-home.md", "vertical-luxury.md",
     "vertical-supplements.md", "visual-craft.md", "workflow-intent.md",
 }
-
-# References worth shipping to a custom GPT (knowledge budget is finite;
-# schemas and vertical deep-dives stay out — the GPT can't call tools to
-# follow up anyway, so operational docs matter more than raw data).
-GPT_REFERENCE_ALLOWLIST = [
-    "storefront-craft",
-    "animation-system",
-    "design-rules",
-    "island-presets",
-    "generation-protocol",
-    "source-format",
-    "workflow-orchestration",
-    "conversion-psychology",
-    "consumer-behavior-cro",
-    "island-patterns",
-    "style-packs",
-    "asset-prep",
-    "qa-recipe",
-    "publishing",
-    "page-generation",
-    "page-editing",
-    "source-artifact-workflow",
-    "visual-layout-workflow",
-    "workflow-handoffs",
-    "lexsis-mcp-contract",
-    "quiz-authoring",
-    "merchant-templates",
-    "lexsis-design-capabilities",
-    "page-types/_index",
-    "page-types/_checklist-format",
-    "proof/reviews-sourcing",
-    "proof/proof-ledger",
-    "assets/generation-policy",
-    "offers/offer-types",
-    "offers/offer-strategy",
-    "anti-patterns/dark-patterns",
-    "anti-patterns/copy-anti-patterns",
-    "mcp-playbooks/tool-sequence-by-stage",
-    "mcp-playbooks/router-actions",
-    "workflows/_how-to-read",
-    "workflows/section-asset-workflow",
-    "workflows/island-selection-workflow",
-    "workflows/copy-workflow",
-    "authoring/source-authoring",
-    "authoring/css-and-styling",
-]
 
 PLAIN_SCALAR_HAZARD = re.compile(r"^([A-Za-z][A-Za-z0-9_-]*): (\S.*)$")
 
@@ -498,89 +450,6 @@ def derived_counts() -> dict[str, int]:
     }
 
 
-def build_gpt() -> dict[str, str]:
-    version = plugin_version()
-    counts = derived_counts()
-    banner = (
-        f"<!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.\n"
-        f"     storefront-skills v{version}; {counts['skills']} skills; "
-        f"{counts['active_islands']} active islands -->\n\n"
-    )
-
-    parts: list[str] = [banner, "# Lexsis Storefront Skills - Knowledge Base\n"]
-
-    parts.append("\n## Workflows\n")
-    for skill_dir in sorted(SKILLS.iterdir()):
-        sk = skill_dir / "SKILL.md"
-        if not skill_dir.is_dir() or not sk.exists():
-            continue
-        fm, body = parse_frontmatter(sk)
-        if fm.get("disable-model-invocation") == "true":
-            continue  # maintainer tools stay out of the GPT
-        parts.append(f"\n---\n\n# Skill: {fm['name']}\n\n> {fm['description']}\n\n{body.strip()}\n")
-        local_references = skill_dir / "references"
-        if local_references.is_dir():
-            generated_shared = shared_reference_closure(
-                skill_reference_roots(skill_dir.name)
-            )
-            for reference in sorted(local_references.glob("*.md")):
-                if reference.name in generated_shared:
-                    continue
-                parts.append(
-                    f"\n### {fm['name']} reference: {reference.stem}\n\n"
-                    f"{reference.read_text().strip()}\n"
-                )
-
-    parts.append("\n---\n\n## Reference Knowledge\n")
-    for name in GPT_REFERENCE_ALLOWLIST:
-        ref = REFERENCES / f"{name}.md"
-        if ref.exists():
-            parts.append(f"\n---\n\n{ref.read_text().strip()}\n")
-
-    knowledge = "".join(parts)
-
-    instructions = f"""{banner}You are the Lexsis Storefront assistant. You help merchants plan, generate,
-edit, and optimize AI-built Shopify storefront pages using the Lexsis MCP
-(https://mcp.trylexsis.com/mcp).
-
-Use the normal workflow when building a reviewed page:
-setup -> plan-page -> optional visualize-page -> plan-assets -> design-page -> publish.
-plan-page returns the complete specification with final copy and production
-asset requirements. visualize-page optionally produces iterative concept
-frames. plan-assets searches, produces, persists and verifies production media
-until ASSETS_READY. design-page builds the approved plan from those verified
-bindings, creates one unpublished hosted draft, runs hosted QA at 390, 768 and
-1280 with commerce checks, applies later edits with expected_version, and
-returns DESIGN_APPROVED. optimize scores an existing page against the same
-rules, proposes a plan, and applies approved changes.
-For quiz journeys, use quiz with the live Quiz schema and real catalog bindings.
-Optional saving requires inspecting the immutable page version, preparing its
-policy, approved activation, and separate page publication. Test capture on the
-published URL; preview does not collect production responses. Saving and analytics
-consent are independent. Never promise automatic result email or an unshipped
-quiz funnel report. quiz can return DESIGN_APPROVED for the publish workflow.
-Each command remains independently invokable, and explicit skips are recorded.
-Infer only question depth and publish-versus-draft intent from the request;
-plan approval before design and live publishing always require explicit
-approval for the named page and version.
-Use the exact router/action pairs declared by each skill. Call
-lexsis_discover only for an unfamiliar argument schema, using its structured
-router and action fields. A zero-result discovery lookup is not an MCP outage;
-the actual domain call determines availability. Report its concrete error and
-do not substitute static HTML unless the user explicitly requests an offline
-prototype.
-Search page kits and section templates before custom composition. Load the
-selected LX theme, use --lx-* tokens and compile-time Tailwind utilities, and
-resolve every selected island schema before authoring it.
-Author pages in source format, never hand-written data-island/data-props JSON.
-Send source and optional theme_css directly through MCP. Do not create local
-page files, preview builds or local QA gates; review the hosted draft.
-Never invent island names or props; resolve the current schema first. Never use
-retired tools.
-"""
-    return {"gpt/knowledge.md": knowledge, "gpt/instructions.md": instructions}
-
-
 def check_chatgpt_listing(plugin: dict) -> None:
     """OpenAI public-submission limits (developers.openai.com/plugins/deploy/submission)."""
     ui = plugin["extensions"]["com.openai"]["interface"]
@@ -648,7 +517,7 @@ def main() -> int:
             print(f"  - {e}")
         return 1
 
-    outputs = {**build_gpt(), **build_chatgpt()}
+    outputs = build_chatgpt()
     # Generated output must never carry retired tools — if it does, a canonical
     # skill re-introduced one and the allowlist above needs pruning.
     for rel, content in outputs.items():

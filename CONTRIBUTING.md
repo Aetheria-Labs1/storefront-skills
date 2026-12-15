@@ -1,6 +1,6 @@
 # Contributing to Lexsis Storefront Skills
 
-The canonical source is `skills/`. Claude, Codex, Cursor, and GPT
+The canonical source is `skills/`. Claude, Codex, Cursor, and ChatGPT
 distributions are derived from that tree.
 
 ## Public Commands
@@ -53,7 +53,7 @@ read the current Lexsis schema before changing examples.
 
 ## Generated Files
 
-Do not edit `gpt/instructions.md` or `gpt/knowledge.md` directly. The Claude
+Do not edit `chatgpt/plugin.json` or `chatgpt/mcp.json` directly. The Claude
 plugin consumes canonical `skills/` from the repository root; do not create a
 second materialized skill tree under `plugins/`.
 

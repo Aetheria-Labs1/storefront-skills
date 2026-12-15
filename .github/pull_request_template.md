@@ -14,7 +14,7 @@
 - [ ] Registered in `manifest.json` (if new skill/command)
 - [ ] Registered in `.claude-plugin/marketplace.json` (if new plugin)
 - [ ] `plugin.json` is valid JSON with required fields
-- [ ] Cross-platform files updated (`codex/`, `cursor/`, `gpt/` if applicable)
+- [ ] Cross-platform files updated (`codex/`, `cursor/`, `chatgpt/` if applicable)
 - [ ] File paths in manifest match actual file locations
 - [ ] Tested locally (installed plugin, ran command)
 
