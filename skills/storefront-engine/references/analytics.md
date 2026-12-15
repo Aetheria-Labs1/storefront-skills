@@ -26,9 +26,9 @@ that do not list them are in "Analytics: Read Before Asking" in
 
 ### Revenue Attribution
 ```
-lexsis_analytics.attribution({ page_id? })
+lexsis_analytics.attribution({ group_by: "channel", date_from?, date_to? })
 ```
-Returns: ROAS and revenue by channel. It does not group by UTM: use `breakdown` for the workspace and `page_attribution` for one page.
+Returns: revenue and ROAS per `group_by` row (default `page`; `channel` for channels). Dates are `date_from`/`date_to`, not `period`. It does not group by UTM: use `breakdown` for the workspace and `page_attribution` for one page.
 
 ### Product & Collection Performance
 A product or collection can be shown by its own page or by a template. These actions combine every page that showed it.

@@ -46,6 +46,8 @@ when the audience depends on them), with `page_id` for this page.
   names.
 - Prefer `starts_with` or `contains` on a naming pattern the rows share over
   listing campaigns one by one.
+- A row with `value_truncated: true` shows only the first 120 characters
+  of the value: match it with `starts_with`, never `equals`.
 - Never build a segment on a `low_sample` value.
 - With each proposed segment, state the sessions its rule would have matched
   in that window.

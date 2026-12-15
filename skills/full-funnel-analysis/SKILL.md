@@ -35,8 +35,8 @@ Keep every page or arm with real sessions in the window. For each, record:
   `lexsis_analytics.breakdown` with `dimension` `source`, `campaign` and
   `utm_content` for the workspace, and with `page_id` (or
   `lexsis_analytics.page_attribution`) for one page.
-  `lexsis_analytics.attribution` gives revenue by channel and does not group
-  by UTM. Treat `low_sample` rows as early signals.
+  `lexsis_analytics.attribution` with `group_by: "channel"` gives revenue by
+  channel and does not group by UTM. Treat `low_sample` rows as early signals.
 
 Flag pages with traffic and no orders, and ads pointing at pages that do not
 match their angle.
@@ -55,8 +55,8 @@ match their angle.
   and the SRM check.
 - Template pages: the `resource`, `resource_funnel`, `resource_attribution`,
   `resource_orders` and `resource_vitals` actions.
-- Cart step: `lexsis_analytics.cart` (with `page_id`) for added, viewed
-  cart, reached checkout and purchased, the abandonment rates, and which cart
+- Cart step: `lexsis_analytics.cart` (with `page_id`) for its three-stage
+  funnel (added, checkout started, purchased), the abandonment rates, and which cart
   offers get clicks and orders.
 - Checkout step: `lexsis_analytics.checkouts` (with `page_id` or
   `lexsis_only`) for open and recovered checkouts and the recovery rate.
