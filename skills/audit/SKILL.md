@@ -26,7 +26,9 @@ changes nothing: no page writes, no generation, no publishing.
    `lexsis_pages.inspect`, `lexsis_pages.source`.
 2. Read `lexsis_analytics.page`, `lexsis_analytics.page_funnel`,
    `lexsis_analytics.page_attribution` and `lexsis_analytics.timeseries`. If
-   data is missing or thin, say so; do not invent findings from it.
+   data is missing or thin, say so; do not invent findings from it. Where
+   the server lists it, `lexsis_analytics.signals` adds CVR anomalies (always
+   workspace-wide) and, with `page_id`, this page's LCP, INP and CLS.
    For product and collection templates, also read
    `lexsis_analytics.resource_funnel`, `lexsis_analytics.resource_attribution`,
    `lexsis_analytics.resource_orders`, `lexsis_analytics.resource_views` and

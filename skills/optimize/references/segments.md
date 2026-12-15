@@ -37,9 +37,26 @@ both.
 | Klaviyo, WhatsApp, SMS, QA | `segment_links[].url` | Nothing else |
 | Not ad traffic (returning, saved cart, first-touch source) | A visitor rule | Nothing |
 
-Read the ad account's URL parameters and its campaign and ad names: through
-an ads connector when one is connected (for Meta, the `url_tags` on the
-creatives), otherwise ask the user. Then pick per segment. Use a UTM rule
+Before proposing any rule, read what the traffic really carries:
+`lexsis_analytics.breakdown` over the last 30 days with `dimension`
+`campaign`, then `utm_content`, then `utm_term` (and `device` or `country`
+when the audience depends on them), with `page_id` for this page.
+
+- Build each rule from values that appear in those rows, not from guessed
+  names.
+- Prefer `starts_with` or `contains` on a naming pattern the rows share over
+  listing campaigns one by one.
+- A row with `value_truncated: true` shows only the first 120 characters
+  of the value: match it with `starts_with`, never `equals`.
+- Never build a segment on a `low_sample` value.
+- With each proposed segment, state the sessions its rule would have matched
+  in that window.
+
+If `breakdown` is unavailable (see "Analytics: Read Before Asking" in
+`references/lexsis-mcp-contract.md`), read the ad account's URL parameters
+and its campaign and ad names: through an ads connector when one is connected
+(for Meta, the `url_tags` on the creatives), otherwise ask the user. Use the
+same sources for ads that have not run yet. Then pick per segment. Use a UTM rule
 when the segment is campaign-level: one rule covers every ad in the campaign,
 including ads added later. Use `ad_url` when the segment belongs to one ad.
 

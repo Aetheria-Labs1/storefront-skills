@@ -111,7 +111,9 @@ See `review-loop.md`.
 | `lexsis_live_ops.cart_publish` | W ! | only the cart changed, or the cart was never published |
 | `lexsis_live_ops.publish_with_cart` | W ! | page draft and cart draft in one commit; neither goes live if either fails |
 | `lexsis_live_ops.cart_rollback`, `.rollback` | W ! | undo a joint publish to `previous.cart_version` and `previous.page_version`, then publish together again |
-| `lexsis_analytics.page`, `.timeseries`, `.attribution` | R | performance read |
+| `lexsis_analytics.signals`, `.overview`, `.breakdown` | R | what needs attention, totals against the previous period, traffic by UTM field, device or country |
+| `lexsis_analytics.page`, `.timeseries` | R | performance read; `period` or `from`/`to` |
+| `lexsis_analytics.attribution` | R | revenue by `group_by`; dates are `date_from`/`date_to` only |
 | `lexsis_drafts.page_duplicate`, `.page_split_create` | W | draft challengers and the test |
 | `lexsis_drafts.page_split_prepare` | W | freeze and render the arms; poll until ready |
 | `lexsis_live_ops.page_split_control` | W ! | start, pause, resume, stop or pick the winner |

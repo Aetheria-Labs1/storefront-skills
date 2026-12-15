@@ -21,7 +21,13 @@ guess.
 5. Primary metric (`cvr` or `rpv`), protected elements, traffic weights and
    stopping rule.
 6. Traffic check. Read `lexsis_analytics.page` (or `lexsis_analytics.resource`
-   for a product or collection) for recent visitors and orders. If the audience
+   for a product or collection) with `period` or `from`/`to` for recent
+   visitors and orders. To choose what to test, read
+   `lexsis_analytics.signals` for pages with a CVR drop or slow vitals and
+   `lexsis_analytics.overview` for the pages that carry the revenue; to size
+   a campaign or device audience, read `lexsis_analytics.breakdown`. A
+   `low_sample` audience is not a test audience. Fallback for servers without
+   these actions: `references/lexsis-mcp-contract.md`. If the audience
    is too small to reach a clear result in a reasonable time, say so and
    recommend personalizing with a segment instead of testing.
 
@@ -340,7 +346,11 @@ call `lexsis_analytics.page_split_preview` with its variant id.
 
 ## Evaluate
 
-For later evaluation, read `lexsis_analytics` action `experiment` and report:
+For later evaluation, read `lexsis_analytics` action `experiment` and report.
+It covers the whole test unless `period` or `from`/`to` is set; use a range
+to leave out a launch day or a broken window, and state it. Read
+`lexsis_analytics.overview` for the same window to tell a store-wide swing
+from the test's effect.
 
 - exposure and sample size per arm;
 - primary and guardrail movement;

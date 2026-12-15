@@ -191,6 +191,60 @@ before telling the user something is impossible. It answers questions about the
 product; it does not replace `lexsis_design` action `island_schema` for prop
 shapes or `lexsis_discover` for an action's arguments.
 
+## Analytics: Read Before Asking
+
+Six `lexsis_analytics` actions answer the questions an agent would otherwise
+put to the user. Read them first and ask only for what the data cannot show.
+
+| Question | Action | Returns |
+|---|---|---|
+| How is the store doing against the period before? | `lexsis_analytics.overview` | `metrics` (sessions, orders, sales_cents, cvr, aov_cents, each `{ current, previous, delta_pct }`), `store_totals`, top `pages` by revenue |
+| Where do sessions and orders come from? | `lexsis_analytics.breakdown` with `dimension`: `source`, `medium`, `campaign`, `utm_content`, `utm_term`, `source_medium_campaign`, `device` or `country`; optional `page_id` | rows of `{ value, sessions, visitors, orders, cvr, revenue_cents }`, a session counted under its first touch; `value: null` is unknown. `source_medium_campaign` rows carry `utm_source`, `utm_medium` and `utm_campaign` instead of `value` |
+| What needs attention? | `lexsis_analytics.signals` | `anomalies` (CVR drops against the 7-day baseline), `web_vitals` (LCP, INP, CLS per page), `intent` (visitors by purchase-intent bucket, a heuristic) |
+| How does the cart perform? | `lexsis_analytics.cart` (optional `page_id`, `product_handle`) | `summary` (a three-stage funnel: added, checkout_started, purchased; cart and checkout abandonment rates) and `offers` (impressions, clicks, ctr, attached orders, revenue per offer) |
+| What happens to abandoned checkouts? | `lexsis_analytics.checkouts` (optional `page_id`, `lexsis_only`) | totals only: open and recovered counts and values, `recovery_rate`, `contact_match_rate` |
+| Do customers come back? | `lexsis_analytics.customers` with `view`: `summary`, `cohorts`, `top_ltv` or `repurchase_due` | aggregates only: an opaque customer id, counts, money and dates; never names or contact details. Read `scope_note`: figures cover the whole account, not one workspace, and average lifetime value is projected over repeat buyers. Never present them as per-workspace or as realised revenue |
+
+Shared rules:
+
+- Dates: `period` (`today`, `7d`, `30d`, `90d`; default `30d`) or `from` and
+  `to` as an ISO date or datetime, plus `timezone` (an IANA zone) when the
+  user means their own calendar days. `customers` covers all time unless a
+  range is set. `lexsis_analytics.page`, `lexsis_analytics.experiment` and
+  `lexsis_analytics.timeseries` take the same date arguments; with none,
+  `page` keeps its own default window and `experiment` covers the whole
+  test.
+- Each of the six responses carries `window` (the dates actually read),
+  `currency` when known, and `units`: `*_cents` fields are integer minor
+  units (divide by 100) and rates are fractions (0.02 is 2%). `page`,
+  `experiment` and `timeseries` return their own shape without these
+  fields. State the window with every number you report.
+- `limit` (default 10, max 50) caps the rows of `overview` (pages),
+  `breakdown`, `signals`, `cart` (offers) and the `customers` views
+  `top_ltv` and `repurchase_due`; `checkouts` has no `limit`. When
+  `breakdown` cuts rows it adds `totals` (every row) and `other` (the cut
+  rows), so shares still add up; `overview` does the same for its pages as
+  `pages_totals` and `pages_other`. The other actions add neither.
+- `low_sample: true` marks a row under 30 sessions. Report it as
+  an early signal; never build a segment, a test or a conclusion on it.
+- A `breakdown` label longer than 120 characters is cut and the row carries
+  `value_truncated: true`.
+- `signals` fetches its three parts separately: a part that fails comes back
+  as `{ unavailable: true, error }` and the others still answer. An empty
+  `anomalies` list means the detector ran and found nothing. `page_id`
+  narrows `web_vitals` only; anomalies and intent stay workspace-wide.
+- A failed call carries `hint`: what to call or pass instead. A call with
+  wrong or unknown arguments is rejected with `schema_hint`, which names the
+  `lexsis_discover` lookup for that action.
+
+Compatibility: these six actions and the date arguments exist only on a
+server that lists them. When `lexsis_discover` for the router and action, or
+the tool error, shows an action is unavailable, fall back to the earlier
+behaviour: the other `lexsis_analytics` actions first, then asking the user.
+When `page`, `experiment` or `timeseries` rejects `period` or `from`/`to`,
+retry without them and report the action's default window. Say which signal
+or range was not read. Every skill relies on this rule.
+
 ## Recovery and Inspection Actions
 
 Three actions exist for narrow situations and should not appear in a normal

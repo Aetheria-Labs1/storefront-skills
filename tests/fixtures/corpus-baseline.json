@@ -834,7 +834,13 @@
       "resource_views",
       "visitors",
       "return_sources",
-      "visitor_journeys"
+      "visitor_journeys",
+      "overview",
+      "breakdown",
+      "signals",
+      "cart",
+      "checkouts",
+      "customers"
     ],
     "lexsis_capture": [
       "form_schemas",

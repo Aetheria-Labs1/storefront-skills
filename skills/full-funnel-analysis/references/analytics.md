@@ -12,15 +12,23 @@ Returns: CVR, bounce rate, time on page, traffic sources, device split, top-perf
 
 ### Time Series Trends
 ```
-lexsis_analytics.timeseries({ metric: "conversions", period: "daily", range: "30d" })
+lexsis_analytics.timeseries({ period: "30d", granularity: "day", page_id? })
 ```
-Returns: daily/weekly trends for hits, conversions, revenue, AOV.
+Returns: an hourly or daily series of hits, conversions, revenue, AOV and CTA clicks.
+
+### Decision Actions
+`overview` (totals against the previous period), `breakdown` (sessions and
+orders by UTM field, device or country), `signals` (anomalies, page speed,
+visitor intent), `cart`, `checkouts` and `customers` (aggregates only). Their
+arguments, response shape, the `low_sample` rule and the fallback for servers
+that do not list them are in "Analytics: Read Before Asking" in
+`references/lexsis-mcp-contract.md`.
 
 ### Revenue Attribution
 ```
-lexsis_analytics.attribution({ page_id? })
+lexsis_analytics.attribution({ group_by: "channel", date_from?, date_to? })
 ```
-Returns: ROAS by channel, revenue per page, top campaigns driving conversions.
+Returns: revenue and ROAS per `group_by` row (default `page`; `channel` for channels). Dates are `date_from`/`date_to`, not `period`. It does not group by UTM: use `breakdown` for the workspace and `page_attribution` for one page.
 
 ### Product & Collection Performance
 A product or collection can be shown by its own page or by a template. These actions combine every page that showed it.
@@ -84,8 +92,8 @@ fewer than 20 sessions as directional.
 - Wait for statistical significance before scaling winner
 - Minimum ~1000 visitors per variant for reliable results
 - Check device split  -  a variant may win on mobile but lose on desktop
-- Use `lexsis_analytics.attribution` to understand which traffic sources convert best
-- Compare page analytics before/after changes to measure impact
+- Use `lexsis_analytics.breakdown` to see which sources, campaigns and creatives convert best
+- Compare `lexsis_analytics.overview`, or `lexsis_analytics.page` with `from`/`to`, before and after a change to measure impact
 
 
 ## Quiz journey and response evidence

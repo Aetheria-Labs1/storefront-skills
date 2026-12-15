@@ -1,5 +1,5 @@
 <!-- GENERATED from skills/ by scripts/build-distributions.py - DO NOT EDIT.
-     storefront-skills v9.29.0; 15 skills; 57 active islands -->
+     storefront-skills v9.30.0; 15 skills; 57 active islands -->
 
 # Lexsis Storefront Skills - Knowledge Base
 
@@ -45,7 +45,9 @@ Use the host's available browser capability to inspect the supplied URL at
 desktop and mobile widths. For Lexsis state, use
 `lexsis_pages.find`, `lexsis_pages.get`, `lexsis_pages.edit_context`,
 `lexsis_pages.source`, `lexsis_pages.compile`, `lexsis_pages.integrity`,
-`lexsis_analytics.page`, `lexsis_analytics.experiment`,
+`lexsis_analytics.page`, `lexsis_analytics.experiment` (both take `period`
+or `from`/`to`), `lexsis_analytics.overview` and `lexsis_analytics.signals`
+(what to test, and the store-wide trend a result is read against),
 `lexsis_workspace.credits`, `lexsis_drafts.page_duplicate`,
 `lexsis_build.push_token` with `npx @lexsis/cli pull`/`diff`/`push` (CLI
 mode, the default) or `lexsis_build.get`/`patch`/`commit`/`diff` inline,
@@ -135,7 +137,9 @@ changes nothing: no page writes, no generation, no publishing.
    `lexsis_pages.inspect`, `lexsis_pages.source`.
 2. Read `lexsis_analytics.page`, `lexsis_analytics.page_funnel`,
    `lexsis_analytics.page_attribution` and `lexsis_analytics.timeseries`. If
-   data is missing or thin, say so; do not invent findings from it.
+   data is missing or thin, say so; do not invent findings from it. Where
+   the server lists it, `lexsis_analytics.signals` adds CVR anomalies (always
+   workspace-wide) and, with `page_id`, this page's LCP, INP and CLS.
    For product and collection templates, also read
    `lexsis_analytics.resource_funnel`, `lexsis_analytics.resource_attribution`,
    `lexsis_analytics.resource_orders`, `lexsis_analytics.resource_views` and
@@ -1114,15 +1118,20 @@ Default window: the last 30 days. State the window in every table.
 ## Step 1 - Find every page that gets traffic
 
 Read `lexsis_pages.list` (published pages), `lexsis_analytics.page_split_list`
-(running tests) and `lexsis_analytics.attribution` for the window.
+(running tests) and `lexsis_analytics.overview` for the window (totals
+against the previous period and the top pages by revenue).
 
 Keep every page or arm with real sessions in the window. For each, record:
 
 - URL(s), whether it is a standalone page, a test arm or a template page, and
   its live or pinned version;
 - sessions, orders and revenue;
-- traffic sources: `utm_source`, `utm_campaign` and `utm_content`, meaning
-  which ads or creatives send people there.
+- traffic sources, meaning which ads or creatives send people there:
+  `lexsis_analytics.breakdown` with `dimension` `source`, `campaign` and
+  `utm_content` for the workspace, and with `page_id` (or
+  `lexsis_analytics.page_attribution`) for one page.
+  `lexsis_analytics.attribution` with `group_by: "channel"` gives revenue by
+  channel and does not group by UTM. Treat `low_sample` rows as early signals.
 
 Flag pages with traffic and no orders, and ads pointing at pages that do not
 match their angle.
@@ -1141,9 +1150,19 @@ match their angle.
   and the SRM check.
 - Template pages: the `resource`, `resource_funnel`, `resource_attribution`,
   `resource_orders` and `resource_vitals` actions.
+- Cart step: `lexsis_analytics.cart` (with `page_id`) for its three-stage
+  funnel (added, checkout started, purchased), the abandonment rates, and which cart
+  offers get clicks and orders.
+- Checkout step: `lexsis_analytics.checkouts` (with `page_id` or
+  `lexsis_only`) for open and recovered checkouts and the recovery rate.
+  Totals only.
+- `lexsis_analytics.signals` for CVR anomalies and page speed across pages.
 - Infer checkout fees (shipping, COD) from order totals against item prices.
 
 Report a missing signal as missing. Do not fill a gap with an estimate.
+`overview`, `breakdown`, `signals`, `cart` and `checkouts` exist only on
+servers that list them; the fallback is in
+`references/lexsis-mcp-contract.md`.
 
 ## Step 3 - See each page as a visitor
 
@@ -1314,7 +1333,9 @@ Use `lexsis_pages.edit_context`, `lexsis_pages.get`, `lexsis_pages.inspect`,
 `lexsis_pages.source`, `lexsis_pages.section_source`, `lexsis_pages.compile`,
 `lexsis_pages.integrity`, `lexsis_pages.diff`, `lexsis_pages.qa`,
 `lexsis_analytics.page`, `lexsis_analytics.timeseries`,
-`lexsis_analytics.attribution`, `lexsis_analytics.page_segments`,
+`lexsis_analytics.attribution`, `lexsis_analytics.overview`,
+`lexsis_analytics.breakdown`, `lexsis_analytics.signals`,
+`lexsis_analytics.page_segments`,
 `lexsis_pages.page_audiences_get`, `lexsis_drafts.page_audiences_set`,
 `lexsis_drafts.page_audiences_discard`, `lexsis_catalog.get`, `lexsis_catalog.reviews`,
 `lexsis_assets.view`, `lexsis_asset_library.search`,
@@ -1343,11 +1364,20 @@ links and ask again. Follow
 
 ## Confirm the Objective
 
-Start by confirming:
+Read before asking. `lexsis_analytics.breakdown` (`source`, `campaign`,
+`device`, with `page_id` once the page is known) shows the audience and the
+traffic source; `lexsis_analytics.overview` shows which pages carry the
+revenue and how they moved; `lexsis_analytics.signals` shows what to look at
+first (a CVR drop, slow vitals). State what you read with its window, and ask
+only for what the data cannot show. Where these actions are unavailable, ask
+as before (`references/lexsis-mcp-contract.md`).
+
+Then confirm:
 
 1. Target outcome: conversion, add-to-cart, AOV, bounce, trust, mobile UX,
-   speed, or SEO.
-2. Target page, audience, and traffic source.
+   speed, or SEO. Propose one from `signals` when the user has none.
+2. Target page, audience, and traffic source: confirm what the data shows;
+   ask only when it is empty or `low_sample`.
 3. Diagnosis only, or permission to edit after approval.
 4. Copy, sections, SEO fields, or offers that must remain unchanged.
 
@@ -1363,7 +1393,10 @@ run setup automatically.
    media, head.
 2. `lexsis_analytics.page`, `.timeseries`, `.attribution` for the outcome
    window: conversion, bounce, device split, drop-off by section, traffic
-   source. Analytics and observed behaviour outrank generic patterns.
+   source. Record `lexsis_analytics.overview` for the same window as the
+   "before"; after the change is live, read it again (or `.page` with
+   `from`/`to`) to judge before against after. Analytics and observed
+   behaviour outrank generic patterns.
 3. The host browser at 390, 768 and 1280: screenshots, first screen, sticky
    elements, hydration, console.
 4. `lexsis_assets.view` on every image the page shows: identity, job, crop,
@@ -4995,6 +5028,60 @@ before telling the user something is impossible. It answers questions about the
 product; it does not replace `lexsis_design` action `island_schema` for prop
 shapes or `lexsis_discover` for an action's arguments.
 
+## Analytics: Read Before Asking
+
+Six `lexsis_analytics` actions answer the questions an agent would otherwise
+put to the user. Read them first and ask only for what the data cannot show.
+
+| Question | Action | Returns |
+|---|---|---|
+| How is the store doing against the period before? | `lexsis_analytics.overview` | `metrics` (sessions, orders, sales_cents, cvr, aov_cents, each `{ current, previous, delta_pct }`), `store_totals`, top `pages` by revenue |
+| Where do sessions and orders come from? | `lexsis_analytics.breakdown` with `dimension`: `source`, `medium`, `campaign`, `utm_content`, `utm_term`, `source_medium_campaign`, `device` or `country`; optional `page_id` | rows of `{ value, sessions, visitors, orders, cvr, revenue_cents }`, a session counted under its first touch; `value: null` is unknown. `source_medium_campaign` rows carry `utm_source`, `utm_medium` and `utm_campaign` instead of `value` |
+| What needs attention? | `lexsis_analytics.signals` | `anomalies` (CVR drops against the 7-day baseline), `web_vitals` (LCP, INP, CLS per page), `intent` (visitors by purchase-intent bucket, a heuristic) |
+| How does the cart perform? | `lexsis_analytics.cart` (optional `page_id`, `product_handle`) | `summary` (a three-stage funnel: added, checkout_started, purchased; cart and checkout abandonment rates) and `offers` (impressions, clicks, ctr, attached orders, revenue per offer) |
+| What happens to abandoned checkouts? | `lexsis_analytics.checkouts` (optional `page_id`, `lexsis_only`) | totals only: open and recovered counts and values, `recovery_rate`, `contact_match_rate` |
+| Do customers come back? | `lexsis_analytics.customers` with `view`: `summary`, `cohorts`, `top_ltv` or `repurchase_due` | aggregates only: an opaque customer id, counts, money and dates; never names or contact details. Read `scope_note`: figures cover the whole account, not one workspace, and average lifetime value is projected over repeat buyers. Never present them as per-workspace or as realised revenue |
+
+Shared rules:
+
+- Dates: `period` (`today`, `7d`, `30d`, `90d`; default `30d`) or `from` and
+  `to` as an ISO date or datetime, plus `timezone` (an IANA zone) when the
+  user means their own calendar days. `customers` covers all time unless a
+  range is set. `lexsis_analytics.page`, `lexsis_analytics.experiment` and
+  `lexsis_analytics.timeseries` take the same date arguments; with none,
+  `page` keeps its own default window and `experiment` covers the whole
+  test.
+- Each of the six responses carries `window` (the dates actually read),
+  `currency` when known, and `units`: `*_cents` fields are integer minor
+  units (divide by 100) and rates are fractions (0.02 is 2%). `page`,
+  `experiment` and `timeseries` return their own shape without these
+  fields. State the window with every number you report.
+- `limit` (default 10, max 50) caps the rows of `overview` (pages),
+  `breakdown`, `signals`, `cart` (offers) and the `customers` views
+  `top_ltv` and `repurchase_due`; `checkouts` has no `limit`. When
+  `breakdown` cuts rows it adds `totals` (every row) and `other` (the cut
+  rows), so shares still add up; `overview` does the same for its pages as
+  `pages_totals` and `pages_other`. The other actions add neither.
+- `low_sample: true` marks a row under 30 sessions. Report it as
+  an early signal; never build a segment, a test or a conclusion on it.
+- A `breakdown` label longer than 120 characters is cut and the row carries
+  `value_truncated: true`.
+- `signals` fetches its three parts separately: a part that fails comes back
+  as `{ unavailable: true, error }` and the others still answer. An empty
+  `anomalies` list means the detector ran and found nothing. `page_id`
+  narrows `web_vitals` only; anomalies and intent stay workspace-wide.
+- A failed call carries `hint`: what to call or pass instead. A call with
+  wrong or unknown arguments is rejected with `schema_hint`, which names the
+  `lexsis_discover` lookup for that action.
+
+Compatibility: these six actions and the date arguments exist only on a
+server that lists them. When `lexsis_discover` for the router and action, or
+the tool error, shows an action is unavailable, fall back to the earlier
+behaviour: the other `lexsis_analytics` actions first, then asking the user.
+When `page`, `experiment` or `timeseries` rejects `period` or `from`/`to`,
+retry without them and report the action's default window. Say which signal
+or range was not read. Every skill relies on this rule.
+
 ## Recovery and Inspection Actions
 
 Three actions exist for narrow situations and should not appear in a normal
@@ -7751,7 +7838,9 @@ See `review-loop.md`.
 | `lexsis_live_ops.cart_publish` | W ! | only the cart changed, or the cart was never published |
 | `lexsis_live_ops.publish_with_cart` | W ! | page draft and cart draft in one commit; neither goes live if either fails |
 | `lexsis_live_ops.cart_rollback`, `.rollback` | W ! | undo a joint publish to `previous.cart_version` and `previous.page_version`, then publish together again |
-| `lexsis_analytics.page`, `.timeseries`, `.attribution` | R | performance read |
+| `lexsis_analytics.signals`, `.overview`, `.breakdown` | R | what needs attention, totals against the previous period, traffic by UTM field, device or country |
+| `lexsis_analytics.page`, `.timeseries` | R | performance read; `period` or `from`/`to` |
+| `lexsis_analytics.attribution` | R | revenue by `group_by`; dates are `date_from`/`date_to` only |
 | `lexsis_drafts.page_duplicate`, `.page_split_create` | W | draft challengers and the test |
 | `lexsis_drafts.page_split_prepare` | W | freeze and render the arms; poll until ready |
 | `lexsis_live_ops.page_split_control` | W ! | start, pause, resume, stop or pick the winner |
@@ -7821,7 +7910,7 @@ props; resolve an unfamiliar action schema before calling it.
 | `lexsis_live_ops` | `lexsis_live_ops.publish`, `lexsis_live_ops.publish_with_cart` (page draft + cart draft, one commit), `lexsis_live_ops.unpublish`, `lexsis_live_ops.delete`, `lexsis_live_ops.rollback`, `lexsis_live_ops.template_publish`, `lexsis_live_ops.template_archive`, `lexsis_live_ops.scale_winner`, `lexsis_live_ops.page_split_control`, `lexsis_live_ops.quiz_activate`, `lexsis_live_ops.quiz_deactivate`, `lexsis_live_ops.form_schema_delete`, `lexsis_live_ops.submission_delete` (permanent; explicit approval), `lexsis_live_ops.page_audiences_publish` (make the reviewed segment draft live; explicit approval), `lexsis_live_ops.page_audiences_restore` (serve an earlier segment revision again; explicit approval) |
 | `lexsis_design` | `lexsis_design.guide`, `lexsis_design.islands`, `lexsis_design.island_schema`, `lexsis_design.get_section` |
 | `lexsis_template_library` | `lexsis_template_library.search_sections`, `lexsis_template_library.search_page_kits`, `lexsis_template_library.get_kit`, `lexsis_template_library.list_mine`, `lexsis_template_library.get_mine` |
-| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_interactions` (what visitors did inside custom sections that call `lifecycle.track`), `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths) |
+| `lexsis_analytics` | `lexsis_analytics.timeseries`, `lexsis_analytics.page`, `lexsis_analytics.attribution`, `lexsis_analytics.experiment`, `lexsis_analytics.page_split_list` (filter by `lifecycle`), `lexsis_analytics.page_split_get` (`include`: routing, audit), `lexsis_analytics.page_split_preview`, `lexsis_analytics.page_funnel`, `lexsis_analytics.page_interactions` (what visitors did inside custom sections that call `lifecycle.track`), `lexsis_analytics.page_segments` (per-segment results and verdicts: `segments.md`), `lexsis_analytics.page_attribution`, `lexsis_analytics.page_orders`, `lexsis_analytics.experiment_orders`, `lexsis_analytics.resource` (+ `resource_funnel`, `resource_attribution`, `resource_orders`, `resource_vitals`, `resource_views`), `lexsis_analytics.visitors` (new vs returning), `lexsis_analytics.return_sources` (channels that bring visitors back), `lexsis_analytics.visitor_journeys` (multi-visit paths), `lexsis_analytics.overview` (totals against the previous period), `lexsis_analytics.breakdown` (by UTM field, device or country), `lexsis_analytics.signals` (anomalies, vitals, intent), `lexsis_analytics.cart`, `lexsis_analytics.checkouts`, `lexsis_analytics.customers` (aggregates only); see "Analytics: Read Before Asking" in `lexsis-mcp-contract.md` |
 | `lexsis_capture` | `lexsis_capture.form_schemas`, `lexsis_capture.form_schema_get`, `lexsis_capture.submissions`, `lexsis_capture.submission_get`, `lexsis_capture.quiz_inspect`, `lexsis_capture.quiz_responses`, `lexsis_capture.quiz_response`, `lexsis_capture.network_access` (origins section JS may call through `lifecycle.fetch`) |
 | `lexsis_cart` | `lexsis_cart.get`, `lexsis_cart.capabilities`, `lexsis_cart.promotions`, `lexsis_cart.preview` |
 | `lexsis_support` | `lexsis_support.search_docs` |

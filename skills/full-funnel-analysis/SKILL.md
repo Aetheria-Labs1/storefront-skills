@@ -23,15 +23,20 @@ Default window: the last 30 days. State the window in every table.
 ## Step 1 - Find every page that gets traffic
 
 Read `lexsis_pages.list` (published pages), `lexsis_analytics.page_split_list`
-(running tests) and `lexsis_analytics.attribution` for the window.
+(running tests) and `lexsis_analytics.overview` for the window (totals
+against the previous period and the top pages by revenue).
 
 Keep every page or arm with real sessions in the window. For each, record:
 
 - URL(s), whether it is a standalone page, a test arm or a template page, and
   its live or pinned version;
 - sessions, orders and revenue;
-- traffic sources: `utm_source`, `utm_campaign` and `utm_content`, meaning
-  which ads or creatives send people there.
+- traffic sources, meaning which ads or creatives send people there:
+  `lexsis_analytics.breakdown` with `dimension` `source`, `campaign` and
+  `utm_content` for the workspace, and with `page_id` (or
+  `lexsis_analytics.page_attribution`) for one page.
+  `lexsis_analytics.attribution` with `group_by: "channel"` gives revenue by
+  channel and does not group by UTM. Treat `low_sample` rows as early signals.
 
 Flag pages with traffic and no orders, and ads pointing at pages that do not
 match their angle.
@@ -50,9 +55,19 @@ match their angle.
   and the SRM check.
 - Template pages: the `resource`, `resource_funnel`, `resource_attribution`,
   `resource_orders` and `resource_vitals` actions.
+- Cart step: `lexsis_analytics.cart` (with `page_id`) for its three-stage
+  funnel (added, checkout started, purchased), the abandonment rates, and which cart
+  offers get clicks and orders.
+- Checkout step: `lexsis_analytics.checkouts` (with `page_id` or
+  `lexsis_only`) for open and recovered checkouts and the recovery rate.
+  Totals only.
+- `lexsis_analytics.signals` for CVR anomalies and page speed across pages.
 - Infer checkout fees (shipping, COD) from order totals against item prices.
 
 Report a missing signal as missing. Do not fill a gap with an estimate.
+`overview`, `breakdown`, `signals`, `cart` and `checkouts` exist only on
+servers that list them; the fallback is in
+`references/lexsis-mcp-contract.md`.
 
 ## Step 3 - See each page as a visitor
 
