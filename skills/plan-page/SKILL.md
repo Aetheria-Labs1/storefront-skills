@@ -20,7 +20,9 @@ Always read:
   page exists, what may change on it, its segments, tests and proof);
 - `references/plan-page.md`;
 - `references/page-type-guide.md`;
-- `references/planning-rules.md`.
+- `references/planning-rules.md`;
+- `references/anti-patterns/page-build-lessons.md` (rows owned by
+  `plan-page`).
 
 Before planning a new page, check `pages.md`. If a live page already answers
 the angle, propose a segment on it instead (`/plan-campaign` when the page is
@@ -126,6 +128,11 @@ proposing discounts. Complete the seven value-strategy fields in Page strategy
 before finalizing sections and copy; attach section IDs once the narrative is
 chosen.
 
+Before an offer number reaches copy, check it in the live cart today: add
+lines just under and just over each threshold and record the result with
+the date in the Offer ledger. A number shown in a brand banner or an older
+page is not evidence; gifts the brand has withdrawn stay off the page (PL8).
+
 Respect fixed merchant offers and supplied campaign promises. Keep unconfirmed
 prices, bonuses, or alternative positioning in Open decisions and out of final
 copy. Missing economics limits profitability conclusions without blocking a
@@ -172,6 +179,19 @@ Write the final customer-facing content for every section:
 - desktop and mobile layout intent;
 - interaction intent described as shopper behaviour, never implementation.
 
+Order and buy path (`references/anti-patterns/page-build-lessons.md`):
+
+- on a selling page, the section that shows what is inside the product or
+  its transformation (ingredients, before/after) comes right after the trust
+  strip, ahead of offers, comparisons and education (PL6);
+- when the mobile first screen is a gallery and the buy box starts below
+  844 px, plan a sticky buy bar that shows from load and hides while the
+  inline Add to cart is on screen, with the brand's WhatsApp or chat in its
+  place where one exists (PL1, PL2);
+- the hero rating links to the reviews section (PL3); a pack choice shows a
+  selected state and its own gallery image (PL4); option cards carry at most
+  four price facts (PL5).
+
 When one moment of motion would carry the section's point (a range that
 pops in, a bundle that builds, ingredients around the product), pick a type
 from `references/motion-types.md` and write the plan's `## Motion brief`
@@ -208,6 +228,13 @@ For every slot specify:
   section fit;
 - evidence, rights, or provenance requirements;
 - optional concept-frame reference when `/visualize-page` is later used.
+
+Before listing slots, inventory the brand's existing creative: the asset
+library for the store's theme, the theme files, and the brand's own live
+PDP (offer banners, comparisons, ingredient cards, before/after, press and
+certification marks). Give each strong asset a section, or record why it is
+left out. Plan body sections that use them; do not pile them all into the
+hero gallery (PL7).
 
 Requirements may cite real Shopify media already identified through the
 catalog, but they do not select library assets, upload files, import URLs,

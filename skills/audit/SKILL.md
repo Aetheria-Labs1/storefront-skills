@@ -18,6 +18,7 @@ changes nothing: no page writes, no generation, no publishing.
 | `references/offers/offer-strategy.md`, `references/offers/offer-stacking.md`, `references/offers/offer-ledger.md` | always |
 | `references/proof/proof-ledger.md` | always |
 | `references/copy/headline-and-cta-rules.md`, `references/anti-patterns/cro-anti-patterns.md`, `references/anti-patterns/mobile-anti-patterns.md` | always |
+| `references/anti-patterns/page-build-lessons.md` | always |
 | the matching section of `references/industry-cro.md` | when the vertical is known |
 
 ## Gather
@@ -34,10 +35,19 @@ changes nothing: no page writes, no generation, no publishing.
    `lexsis_analytics.resource_orders`, `lexsis_analytics.resource_views` and
    `lexsis_analytics.resource_vitals`.
 3. Open the page in the host browser at 390 and 1280. Screenshot the first
-   screen before any scroll.
-4. `lexsis_assets.view` on hero and offer images; `lexsis_catalog.get` and
+   screen before any scroll. Then scroll the inline Add to cart into view
+   and past it, tap the hero rating, tap a pack or variant below the
+   gallery, and open the gallery lightbox; screenshot each (PL1 to PL4,
+   PL11).
+4. List every image by section (hero gallery against body sections) and the
+   brand's own creative in the asset library and on its live PDP: offer
+   banners, comparisons, ingredient cards, before/after, press marks (PL7).
+5. Check each threshold, gift and discount the page states, in copy or
+   inside an image, against the live cart: add lines just under and just
+   over it (PL8).
+6. `lexsis_assets.view` on hero and offer images; `lexsis_catalog.get` and
    `lexsis_catalog.reviews` for claimed products and proof.
-5. If `work/storefront/setup.md` exists, read it for rules and personas. Its
+7. If `work/storefront/setup.md` exists, read it for rules and personas. Its
    absence limits the report but does not stop it.
 
 ## Score
@@ -58,6 +68,10 @@ Pass or fail each, with the screenshot as evidence:
 | F8 | Shipping cost or threshold is stated or one tap away |
 | F9 | Nothing competes with the CTA: pop-ups, stacked bars, a second offer |
 | F10 | Largest image is not lazy-loaded and appears quickly |
+| F11 | A way to buy is visible before any scroll: the inline CTA, or a sticky buy bar when the CTA starts below 844 px (PL1) |
+| F12 | The sticky bar hides while the inline Add to cart is on screen, and a contact button takes its place where the brand has one (PL2) |
+| F13 | The hero rating links to the reviews section (PL3) |
+| F14 | Every offer number on the first screen matches the live cart today (PL8) |
 
 ### Whole page
 
@@ -70,10 +84,14 @@ Pass or fail each, with the screenshot as evidence:
 | Design | design-rules N1-N14, A1-A12 |
 | Mobile | mobile-anti-patterns |
 | CRO tells | cro-anti-patterns |
+| Buy path | page-build-lessons PL4, PL5, PL11 |
+| Section order and assets | page-build-lessons PL6, PL7, PL9, PL10 |
 | Funnel | biggest drop-off, device and source split |
 
 Give each area 0 to 100 and one overall score. Unverified claims and
-compliance problems are blocking, whatever the score.
+compliance problems are blocking, whatever the score. So is an offer number
+that does not match the live cart (PL8), and on a page with segments, a
+stale segment override (PL13).
 
 Before marking a price mismatch as blocking, verify the price and compare-at
 price on the live store (the product page and `lexsis_catalog.get`). Never

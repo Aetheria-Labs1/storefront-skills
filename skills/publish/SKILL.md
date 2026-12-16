@@ -85,6 +85,14 @@ instance hash. Capture activation has its own explicit approval; design or page
 publication approval alone does not silently authorize a new collection policy.
 A quiz without saving does not need capture activation.
 
+When the page has segments, publishing it can leave their patches stale.
+Right after the publish, read `page_audiences_get`. If `stale_overrides` is
+not empty, re-anchor as `references/segments.md` describes ("Re-anchoring
+patches after a publish"). Publishing the re-anchored segments needs the
+user's approval like any segment publish; the user's request to publish
+the page "and update segments" counts as that approval. Then open each
+segment link live (`references/anti-patterns/page-build-lessons.md` PL13).
+
 Draft QA proves interactions and design. After publishing, verify saving and
 analytics consent combinations, save/edit/reload/retry, a retained Forms response,
 and real cart outcomes on the returned published URL. Report any pending live

@@ -46,6 +46,7 @@ Compile fails on any of these. Full list and the lifecycle API:
 | `references/workflows/section-asset-workflow.md` section 2 | the fit review of every image on the page |
 | `references/copy/headline-and-cta-rules.md`, `references/anti-patterns/copy-anti-patterns.md` | scoring copy |
 | `references/anti-patterns/mobile-anti-patterns.md`, `references/anti-patterns/cro-anti-patterns.md` | scoring mobile and CRO tells |
+| `references/anti-patterns/page-build-lessons.md` | always: buy path, section order, unused brand assets, live-cart offer check, segment re-anchor |
 | `references/assets/generation-policy.md` | before proposing any generated or composited asset |
 | `references/page-editing.md`, `references/qa-recipe.md`, `references/source-artifact-workflow.md` | applying approved changes and reviewing the hosted draft |
 | `references/segments.md` | when a change is for one audience only (a segment version saved as a draft, its preview links, publishing after approval, its live link, holdout and results) |
@@ -122,7 +123,11 @@ run setup automatically.
    `from`/`to`) to judge before against after. Analytics and observed
    behaviour outrank generic patterns.
 3. The host browser at 390, 768 and 1280: screenshots, first screen, sticky
-   elements, hydration, console.
+   elements, hydration, console. Walk the buy path the way `/audit` does:
+   inline CTA in and out of view, hero rating tap, a pack tap below the
+   gallery, the lightbox (`references/anti-patterns/page-build-lessons.md`
+   PL1 to PL4, PL11). List images by section and the brand's unused creative
+   (PL7), and check stated thresholds against the live cart (PL8).
 4. `lexsis_assets.view` on every image the page shows: identity, job, crop,
    baked-in text or watermark, set consistency. A filename is never evidence.
 5. `lexsis_catalog.get` and `lexsis_catalog.reviews` for the products and
@@ -146,6 +151,7 @@ Write the scorecard first. Every row cites the rule source and the finding.
 | Assets | section-asset-workflow section 2 | 5 pass / 2 fail | hero carries a baked-in ad headline -> reference-only | |
 | Copy | copy-frameworks CF5, headline HC rules, copy blacklist | ... | h1 14 words; "seamless" x3 | |
 | Mobile | mobile-anti-patterns | ... | sticky bars 22% of viewport | |
+| Build lessons | page-build-lessons PL1-PL13 | ... | no buy button in the first screen (PL1); banner threshold differs from cart (PL8) | |
 | CRO anti-patterns | cro-anti-patterns | ... | | |
 | Analytics | evidence-led-cro | CVR, bounce, device split, drop-off section | | |
 ```

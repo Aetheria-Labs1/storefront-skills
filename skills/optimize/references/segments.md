@@ -353,6 +353,25 @@ and `draft.stale_overrides[]` for the draft, each with `audience_id`,
 Check `stale_overrides` whenever you read a page's segments and after every
 publish of the parent page, and tell the user which segments need a rebuild.
 
+### Re-anchoring patches after a publish
+
+Saving the same `patch` again keeps its old `base_hash`, so it stays stale,
+and `page_audiences_discard` does not reset it either. To re-anchor:
+
+1. Save a draft holding one throwaway rule that patches the stale section
+   with no `base_hash` (one element, a condition no visitor matches). Read
+   the new hash from `draft.audiences.rules[0].overrides[0].base_hash`.
+2. Check that every element id the real patches use still exists in that
+   section (`page_audiences_get` with `section_id`). Rewrite any patch whose
+   ids changed.
+3. Save every rule again with that `base_hash` set explicitly on each patch
+   of the section. Confirm `draft.stale_overrides` is empty.
+4. Publish with `expected_revision` set to the new `draft.revision_id`, then
+   open each segment's link live and check its own copy shows.
+
+A change limited to a section's `<script>` or `<style>` can leave the hash
+unchanged; step 1 shows whether a re-anchor is needed at all.
+
 ### Override rules
 
 - A `replace` must keep every island of the original section (BuyBox,

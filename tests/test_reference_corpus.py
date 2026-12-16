@@ -156,6 +156,7 @@ class ReferenceCorpusTests(unittest.TestCase):
                 "motion-types.md",
                 "motion-choreography.md",
                 "motion-presets.md",
+                "anti-patterns/page-build-lessons.md",
             },
         )
 

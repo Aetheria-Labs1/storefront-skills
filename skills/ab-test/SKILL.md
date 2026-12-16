@@ -27,6 +27,10 @@ publish.
 Read `references/ab-testing.md` and
 `references/consumer-behavior-cro.md`. Read `references/segments.md` when the
 test is for one audience or the page has segments.
+After any publish of a page that carries segments, re-anchor stale patches
+("Re-anchoring patches after a publish" in `references/segments.md`) and
+recheck every segment link live (`references/anti-patterns/page-build-lessons.md`
+PL13).
 
 For offer, positioning, or pricing hypotheses, also read
 `references/offers/offer-strategy.md`. Separate an actual price change from a

@@ -46,6 +46,7 @@ SKILL_SHARED_REFERENCES = {
         "styling-hooks.md",
     },
     "plan-page": {
+        "anti-patterns/page-build-lessons.md",
         "plan-page.md",
         "page-type-guide.md",
         "planning-rules.md",
@@ -69,9 +70,11 @@ SKILL_SHARED_REFERENCES = {
         "assets/video-rules.md",
     },
     "plan-assets": {
+        "anti-patterns/page-build-lessons.md",
         "asset-prep.md",
     },
     "design-page": {
+        "anti-patterns/page-build-lessons.md",
         "page-portfolio.md",
         "design-authoring.md",
         "hosted-design-review.md",
@@ -88,6 +91,7 @@ SKILL_SHARED_REFERENCES = {
         "ad-to-page.md",
     },
     "ab-test": {
+        "anti-patterns/page-build-lessons.md",
         "page-portfolio.md",
         "animation-system.md",
         "ab-testing.md",
@@ -134,6 +138,8 @@ SKILL_SHARED_REFERENCES = {
         "proof/",
     },
     "publish": {
+        "anti-patterns/page-build-lessons.md",
+        "segments.md",
         "page-portfolio.md",
         "workflow-intent.md",
     },
