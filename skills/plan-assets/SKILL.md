@@ -105,6 +105,16 @@ For every asset requirement:
 
 Search and visual inspection always precede generation.
 
+Rules from `references/anti-patterns/page-build-lessons.md`:
+
+- Press, award and certification marks use the official artwork only.
+  Never redraw or restyle one; place it small inside a plain container (PL9).
+- A brand image that prints an offer number (threshold, price, gift) is
+  checked against the live cart before binding. If it is out of date,
+  recreate it with live text or return the slot to `/plan-page` (PL8).
+- Record which of the brand's existing banners and creative were bound and
+  which were not, so the plan's asset inventory stays honest (PL7).
+
 Never reuse example ids in the dashboard URL. URL-encode the bound ids, and
 do not treat opening the dashboard as a completed selection.
 

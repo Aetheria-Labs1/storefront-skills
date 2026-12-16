@@ -212,7 +212,17 @@ Follow `references/hosted-design-review.md` against the hosted draft at 390,
 - real variant, cart, quantity, subtotal, sold-out, navigation, header, and
   footer behaviour;
 - no overflow, broken media, duplicated chrome, console errors, or unexpected
-  layout shifts.
+  layout shifts;
+- no section lifecycle warnings in the console ("Disabled", "dom-growth") on
+  sections that carry motion or presets (PL12);
+- the buy path at 390, in `references/anti-patterns/page-build-lessons.md`
+  order: a way to buy before any scroll (PL1); the sticky bar hidden while the
+  inline Add to cart is on screen, with the contact button in its place (PL2);
+  the hero rating tap lands on reviews below the fixed header (PL3); a pack
+  tap below the gallery scrolls to the gallery showing that pack (PL4); the
+  lightbox full screen with pinch and double-tap zoom and visible dots (PL11);
+- header and footer in the store theme's colours with the store navigation
+  and cart (PL10); press marks are the official artwork (PL9).
 
 Save supported evidence through `lexsis_drafts.page_record_qa`. Fix findings
 in the existing draft with version-safe source edits, then rerun the affected
