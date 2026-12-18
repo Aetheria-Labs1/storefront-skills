@@ -130,7 +130,9 @@ Follow `references/design-authoring.md`.
    `application/lexsis-motion-preset` block per row in its section, with the
    row's `data-motion-id`, trigger and params, and add every anchor it
    names (`references/motion-presets.md`). Wire interactive results the way
-   the plan says. Fix every `motion_preset*` compile finding.
+   the plan says. Fix every `motion_preset*` compile finding. A game island
+   the plan names follows `references/game-islands.md`: brand colours,
+   `iconStyle`, and an `offer` block on every winning result.
 
 When the plan's scope is a product or collection template, follow
 `references/resource-templates.md`: pass `resource_type` at compile and

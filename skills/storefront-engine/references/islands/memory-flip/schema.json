@@ -1,0 +1,295 @@
+{
+  "contract_version": 2,
+  "name": "MemoryFlip",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Memory card game. A launcher card opens a grid of face-down cards; the shopper flips two at a time to match pairs. Matches glow, misses shake and flip back, a move counter runs down, and finding every pair within the move limit shows the win card (else the consolation card). Pairs (emoji, product image, icon or text), grid, card back, move limit and both cards are configurable.",
+  "when_to_use": "Collection or launch pages that should teach the range (each pair is a flavour, shade or product), brand-awareness campaigns, a skill-based alternative to chance games.",
+  "when_not_to_use": "Checkout or cart steps where a 30-60 second game delays the purchase. More than 8 pairs on mobile (cards get too small). Use SpinWheel or MysteryBox for a quick chance reveal.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "CollectionGrid",
+    "FormCapture",
+    "CountdownTimer"
+  ],
+  "anti_patterns": [
+    "A move limit below the number of pairs (impossible to win)",
+    "Pairs whose faces look alike (frustrating, not fun)",
+    "Long labels (keep under 14 characters; the face carries the meaning)"
+  ],
+  "props": {
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "face": "{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "label": "?string"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "face": "{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "label": "?string"
+      },
+      "required": true
+    },
+    "moves": {
+      "type": "number",
+      "required": false
+    },
+    "columns": {
+      "type": "number",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "previewMs": {
+      "type": "number",
+      "required": false
+    },
+    "back": {
+      "type": "object",
+      "shape": {
+        "from": "?string",
+        "to": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}"
+      },
+      "required": false
+    },
+    "movesLabel": {
+      "type": "string",
+      "required": false
+    },
+    "pairsLabel": {
+      "type": "string",
+      "required": false
+    },
+    "win": {
+      "type": "object",
+      "shape": {
+        "type": "?'win' | 'lose'",
+        "headline": "string",
+        "tag": "?string",
+        "title": "string",
+        "subtitle": "?string",
+        "brand": "?string",
+        "logo": "?string",
+        "bannerImage": "?string",
+        "bannerFrom": "?string",
+        "bannerTo": "?string",
+        "code": "?string",
+        "codeNote": "?string",
+        "cta": "?string",
+        "url": "?string",
+        "offer": "?{offerId: ?string, apply: ?'button' | 'none' | 'auto', giftVariantId: ?string, expiresInMinutes: ?number, minSubtotal: ?number, messages: ?object}"
+      },
+      "required": true
+    },
+    "lose": {
+      "type": "object",
+      "shape": {
+        "type": "?'win' | 'lose'",
+        "headline": "string",
+        "tag": "?string",
+        "title": "string",
+        "subtitle": "?string",
+        "brand": "?string",
+        "logo": "?string",
+        "bannerImage": "?string",
+        "bannerFrom": "?string",
+        "bannerTo": "?string",
+        "code": "?string",
+        "codeNote": "?string",
+        "cta": "?string",
+        "url": "?string",
+        "offer": "?{offerId: ?string, apply: ?'button' | 'none' | 'auto', giftVariantId: ?string, expiresInMinutes: ?number, minSubtotal: ?number, messages: ?object}"
+      },
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z",
+    "--lx-mem-front-bg",
+    "--lx-mem-front-fg",
+    "--lx-mem-match",
+    "--lx-mem-warn"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "grid",
+    "heading",
+    "headline",
+    "hud",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-cards",
+    "moves",
+    "pairs",
+    "panel",
+    "plays",
+    "rays",
+    "result",
+    "root",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "tile",
+    "tile-back",
+    "tile-face",
+    "tile-front",
+    "tile-inner",
+    "tile-label",
+    "title",
+    "title-text",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

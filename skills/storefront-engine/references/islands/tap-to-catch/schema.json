@@ -1,0 +1,286 @@
+{
+  "contract_version": 2,
+  "name": "TapToCatch",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Short arcade game. A launcher card opens a play area where items fall and the shopper drags a catcher (basket, bag, product) to catch them before a timer runs out. Good items add points, bad items take points away, a tier bar lights up each reward level as the score passes it, and the card for the reached tier shows at the end. Items, points, odds, catcher, speed, time and tiers are configurable.",
+  "when_to_use": "Cart or post-purchase pages, festive campaigns, a skill-based discount where effort earns a bigger reward.",
+  "when_not_to_use": "Pages where a 10-30 second game delays checkout. Desktop-only audiences with no pointer (arrow keys work, but it is built for touch). Use MysteryBox or SpinWheel for a one-tap reveal.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "CartRewardProgress",
+    "CountdownTimer",
+    "FormCapture"
+  ],
+  "anti_patterns": [
+    "A top tier above what a good player reaches in the time (nobody ever sees it; test the score range)",
+    "Only good items (no tension); add one bad item with a small weight",
+    "Longer than 20 seconds (shoppers drop off)"
+  ],
+  "props": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "face": "{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "points": "number",
+          "weight": "number"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "face": "{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "points": "number",
+        "weight": "number"
+      },
+      "required": true
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "min": "number",
+          "label": "?string",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "min": "number",
+        "label": "?string",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "seconds": {
+      "type": "number",
+      "required": false
+    },
+    "speed": {
+      "type": "number",
+      "required": false
+    },
+    "spawnRate": {
+      "type": "number",
+      "required": false
+    },
+    "catcher": {
+      "type": "object",
+      "shape": {
+        "image": "?string",
+        "emoji": "?string",
+        "icon": "?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt'",
+        "text": "?string",
+        "alt": "?string"
+      },
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "startLabel": {
+      "type": "string",
+      "required": false
+    },
+    "timeLabel": {
+      "type": "string",
+      "required": false
+    },
+    "scoreLabel": {
+      "type": "string",
+      "required": false
+    },
+    "countdown": {
+      "type": "number",
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-catch-area-from",
+    "--lx-catch-area-to",
+    "--lx-catch-bad",
+    "--lx-catch-fill-from",
+    "--lx-catch-fill-to",
+    "--lx-catch-item",
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "area",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "card",
+    "catcher",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "count",
+    "cta",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "headline",
+    "hud",
+    "intro",
+    "item",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-catch",
+    "panel",
+    "plays",
+    "pop",
+    "rays",
+    "result",
+    "root",
+    "score",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "tier-fill",
+    "tier-mark",
+    "tier-track",
+    "tiers",
+    "time",
+    "title",
+    "title-text",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

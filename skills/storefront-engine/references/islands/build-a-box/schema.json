@@ -1,0 +1,256 @@
+{
+  "contract_version": 2,
+  "name": "BuildABox",
+  "category": "commerce",
+  "capabilities": [
+    {
+      "name": "cart:add"
+    },
+    {
+      "name": "cart:open",
+      "when": {
+        "prop": "openCart",
+        "notEquals": false
+      }
+    }
+  ],
+  "usage_hint": "Build-a-box bundle. A product grid with \"+\" buttons fills a kraft box of N slots; each pick flies into the next slot and lands with a bounce, a step bar shows the tiered box discount (e.g. 3 items 10% off, 6 items 20% off), \"2 of 6\" counts up, and the lid closes with a ribbon when the box is full. One tap then adds every item to the cart in a single lx:cart:add-items command (each line tagged with the box id) and claims the reached step's code through the offer controller.",
+  "when_to_use": "Snack, beauty or sample brands selling mix-and-match boxes or \"pick any N\" bundles on a landing or collection page, when the discount grows with the box size.",
+  "when_not_to_use": "A fixed bundle with no choice (use BundleBuilder or BuyBox). Products with variants the shopper must choose (only one variant per product here). Box discounts that need server-side pricing other than a discount code.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "PickGift",
+    "UnlockLadder",
+    "ReviewCarousel",
+    "FAQ"
+  ],
+  "anti_patterns": [
+    "Step codes that do not exist in Shopify or ignore quantity (the box discount never applies, or applies to any cart)",
+    "More than 12 slots (the box gets too small to read on a phone)",
+    "Products without a price when the CTA should show the box total (the total is hidden)"
+  ],
+  "props": {
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "?string",
+          "title": "string",
+          "variantId": "string",
+          "price": "?number",
+          "image": "?string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "bg": "?string",
+          "max": "?number"
+        }
+      },
+      "shape": {
+        "id": "?string",
+        "title": "string",
+        "variantId": "string",
+        "price": "?number",
+        "image": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "bg": "?string",
+        "max": "?number"
+      },
+      "required": true
+    },
+    "slots": {
+      "type": "number",
+      "required": false
+    },
+    "steps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "count": "number",
+          "label": "string",
+          "percent": "?number",
+          "code": "?string"
+        }
+      },
+      "shape": {
+        "count": "number",
+        "label": "string",
+        "percent": "?number",
+        "code": "?string"
+      },
+      "required": false
+    },
+    "minItems": {
+      "type": "number",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "copy": {
+      "type": "object",
+      "shape": {
+        "count": "?string",
+        "next": "?string",
+        "reached": "?string",
+        "full": "?string",
+        "cta": "?string",
+        "ctaNoPrice": "?string",
+        "ctaNotFull": "?string",
+        "adding": "?string",
+        "added": "?string",
+        "error": "?string",
+        "again": "?string",
+        "remove": "?string",
+        "add": "?string"
+      },
+      "required": false
+    },
+    "columns": {
+      "type": "number",
+      "required": false
+    },
+    "bundleAttribute": {
+      "type": "string",
+      "required": false
+    },
+    "openCart": {
+      "type": "boolean",
+      "required": false
+    },
+    "offer": {
+      "type": "object",
+      "shape": {
+        "offerId": "?string",
+        "apply": "?'button' | 'none' | 'auto'",
+        "giftVariantId": "?string",
+        "expiresInMinutes": "?number",
+        "minSubtotal": "?number",
+        "messages": "?{apply: ?string, applying: ?string, applied: ?string, pending: ?string, saved: ?string, rejected: ?string, expired: ?string, expiresIn: ?string}"
+      },
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "accent1": "?string",
+        "accent2": "?string",
+        "kraft": "?string",
+        "kraftDark": "?string",
+        "ribbon": "?string",
+        "cardBg": "?string",
+        "text": "?string",
+        "muted": "?string"
+      },
+      "required": false
+    },
+    "iconStyle": {
+      "type": "enum",
+      "values": [
+        "none",
+        "auto",
+        "line"
+      ],
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "confetti": {
+      "type": "boolean",
+      "required": false
+    },
+    "currency": {
+      "type": "string",
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-accent-color",
+    "--lx-bg-color",
+    "--lx-box-a1",
+    "--lx-box-a2",
+    "--lx-box-bg",
+    "--lx-box-cols",
+    "--lx-box-error",
+    "--lx-box-fg",
+    "--lx-box-k1",
+    "--lx-box-k2",
+    "--lx-box-muted",
+    "--lx-box-ribbon",
+    "--lx-box-slot-cols",
+    "--lx-muted-color",
+    "--lx-text-color"
+  ],
+  "parts": [
+    "add-button",
+    "again",
+    "apply-status",
+    "bow",
+    "box",
+    "count",
+    "cta",
+    "discount",
+    "error",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "grid",
+    "head",
+    "item",
+    "item-face",
+    "item-price",
+    "item-qty",
+    "item-title",
+    "lid",
+    "meter",
+    "meter-row",
+    "ribbon",
+    "ribbon-h",
+    "ribbon-v",
+    "root",
+    "slot",
+    "slot-face",
+    "step",
+    "step-dot",
+    "step-label",
+    "steps",
+    "steps-fill",
+    "subtitle",
+    "title"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

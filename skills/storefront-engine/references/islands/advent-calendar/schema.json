@@ -1,0 +1,264 @@
+{
+  "contract_version": 2,
+  "name": "AdventCalendar",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Daily door calendar (advent, 12 days of deals, launch week). A launcher card shows today's date on a knocking door and opens a grid of doors: past doors stay open, missed days show what they held, future doors are locked and today's door glows. Opening today's door swings it on its hinge, adds to a streak and shows that day's offer card. Dates, doors, faces, offers and every label are configurable.",
+  "when_to_use": "Festive countdowns (Diwali, Christmas, Black Friday week), launch weeks, any campaign that should bring shoppers back daily.",
+  "when_not_to_use": "Evergreen pages (the calendar ends). Campaigns shorter than 3 days. Offers that must be secret before their day (all doors are in the page props). Use MysteryBox for a one-off reveal.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "AnnouncementBar",
+    "CountdownTimer",
+    "FormCapture"
+  ],
+  "anti_patterns": [
+    "A startDate that does not match the campaign (every door shows as missed or locked)",
+    "The same offer every day (no reason to come back)",
+    "More than 24 doors on mobile (doors become too small; use 3-4 columns)"
+  ],
+  "props": {
+    "startDate": {
+      "type": "string",
+      "required": true
+    },
+    "days": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "label": "string",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "label": "string",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "today": {
+      "type": "string",
+      "required": false
+    },
+    "columns": {
+      "type": "number",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "openLabel": {
+      "type": "string",
+      "required": false
+    },
+    "missedLabel": {
+      "type": "string",
+      "required": false
+    },
+    "streakLabel": {
+      "type": "string",
+      "required": false
+    },
+    "notStartedText": {
+      "type": "string",
+      "required": false
+    },
+    "endedText": {
+      "type": "string",
+      "required": false
+    },
+    "door": {
+      "type": "object",
+      "shape": {
+        "from": "?string",
+        "to": "?string",
+        "fg": "?string",
+        "lockedFrom": "?string",
+        "lockedTo": "?string",
+        "insideBg": "?string",
+        "insideFg": "?string"
+      },
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "door",
+    "door-face",
+    "door-inside",
+    "door-label",
+    "door-leaf",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "grid",
+    "heading",
+    "headline",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "lock",
+    "logo",
+    "mini-door",
+    "panel",
+    "plays",
+    "rays",
+    "result",
+    "root",
+    "spinner",
+    "spotlight",
+    "stage",
+    "status",
+    "streak",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "title",
+    "title-text",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

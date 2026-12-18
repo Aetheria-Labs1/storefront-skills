@@ -108,9 +108,9 @@
     "render": {
       "type": "enum",
       "values": [
+        "button",
         "minimal",
         "icon",
-        "button",
         "custom-trigger"
       ],
       "required": false,
@@ -164,9 +164,9 @@
         {
           "type": "enum",
           "values": [
+            "none",
             "spring",
-            "smooth",
-            "none"
+            "smooth"
           ]
         },
         {

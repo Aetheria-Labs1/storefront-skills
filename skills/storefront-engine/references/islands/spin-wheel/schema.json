@@ -1,0 +1,259 @@
+{
+  "contract_version": 2,
+  "name": "SpinWheel",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Spin-to-win game. A launcher card (small turning wheel + copy) opens a full-screen wheel with chasing rim lights, a sunburst backdrop that spins against the wheel, pointer ticks, sound, then an offer card with confetti. Every slice face (emoji, image URL or icon), label, colour, odds and result card is configurable.",
+  "when_to_use": "Post-purchase or order-status pages (\"while you wait\"), thank-you pages, a first-visit offer after a capture form, loyalty moments. Use when the brand wants a playful reveal of a discount, free gift, free shipping or cashback.",
+  "when_not_to_use": "Codes that do not exist in Shopify (the card shows the code as-is). Real one-time or high-value rewards (the pick runs in the browser; prizes are forgeable). More than one game on a page. Use SlotMachine for a match-three reveal and the spin_wheel motion preset for a lightweight timed popup.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "FormCapture",
+    "CountdownTimer",
+    "AnnouncementBar"
+  ],
+  "anti_patterns": [
+    "Fewer than 3 or more than 12 slices (unreadable wheel; extra slices are dropped)",
+    "Giving every slice a big discount (shoppers learn to wait for the game instead of buying)",
+    "Long labels (keep under 10 characters; the face carries the meaning)",
+    "Setting maxPlays high without a storageKey (the limit then resets on every page view)"
+  ],
+  "props": {
+    "slices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "label": "string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "chipBg": "?string",
+          "chipFg": "?string",
+          "sliceColor": "?string",
+          "weight": "number",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "label": "string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "chipBg": "?string",
+        "chipFg": "?string",
+        "sliceColor": "?string",
+        "weight": "number",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "spinLabel": {
+      "type": "string",
+      "required": false
+    },
+    "turns": {
+      "type": "number",
+      "required": false
+    },
+    "durationMs": {
+      "type": "number",
+      "required": false
+    },
+    "idleRpm": {
+      "type": "number",
+      "required": false
+    },
+    "launcherRpm": {
+      "type": "number",
+      "required": false
+    },
+    "pointerFlick": {
+      "type": "boolean",
+      "required": false
+    },
+    "wheel": {
+      "type": "object",
+      "shape": {
+        "size": "?number",
+        "sliceColors": "?array<string>",
+        "labelColor": "?string",
+        "rimFrom": "?string",
+        "rimTo": "?string",
+        "bulbs": "?number",
+        "bulbOn": "?string",
+        "bulbOff": "?string",
+        "pointerFrom": "?string",
+        "pointerTo": "?string",
+        "hub": "?string",
+        "showLabels": "?boolean",
+        "motionBlur": "?boolean"
+      },
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z",
+    "--lx-wheel-launcher-size"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "bulb",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "disc",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "headline",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-wheel",
+    "plays",
+    "pointer",
+    "rays",
+    "result",
+    "rim",
+    "root",
+    "slice",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "tag",
+    "title",
+    "vignette",
+    "wheel"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

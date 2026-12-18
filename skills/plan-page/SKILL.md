@@ -185,7 +185,10 @@ real deadline or low stock, a festive mood) get motion presets, not custom
 motion. Map them with `references/motion-presets.md` and write the plan's
 `## Motion presets` table (section, moment, preset, trigger, key params,
 anchors, ledger rows). Respect its page budget, and route every code, count,
-deadline and point through the Offer or Proof ledger.
+deadline and point through the Offer or Proof ledger. A game that reveals a
+reward (spin wheel, mystery box, unlock ladder, gift pick and the rest) is an
+island, not a preset: pick it with `references/game-islands.md` and list its
+offer in the Offer ledger.
 
 No placeholders, writing instructions, draft options, or `TBD` values may
 remain. Every number, timeframe, quote, badge, certification, price, or

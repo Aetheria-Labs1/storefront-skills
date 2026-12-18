@@ -136,9 +136,9 @@
         {
           "type": "enum",
           "values": [
+            "none",
             "spring",
-            "smooth",
-            "none"
+            "smooth"
           ]
         },
         {

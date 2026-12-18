@@ -151,7 +151,7 @@
           "badges": "?array<string>",
           "products": "?array<{productKey: string, quantity: ?number, reason: ?string, required: ?boolean}>",
           "productSource": "?{collection: string, filters: ?object, sort: ?'manual' | 'best-selling' | 'title-ascending' | 'title-descending' | 'price-ascending' | 'price-descending' | 'created-ascending' | 'created-descending', limit: ?number}",
-          "actions": "?array<{type: 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward' | 'offer', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
+          "actions": "?array<{type: 'offer' | 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
         }
       },
       "shape": {
@@ -163,7 +163,7 @@
         "badges": "?array<string>",
         "products": "?array<{productKey: string, quantity: ?number, reason: ?string, required: ?boolean}>",
         "productSource": "?{collection: string, filters: ?object, sort: ?'manual' | 'best-selling' | 'title-ascending' | 'title-descending' | 'price-ascending' | 'price-descending' | 'created-ascending' | 'created-descending', limit: ?number}",
-        "actions": "?array<{type: 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward' | 'offer', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
+        "actions": "?array<{type: 'offer' | 'add_items' | 'view_product' | 'navigate' | 'restart' | 'reward', label: string, url: ?string, productKey: ?string, openCart: ?boolean}>"
       },
       "required": true
     },
