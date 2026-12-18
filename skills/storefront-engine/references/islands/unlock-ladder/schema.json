@@ -1,0 +1,227 @@
+{
+  "contract_version": 2,
+  "name": "UnlockLadder",
+  "category": "commerce",
+  "capabilities": [],
+  "usage_hint": "Spend ladder over the cart subtotal. A horizontal track with 1-5 tiers (free shipping, free gift, % off) shown as chests, gifts, locks, badges or dots; the fill animates as the cart grows, each tier shakes and pops open when it unlocks, a toast says \"✓ Free gift unlocked\" and green chips list what is unlocked. By default it mirrors the cart profile's rewards (the same spend and eligibility as CartRewardProgress); tiers can also be set inline for pages without a cart profile, and a tier with a code is claimed and applied through the offer controller.",
+  "when_to_use": "Cart drawer or cart page above the lines, and product pages, when the store runs spend-based rewards and shoppers should see what the next tier gives. Inline tiers suit stores without a cart profile that still have threshold discount codes in Shopify.",
+  "when_not_to_use": "Rewards that do not depend on spend (use QuestChecklist). A single threshold with a gift choice (use PickGift). Inside DrawerShell next to CartRewardProgress, because both would show the same rewards twice.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "CartLines",
+    "CartSummary",
+    "PickGift",
+    "CartCrossSell"
+  ],
+  "anti_patterns": [
+    "Inline tiers that copy the cart profile's rewards with their own codes (the reward is applied twice; give the tier a rewardId instead)",
+    "More than 5 tiers (labels collide and the next step looks far away)",
+    "Tier codes that do not exist in Shopify or have no minimum subtotal (shoppers keep the code after removing items)"
+  ],
+  "props": {
+    "source": {
+      "type": "enum",
+      "values": [
+        "auto",
+        "cart",
+        "tiers"
+      ],
+      "required": false
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "?string",
+          "at": "number",
+          "label": "string",
+          "icon": "?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt'",
+          "emoji": "?string",
+          "image": "?string",
+          "code": "?string",
+          "rewardId": "?string",
+          "card": "?{tag: ?string, headline: ?string, title: ?string, subtitle: ?string}",
+          "offer": "?{offerId: ?string, apply: ?'button' | 'none' | 'auto', giftVariantId: ?string, expiresInMinutes: ?number, minSubtotal: ?number, messages: ?object}"
+        }
+      },
+      "shape": {
+        "id": "?string",
+        "at": "number",
+        "label": "string",
+        "icon": "?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt'",
+        "emoji": "?string",
+        "image": "?string",
+        "code": "?string",
+        "rewardId": "?string",
+        "card": "?{tag: ?string, headline: ?string, title: ?string, subtitle: ?string}",
+        "offer": "?{offerId: ?string, apply: ?'button' | 'none' | 'auto', giftVariantId: ?string, expiresInMinutes: ?number, minSubtotal: ?number, messages: ?object}"
+      },
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "nextText": {
+      "type": "string",
+      "required": false
+    },
+    "doneText": {
+      "type": "string",
+      "required": false
+    },
+    "emptyText": {
+      "type": "string",
+      "required": false
+    },
+    "unlockToast": {
+      "type": "string",
+      "required": false
+    },
+    "rewardCard": {
+      "type": "boolean",
+      "required": false
+    },
+    "style": {
+      "type": "object",
+      "shape": {
+        "iconStyle": "?'none' | 'line' | 'image' | 'emoji'",
+        "marker": "?'gift' | 'lock' | 'badge' | 'chest' | 'dot'",
+        "font": "?string",
+        "radius": "?number",
+        "chips": "?boolean",
+        "spacing": "?'even' | 'proportional'"
+      },
+      "required": false
+    },
+    "iconStyle": {
+      "type": "enum",
+      "values": [
+        "none",
+        "auto",
+        "line"
+      ],
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "accent1": "?string",
+        "accent2": "?string",
+        "chest": "?string",
+        "chestDark": "?string",
+        "trim": "?string",
+        "cardBg": "?string",
+        "text": "?string",
+        "muted": "?string",
+        "rail": "?string",
+        "border": "?string",
+        "chipBg": "?string",
+        "chipFg": "?string"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "confetti": {
+      "type": "boolean",
+      "required": false
+    },
+    "currency": {
+      "type": "string",
+      "required": false
+    },
+    "previewSubtotal": {
+      "type": "number",
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    },
+    "hideWhenEmpty": {
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-accent-color",
+    "--lx-bg-color",
+    "--lx-border-color",
+    "--lx-ladder-a1",
+    "--lx-ladder-a2",
+    "--lx-ladder-bg",
+    "--lx-ladder-border",
+    "--lx-ladder-chest",
+    "--lx-ladder-chest-dark",
+    "--lx-ladder-chip-bg",
+    "--lx-ladder-chip-fg",
+    "--lx-ladder-fg",
+    "--lx-ladder-muted",
+    "--lx-ladder-radius",
+    "--lx-ladder-rail",
+    "--lx-ladder-trim",
+    "--lx-ladder-z",
+    "--lx-muted-color",
+    "--lx-text-color"
+  ],
+  "parts": [
+    "amount",
+    "apply",
+    "apply-status",
+    "badge",
+    "chip",
+    "chips",
+    "close-btn",
+    "code",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "fill",
+    "glow",
+    "lid",
+    "marker",
+    "next",
+    "pip",
+    "prize",
+    "rail",
+    "reward",
+    "reward-copy",
+    "reward-headline",
+    "reward-tag",
+    "root",
+    "tier",
+    "tier-label",
+    "title",
+    "toast",
+    "track"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

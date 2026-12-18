@@ -1,0 +1,196 @@
+{
+  "contract_version": 2,
+  "name": "QuestChecklist",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Quest checklist. A floating pill (trophy + progress ring + \"Quests 2/4\") or an inline card opens a bottom sheet of short missions such as \"Join the list\", \"View 3 products\", \"Add to cart\", \"Take the quiz\". Quests complete themselves from storefront events or page views, show a toast and tick with an animation, and finishing all of them unlocks the reward card with confetti. Progress is remembered per visitor across pages and visits.",
+  "when_to_use": "Whole-store engagement campaigns that should raise browse depth, email capture and add-to-cart, loyalty onboarding, launch weeks. Place it once in the shared header or footer section so it travels with the shopper.",
+  "when_not_to_use": "Single landing pages with one goal (use a direct CTA). Quests the storefront cannot detect (use track \"manual\" and fire lx:quest_progress yourself). Use AdventCalendar for a daily return habit.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "FormCapture",
+    "Quiz",
+    "CartRewardProgress"
+  ],
+  "anti_patterns": [
+    "More than 5 quests (shoppers stop before the reward)",
+    "A quest with no way to complete it (an event that never fires on the store)",
+    "Placing it on only one page (pageview quests then never progress)"
+  ],
+  "props": {
+    "quests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "title": "string",
+          "detail": "?string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "goal": "?number",
+          "points": "?number",
+          "track": "{type: string, event: string, match: ?object} | {type: string, pathPrefix: ?string} | {type: string}"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "title": "string",
+        "detail": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "goal": "?number",
+        "points": "?number",
+        "track": "{type: string, event: string, match: ?object} | {type: string, pathPrefix: ?string} | {type: string}"
+      },
+      "required": true
+    },
+    "reward": {
+      "type": "object",
+      "shape": {
+        "url": "?string",
+        "cta": "?string",
+        "headline": "string",
+        "title": "string",
+        "subtitle": "?string",
+        "code": "?string",
+        "codeNote": "?string",
+        "offer": "?{offerId: ?string, apply: ?'button' | 'none' | 'auto', giftVariantId: ?string, expiresInMinutes: ?number, minSubtotal: ?number, messages: ?object}"
+      },
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "doneLabel": {
+      "type": "string",
+      "required": false
+    },
+    "progressLabel": {
+      "type": "string",
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'none' | 'pill'",
+        "position": "?'bottom-right' | 'bottom-left'",
+        "label": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string",
+        "hideWhenDone": "?boolean"
+      },
+      "required": false
+    },
+    "toast": {
+      "type": "boolean",
+      "required": false
+    },
+    "confetti": {
+      "type": "boolean",
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "accent": "?string",
+        "accent2": "?string",
+        "panelBg": "?string",
+        "panelFg": "?string",
+        "doneColor": "?string",
+        "scrim": "?string"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-quest-accent",
+    "--lx-quest-accent2",
+    "--lx-quest-done",
+    "--lx-quest-panel-bg",
+    "--lx-quest-panel-fg",
+    "--lx-quest-scrim",
+    "--lx-quest-z"
+  ],
+  "parts": [
+    "apply",
+    "apply-status",
+    "bar",
+    "check",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "head",
+    "head-icon",
+    "launcher",
+    "launcher-button",
+    "launcher-card",
+    "launcher-copy",
+    "launcher-label",
+    "list",
+    "progress-text",
+    "quest",
+    "quest-bar",
+    "quest-copy",
+    "quest-detail",
+    "quest-icon",
+    "quest-points",
+    "quest-title",
+    "reward",
+    "reward-copy",
+    "reward-headline",
+    "reward-title",
+    "ring",
+    "root",
+    "sheet",
+    "subtitle",
+    "title",
+    "toast",
+    "track"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

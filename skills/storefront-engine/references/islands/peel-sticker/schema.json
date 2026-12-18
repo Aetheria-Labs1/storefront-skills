@@ -1,0 +1,287 @@
+{
+  "contract_version": 2,
+  "name": "PeelSticker",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Peel-the-sticker reveal. A launcher card (a sticker with a curling corner) opens a full-screen stage with one big tilted sticker whose corner curls to invite a peel. The shopper drags the corner: the sticker folds back along a real crease (the peeled part flips over as a shiny flap) and shows the prize printed underneath. Past the threshold it tears off and the prize card shows with confetti. A \"Peel it\" button does the same for keyboard and assistive tech. Prizes, odds, sticker art, colours and copy are configurable.",
+  "when_to_use": "PDPs and cart pages that want a tactile one-gesture reveal, launch offers, \"secret price\" moments. Use when a single satisfying gesture beats a game with rules.",
+  "when_not_to_use": "Codes that do not exist in Shopify. Real one-time or high-value rewards (the pick runs in the browser). More than one game on a page. Use MysteryBox for a choice between boxes, SpinWheel for a spin.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "ProductHero",
+    "BuyBox",
+    "CountdownTimer",
+    "CartRewardProgress"
+  ],
+  "anti_patterns": [
+    "Long text on the sticker (keep top and bottom under 14 characters; the sticker is small on phones)",
+    "A completeAt near the maximum (shoppers give up before it tears off)",
+    "Setting maxPlays high without a storageKey (the limit resets on every page view)"
+  ],
+  "props": {
+    "prizes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "label": "string",
+          "sublabel": "?string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "weight": "number",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "label": "string",
+        "sublabel": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "weight": "number",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "hint": {
+      "type": "string",
+      "required": false
+    },
+    "button": {
+      "type": "string",
+      "required": false
+    },
+    "completeAt": {
+      "type": "number",
+      "required": false
+    },
+    "sticker": {
+      "type": "object",
+      "shape": {
+        "top": "?string",
+        "bottom": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "from": "?string",
+        "to": "?string",
+        "text": "?string",
+        "border": "?string",
+        "backside": "?string",
+        "shape": "?'circle' | 'rounded'",
+        "size": "?number",
+        "tilt": "?number"
+      },
+      "required": false
+    },
+    "under": {
+      "type": "object",
+      "shape": {
+        "bg": "?string",
+        "fg": "?string",
+        "accent": "?string",
+        "caption": "?string"
+      },
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    },
+    "iconStyle": {
+      "type": "enum",
+      "values": [
+        "none",
+        "auto",
+        "line"
+      ],
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z",
+    "--lx-peel-accent",
+    "--lx-peel-border",
+    "--lx-peel-from",
+    "--lx-peel-size",
+    "--lx-peel-text",
+    "--lx-peel-to",
+    "--lx-peel-under-bg",
+    "--lx-peel-under-fg"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "flap",
+    "floor",
+    "glow",
+    "heading",
+    "headline",
+    "hint",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-sticker",
+    "mini-sticker-curl",
+    "mini-sticker-face",
+    "peel",
+    "peel-area",
+    "plays",
+    "prize-face",
+    "prize-label",
+    "prize-sublabel",
+    "rays",
+    "result",
+    "root",
+    "spinner",
+    "spotlight",
+    "stage",
+    "sticker",
+    "sticker-bottom",
+    "sticker-face",
+    "sticker-top",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "title",
+    "title-text",
+    "under",
+    "under-caption",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

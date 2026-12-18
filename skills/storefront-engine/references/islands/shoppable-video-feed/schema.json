@@ -125,9 +125,9 @@
       "type": "enum",
       "values": [
         "card",
+        "button",
         "auto",
         "hidden",
-        "button",
         "chip"
       ],
       "required": false

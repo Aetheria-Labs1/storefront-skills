@@ -1,0 +1,282 @@
+{
+  "contract_version": 2,
+  "name": "GuessThePrice",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Guess-the-price game for launches. A launcher card opens a stage with the product, a big live number and a slider. The shopper locks a guess, the real price counts up while a marker sweeps the slider and the bullseye zone lights up, then the card for their closeness tier shows. Tiers, copy, range, currency and product are configurable; card text can use {guess}, {actual} and {off}.",
+  "when_to_use": "Product launches and pre-orders, new-price reveals, \"how much do you think this costs\" value framing where the real price is lower than shoppers expect.",
+  "when_not_to_use": "Products already on sale publicly at a known price (no surprise). Real one-time rewards (the price and codes are in the page props). Use SpinWheel or MysteryBox for pure chance.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "CountdownTimer",
+    "ProductHero",
+    "FormCapture"
+  ],
+  "anti_patterns": [
+    "A range so wide that every guess lands in the last tier (keep max under 3x the price)",
+    "Hiding a price that is shown elsewhere on the same page",
+    "Tiers in the wrong order (the first tier whose `within` fits wins; list the tightest first)"
+  ],
+  "props": {
+    "actual": {
+      "type": "number",
+      "required": true
+    },
+    "min": {
+      "type": "number",
+      "required": true
+    },
+    "max": {
+      "type": "number",
+      "required": true
+    },
+    "step": {
+      "type": "number",
+      "required": false
+    },
+    "start": {
+      "type": "number",
+      "required": false
+    },
+    "currency": {
+      "type": "string",
+      "required": false
+    },
+    "locale": {
+      "type": "string",
+      "required": false
+    },
+    "product": {
+      "type": "object",
+      "shape": {
+        "title": "?string",
+        "subtitle": "?string",
+        "image": "?string"
+      },
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "lockLabel": {
+      "type": "string",
+      "required": false
+    },
+    "guessLabel": {
+      "type": "string",
+      "required": false
+    },
+    "actualLabel": {
+      "type": "string",
+      "required": false
+    },
+    "tiers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "within": "number",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "within": "number",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "revealMs": {
+      "type": "number",
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z",
+    "--lx-price-accent",
+    "--lx-price-bullseye",
+    "--lx-price-panel-bg",
+    "--lx-price-panel-fg",
+    "--lx-price-product-bg",
+    "--lx-price-rail-from",
+    "--lx-price-rail-to"
+  ],
+  "parts": [
+    "actual-marker",
+    "again",
+    "apply",
+    "apply-status",
+    "band",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "heading",
+    "headline",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-tag",
+    "panel",
+    "plays",
+    "product",
+    "product-image",
+    "product-subtitle",
+    "product-title",
+    "rail",
+    "rays",
+    "result",
+    "root",
+    "scale",
+    "slider",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "thumb",
+    "title",
+    "title-text",
+    "track",
+    "value",
+    "value-label",
+    "value-number",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

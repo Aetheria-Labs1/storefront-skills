@@ -1,0 +1,245 @@
+{
+  "contract_version": 2,
+  "name": "MysteryBox",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Pick-a-box game. A launcher card (wobbling gift) opens a full-screen stage with 2-5 hopping gift boxes under a spotlight. The shopper picks one, the others dim, the chosen box shakes and pops its lid, then the prize card shows with confetti. The boxes not picked can reveal what they held. Box colours, ribbon, prizes, odds and every card are configurable.",
+  "when_to_use": "Cart or thank-you pages, first-visit offers, launch days. Use when a choice should feel like the shopper's own luck (a pick, not a spin).",
+  "when_not_to_use": "Codes that do not exist in Shopify. Real one-time or high-value rewards (the pick runs in the browser). More than one game on a page. Use SpinWheel for a spin, SlotMachine for match-three.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "FormCapture",
+    "CountdownTimer",
+    "CartRewardProgress"
+  ],
+  "anti_patterns": [
+    "Revealing the other boxes when one prize is far bigger (shoppers feel cheated, not lucky)",
+    "Giving every prize a large discount (teaches shoppers to wait for the game)",
+    "Setting maxPlays high without a storageKey (the limit resets on every page view)"
+  ],
+  "props": {
+    "prizes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "label": "string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "weight": "number",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "label": "string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "weight": "number",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "boxes": {
+      "type": "number",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "revealOthers": {
+      "type": "boolean",
+      "required": false
+    },
+    "shakeMs": {
+      "type": "number",
+      "required": false
+    },
+    "box": {
+      "type": "object",
+      "shape": {
+        "colors": "?array<string>",
+        "ribbon": "?string",
+        "image": "?string",
+        "size": "?number"
+      },
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-box-glow",
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "box",
+    "box-glow",
+    "box-image",
+    "box-svg",
+    "boxes",
+    "brand",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "cta",
+    "cta-hint",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "heading",
+    "headline",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "lid",
+    "loading",
+    "logo",
+    "mini-box",
+    "peek",
+    "plays",
+    "prize-face",
+    "rays",
+    "result",
+    "root",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "title",
+    "title-text",
+    "vignette"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

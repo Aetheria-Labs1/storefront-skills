@@ -1,0 +1,245 @@
+{
+  "contract_version": 2,
+  "name": "PickGift",
+  "category": "commerce",
+  "capabilities": [
+    {
+      "name": "cart:add"
+    },
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Free gift picker. An inline teaser shows a progress bar and \"Add ₹351 more to pick a free gift\"; once the cart crosses the threshold it lights up, and a bottom sheet lets the shopper choose one of 2-4 gifts (cards pop in, the picked card lifts with a tick, the rest dim). With a cart-profile free_gift reward (rewardId) the gifts are that reward's variants and the pick goes through lx:cart:choose-gift, so the cart discounts it; without one, the gift is added with lx:cart:add-items and an optional code is claimed and applied through the offer controller.",
+  "when_to_use": "Cart drawer, cart page or product page when the store gives one free gift above a spend and shoppers should choose which. Best with a cart-profile free_gift reward whose variant pool holds the choices.",
+  "when_not_to_use": "Several spend tiers (use UnlockLadder). A gift the shopper should not choose (let the cart profile add it). Gifts without a discount code or cart reward, because they would be charged at full price.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "UnlockLadder",
+    "CartLines",
+    "CartSummary",
+    "CartCrossSell"
+  ],
+  "anti_patterns": [
+    "Inline gifts with no code or cart reward (the \"free\" gift is charged at full price)",
+    "More than 4 gifts (the sheet becomes a catalogue and shoppers stall)",
+    "Using it next to CartRewardProgress for the same single-variant reward (the cart already adds that gift)"
+  ],
+  "props": {
+    "rewardId": {
+      "type": "string",
+      "required": false
+    },
+    "threshold": {
+      "type": "number",
+      "required": false
+    },
+    "gifts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "?string",
+          "title": "?string",
+          "variantId": "string",
+          "image": "?string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "bg": "?string",
+          "worth": "?number",
+          "badge": "?string"
+        }
+      },
+      "shape": {
+        "id": "?string",
+        "title": "?string",
+        "variantId": "string",
+        "image": "?string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "bg": "?string",
+        "worth": "?number",
+        "badge": "?string"
+      },
+      "required": false
+    },
+    "code": {
+      "type": "string",
+      "required": false
+    },
+    "offer": {
+      "type": "object",
+      "shape": {
+        "offerId": "?string",
+        "apply": "?'button' | 'none' | 'auto'",
+        "giftVariantId": "?string",
+        "expiresInMinutes": "?number",
+        "minSubtotal": "?number",
+        "messages": "?{apply: ?string, applying: ?string, applied: ?string, pending: ?string, saved: ?string, rejected: ?string, expired: ?string, expiresIn: ?string}"
+      },
+      "required": false
+    },
+    "giftAttributes": {
+      "type": "object",
+      "shape": {},
+      "required": false
+    },
+    "bar": {
+      "type": "object",
+      "shape": {
+        "before": "?string",
+        "after": "?string",
+        "picked": "?string"
+      },
+      "required": false
+    },
+    "sheet": {
+      "type": "object",
+      "shape": {
+        "title": "?string",
+        "subtitle": "?string",
+        "cta": "?string",
+        "ctaEmpty": "?string",
+        "ctaLocked": "?string",
+        "adding": "?string",
+        "error": "?string",
+        "free": "?string",
+        "fine": "?string"
+      },
+      "required": false
+    },
+    "pickLabel": {
+      "type": "string",
+      "required": false
+    },
+    "previewLabel": {
+      "type": "string",
+      "required": false
+    },
+    "autoOpen": {
+      "type": "boolean",
+      "required": false
+    },
+    "previewWhenLocked": {
+      "type": "boolean",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "accent1": "?string",
+        "accent2": "?string",
+        "cardBg": "?string",
+        "text": "?string",
+        "muted": "?string",
+        "track": "?string",
+        "giftBg": "?string",
+        "scrim": "?string"
+      },
+      "required": false
+    },
+    "iconStyle": {
+      "type": "enum",
+      "values": [
+        "none",
+        "auto",
+        "line"
+      ],
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "confetti": {
+      "type": "boolean",
+      "required": false
+    },
+    "currency": {
+      "type": "string",
+      "required": false
+    },
+    "previewSubtotal": {
+      "type": "number",
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    },
+    "hideWhenEmpty": {
+      "type": "boolean",
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-accent-color",
+    "--lx-bg-color",
+    "--lx-font-body",
+    "--lx-gift-a1",
+    "--lx-gift-a2",
+    "--lx-gift-bg",
+    "--lx-gift-card",
+    "--lx-gift-error",
+    "--lx-gift-fg",
+    "--lx-gift-muted",
+    "--lx-gift-scrim",
+    "--lx-gift-track",
+    "--lx-gift-z",
+    "--lx-muted-color",
+    "--lx-text-color"
+  ],
+  "parts": [
+    "amount",
+    "apply-status",
+    "bar",
+    "bar-fill",
+    "bar-icon",
+    "close-btn",
+    "cta",
+    "error",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "fine",
+    "gift",
+    "gift-badge",
+    "gift-face",
+    "gift-image",
+    "gift-price",
+    "gift-tick",
+    "gift-title",
+    "gifts",
+    "message",
+    "pick-button",
+    "picked-icon",
+    "progress",
+    "root",
+    "sheet",
+    "sheet-head",
+    "sheet-subtitle",
+    "sheet-title"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}

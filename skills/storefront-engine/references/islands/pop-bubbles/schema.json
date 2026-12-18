@@ -1,0 +1,275 @@
+{
+  "contract_version": 2,
+  "name": "PopBubbles",
+  "category": "engagement",
+  "capabilities": [
+    {
+      "name": "overlay"
+    }
+  ],
+  "usage_hint": "Bubble-wrap game. A launcher card opens a sheet of bubble wrap; the shopper taps or drags across the bubbles to pop them (pop sound, little burst, a light buzz on phones). One pop hides the prize: that bubble turns gold, shows its face, and the weighted prize card follows with confetti. Grid size, which pop holds the prize, colours, texts, prizes and odds are configurable.",
+  "when_to_use": "Cart, thank-you or launch pages where a calm, satisfying fidget should end in a reward. Works best on touch screens.",
+  "when_not_to_use": "Codes that do not exist in Shopify. Real one-time or high-value rewards (the pick runs in the browser). More than one game on a page. Use MysteryBox for a single pick, TapToCatch for a skill score.",
+  "defaultHydrate": "immediate",
+  "combine_with": [
+    "CartRewardProgress",
+    "CountdownTimer",
+    "FormCapture"
+  ],
+  "anti_patterns": [
+    "prizeOnPop above 25 (shoppers give up before the prize bubble)",
+    "A grid over 8x9 (bubbles get too small to hit on a phone)",
+    "Setting maxPlays high without a storageKey (the limit resets on every page view)"
+  ],
+  "props": {
+    "prizes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "shape": {
+          "id": "string",
+          "label": "string",
+          "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+          "weight": "number",
+          "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+        }
+      },
+      "shape": {
+        "id": "string",
+        "label": "string",
+        "face": "?{image: ?string, emoji: ?string, icon: ?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt', text: ?string, alt: ?string}",
+        "weight": "number",
+        "result": "{type: ?'win' | 'lose', headline: string, tag: ?string, title: string, subtitle: ?string, brand: ?string, logo: ?string, bannerImage: ?string, bannerFrom: ?string, bannerTo: ?string, code: ?string, codeNote: ?string, cta: ?string, url: ?string, offer: ?object}"
+      },
+      "required": true
+    },
+    "cols": {
+      "type": "number",
+      "required": false
+    },
+    "rows": {
+      "type": "number",
+      "required": false
+    },
+    "prizeOnPop": {
+      "type": "number",
+      "required": false
+    },
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    },
+    "counterText": {
+      "type": "string",
+      "required": false
+    },
+    "prizeFace": {
+      "type": "object",
+      "shape": {
+        "image": "?string",
+        "emoji": "?string",
+        "icon": "?'percent' | 'gift' | 'truck' | 'coins' | 'sparkle' | 'sad' | 'star' | 'heart' | 'tag' | 'bolt'",
+        "text": "?string",
+        "alt": "?string"
+      },
+      "required": false
+    },
+    "haptics": {
+      "type": "boolean",
+      "required": false
+    },
+    "sheet": {
+      "type": "object",
+      "shape": {
+        "film": "?string",
+        "bubble": "?string",
+        "prize": "?string",
+        "counter": "?string",
+        "gap": "?number"
+      },
+      "required": false
+    },
+    "launcher": {
+      "type": "object",
+      "shape": {
+        "style": "?'card' | 'button' | 'none'",
+        "eyebrow": "?string",
+        "title": "?string",
+        "subtitle": "?string",
+        "button": "?string"
+      },
+      "required": false
+    },
+    "loadingText": {
+      "type": "string",
+      "required": false
+    },
+    "loadingMs": {
+      "type": "number",
+      "required": false
+    },
+    "theme": {
+      "type": "object",
+      "shape": {
+        "scrim": "?string",
+        "glow": "?string",
+        "buttonBg": "?string",
+        "buttonFg": "?string",
+        "buttonShadow": "?string",
+        "claimBg": "?string",
+        "launcherFrom": "?string",
+        "launcherTo": "?string",
+        "raysA": "?string",
+        "raysB": "?string"
+      },
+      "required": false
+    },
+    "backdrop": {
+      "type": "object",
+      "shape": {
+        "style": "?'rays' | 'spotlight' | 'plain'",
+        "rays": "?number",
+        "rpm": "?number",
+        "counterSpin": "?number"
+      },
+      "required": false
+    },
+    "sound": {
+      "type": "object",
+      "shape": {
+        "enabled": "?boolean",
+        "volume": "?number",
+        "spin": "?boolean",
+        "start": "?boolean",
+        "win": "?boolean",
+        "lose": "?boolean"
+      },
+      "required": false
+    },
+    "result": {
+      "type": "object",
+      "shape": {
+        "confetti": "?boolean",
+        "confettiColors": "?array<string>",
+        "playAgain": "?string",
+        "maxPlays": "?number",
+        "outOfPlays": "?string",
+        "playsLeft": "?string",
+        "copied": "?string",
+        "revealDelayMs": "?number"
+      },
+      "required": false
+    },
+    "storageKey": {
+      "type": "string",
+      "required": false
+    },
+    "iconStyle": {
+      "type": "enum",
+      "values": [
+        "none",
+        "auto",
+        "line"
+      ],
+      "required": false
+    }
+  },
+  "variants": null,
+  "css_vars": [
+    "--lx-font-body",
+    "--lx-game-apply-bg",
+    "--lx-game-apply-fg",
+    "--lx-game-beam",
+    "--lx-game-button-bg",
+    "--lx-game-button-fg",
+    "--lx-game-button-shadow",
+    "--lx-game-card-bg",
+    "--lx-game-card-fg",
+    "--lx-game-claim-bg",
+    "--lx-game-floor",
+    "--lx-game-font",
+    "--lx-game-glow",
+    "--lx-game-launcher-fg",
+    "--lx-game-launcher-from",
+    "--lx-game-launcher-radius",
+    "--lx-game-launcher-to",
+    "--lx-game-scrim",
+    "--lx-game-z",
+    "--lx-pop-bubble",
+    "--lx-pop-counter",
+    "--lx-pop-film",
+    "--lx-pop-gap",
+    "--lx-pop-prize"
+  ],
+  "parts": [
+    "again",
+    "apply",
+    "apply-status",
+    "banner",
+    "beam",
+    "bokeh",
+    "brand",
+    "bubble",
+    "burst",
+    "card",
+    "claim",
+    "close-btn",
+    "code",
+    "code-note",
+    "counter",
+    "cta",
+    "expiry",
+    "face-emoji",
+    "face-icon",
+    "face-image",
+    "face-text",
+    "floor",
+    "glow",
+    "heading",
+    "headline",
+    "launcher",
+    "launcher-art",
+    "launcher-button",
+    "launcher-copy",
+    "launcher-eyebrow",
+    "launcher-subtitle",
+    "launcher-title",
+    "loading",
+    "logo",
+    "mini-wrap",
+    "panel",
+    "plays",
+    "prize-face",
+    "rays",
+    "result",
+    "root",
+    "spinner",
+    "spotlight",
+    "stage",
+    "subtitle",
+    "subtitle-text",
+    "tag",
+    "title",
+    "title-text",
+    "vignette",
+    "wrap"
+  ],
+  "authoring": {
+    "format": "source-html",
+    "element": "lx-island",
+    "props_encoding": "script[type=application/json]",
+    "allowed_attributes": [
+      "class",
+      "id",
+      "style",
+      "hydrate"
+    ],
+    "headless": {
+      "supported": false
+    }
+  }
+}
