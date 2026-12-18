@@ -44,6 +44,7 @@ SKILL_SHARED_REFERENCES = {
         "cart-profile-management.md",
         "module-authoring.md",
         "styling-hooks.md",
+        "game-islands.md",
     },
     "plan-page": {
         "plan-page.md",
@@ -54,6 +55,7 @@ SKILL_SHARED_REFERENCES = {
         "motion-types.md",
         "motion-choreography.md",
         "motion-presets.md",
+        "game-islands.md",
     },
     "visualize-page": set(),
     "conversion-carousel": set(),
@@ -79,6 +81,7 @@ SKILL_SHARED_REFERENCES = {
         "motion-choreography.md",
         "motion-page-recipe.md",
         "motion-presets.md",
+        "game-islands.md",
         "animation-system.md",
     },
     "plan-campaign": {

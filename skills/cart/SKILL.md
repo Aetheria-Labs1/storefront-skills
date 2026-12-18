@@ -25,6 +25,7 @@ stop and ask the user to run `/setup`; never invoke setup automatically.
 - `references/module-authoring.md`: lifecycle, commands and a complete upsell
 - `references/styling-hooks.md`: shell/island parts and inline-style exceptions
 - `references/cart-profile-management.md`: lifecycle, promotions and previews
+- `references/game-islands.md`: unlock ladder, gift pick, build a box and the offer events
 
 Natural-language discovery returns at most 10 ranked matches by default, with
 schemas for the top 3. Use `include_schema:true` for all returned schemas,
