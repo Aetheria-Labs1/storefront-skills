@@ -5,15 +5,19 @@ description: "Resolve and produce every production asset required by an approved
 
 # Resolve Page Assets
 
-Turn the approved plan's `## Asset requirements` into permanent, verified
+Turn the approved plan's asset requirements into permanent, verified
 production bindings. This skill owns asset inventory, selection, import,
 upload, permitted generation/editing, provenance, and final slot status. It
 does not change page strategy, final copy, or section order.
 
 Read:
 
-- the exact `PLAN_APPROVED` page plan;
-- optional `VISUAL_DIRECTION_APPROVED` frames and decisions;
+- the exact `PLAN_APPROVED` page plan. It is the storyboard from `/plan-page`,
+  usually `work/storefront/plans/<store-id>/<page-slug>/storyboard.html`: read
+  the JSON in its `<script id="page-plan">`. The slots are in `assets`, the
+  frames that use them in `sections`, and `status.state` holds the approval.
+  An older plan approved as markdown has the same content under
+  `## Asset requirements`;
 - the selected store context and theme;
 - `references/asset-prep.md`.
 
@@ -181,5 +185,5 @@ needs the installed tool name for reproducibility.
   product media item, or suitable capability is unavailable.
 
 Report each unresolved slot with one next action. `/design-page` may begin
-only with `PLAN_APPROVED` and `ASSETS_READY`; optional visual concepts remain
-design evidence, never production assets.
+only with `PLAN_APPROVED` and `ASSETS_READY`. A `preview` image in the
+storyboard is a candidate to verify, never a finished binding.

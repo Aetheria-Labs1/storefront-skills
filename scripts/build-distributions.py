@@ -48,6 +48,7 @@ SKILL_SHARED_REFERENCES = {
     },
     "plan-page": {
         "plan-page.md",
+        "storyboard.md",
         "page-type-guide.md",
         "planning-rules.md",
         "offers/offer-strategy.md",
@@ -57,7 +58,6 @@ SKILL_SHARED_REFERENCES = {
         "motion-presets.md",
         "game-islands.md",
     },
-    "visualize-page": set(),
     "conversion-carousel": set(),
     "product-motion": {
         "motion-presets.md",

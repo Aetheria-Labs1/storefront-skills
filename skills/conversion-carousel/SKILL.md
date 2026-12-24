@@ -144,8 +144,8 @@ Upload each JPEG with `lexsis_asset_upload.upload`, with alt text stating the sl
 
 ## Phase 4: Ship on the page and check
 
-Before writing into a page, show the slide concepts for approval with
-`/visualize-page` or a static preview of the rendered slides. After approval,
+Before writing into a page, show a static preview of the rendered slides for
+approval. After approval,
 build on a new draft version of the page, never on the published version.
 
 ### Carousel markup (minimal, fast, accessible)

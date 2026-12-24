@@ -5,7 +5,7 @@ Use this guide only after `PLAN_APPROVED` and `ASSETS_READY`.
 ## Precedence
 
 1. Merchant rules and verified legal constraints.
-2. Approved page plan and visual decisions.
+2. Approved page plan and its storyboard frames.
 3. Selected theme tokens and exact `design.md`.
 4. Lexsis house authoring rules below.
 5. Template source as a starting structure.

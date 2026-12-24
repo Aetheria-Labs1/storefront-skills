@@ -20,8 +20,8 @@ At every viewport confirm:
 
 - first attention lands on the plan's intended decision and bold moment;
 - section order, hierarchy, copy, CTA, and asset crop match the approved plan;
-- optional visual decisions are visibly represented without using concept
-  images as media;
+- each section matches its storyboard frame's component and hierarchy, without
+  using storyboard previews as media;
 - typography, spacing, alignment, backgrounds, and density feel intentional;
 - there is no horizontal overflow, clipped text, hidden content, accidental
   overlap, or broken image;

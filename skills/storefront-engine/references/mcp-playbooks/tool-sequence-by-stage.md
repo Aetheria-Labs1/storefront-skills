@@ -29,23 +29,10 @@ Identify the page type before template search.
 | 4 | `lexsis_template_library.search_page_kits` | after sections are planned |
 | 5 | `.search_sections`, `.get_kit` | section fallback or selected kit |
 
-Output: complete plan with final copy and asset requirements;
+Output: HTML storyboard with final copy, reasoning and asset requirements;
 `PLAN_READY_FOR_APPROVAL`, then `PLAN_APPROVED`.
 
-## Stage 1a: Visualize Page (Optional)
-
-1. Read the approved plan, store design context, theme, and real product media.
-2. Discover currently available image-generation/editing capabilities.
-3. When Lexsis is used, call `lexsis_assets.capabilities`, then
-   `lexsis_workspace.credits`, obtain batch approval, call
-   `lexsis_drafts.asset_generate`, and inspect with `lexsis_assets.view`.
-4. Import a retained external concept with `lexsis_asset_import.import` and
-   mark it `concept-only`.
-
-Output: ordered frames and `VISUAL_DIRECTION_APPROVED`, or
-`VISUAL_DIRECTION_SKIPPED`.
-
-## Stage 1b: Plan Assets
+## Stage 1a: Plan Assets
 
 Run for every requirement:
 
@@ -67,7 +54,7 @@ Output: permanent slot bindings and `ASSETS_READY`,
 
 ## Stage 2: Design Page
 
-1. Read `PLAN_APPROVED`, `ASSETS_READY`, and optional visual decisions.
+1. Read `PLAN_APPROVED` and `ASSETS_READY`.
 2. Refresh theme and commerce facts.
 3. Fetch selected kit/section source.
 4. Resolve current islands and schemas.

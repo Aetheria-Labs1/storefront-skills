@@ -37,9 +37,13 @@ Read:
   `rules.md`, and default theme CSS;
 - the selected store's `pages.md` (landing-page memory: why each page exists,
   what may change, segments, tests, proof; `references/page-portfolio.md`);
-- the exact page plan with `PLAN_APPROVED <who> <date>`;
+- the exact page plan with `PLAN_APPROVED <who> <date>`. It is the storyboard
+  from `/plan-page`, usually
+  `work/storefront/plans/<store-id>/<page-slug>/storyboard.html`: read the JSON
+  in its `<script id="page-plan">`, where `sections` holds the frames and
+  `status` the approval. Open the file to see the frames when a browser is
+  available. A plan approved earlier as markdown is still valid;
 - the asset handoff with `ASSETS_READY`;
-- optional `VISUAL_DIRECTION_APPROVED` frames and visual decisions;
 - `references/design-authoring.md`;
 - `references/hosted-design-review.md`;
 - `references/review-loop.md` (after hosted QA passes, the preview URL takes comments).
@@ -73,13 +77,11 @@ Stop before implementation when:
 - the plan is blocked, awaits approval, or lacks final section copy;
 - the asset status is `ASSETS_PENDING_USER` or `ASSETS_BLOCKED`;
 - any required slot lacks a permanent verified binding;
-- supplied concepts remain `VISUAL_DIRECTION_IN_REVIEW`;
-- plan, asset, concept, store, or theme bindings disagree.
+- plan, asset, store, or theme bindings disagree.
 
 Return strategy, copy, offer, proof, claim, section, or template changes to
 `/plan-page`. Return missing, unsuitable, inaccessible, or unverified media
-to `/plan-assets`. The visual stage is optional; continue when it was never
-used or was explicitly skipped.
+to `/plan-assets`.
 
 Preserve the approved value argument, component explanations, mechanism
 evidence, proof placement, and offer terms through copy, imagery, and section
@@ -105,12 +107,13 @@ asset identity. Do not silently rewrite the plan.
 
 Follow `references/design-authoring.md`.
 
-1. Apply the plan's design direction, selected theme, and optional approved
-   visual decisions.
+1. Apply the plan's design direction and selected theme. Match each
+   storyboard frame's component, order and hierarchy on phone and desktop.
 2. Resolve the selected page kit, section source, or saved merchant section.
    For a custom direction, author the source directly.
-3. For each planned interaction, inspect the compact island catalogue and
-   fetch the exact current schema only for the chosen island.
+3. For each planned component and interaction, inspect the compact island
+   catalogue. Use a static section when no island is needed; otherwise fetch
+   the exact current schema only for the chosen island.
 4. Bind only production assets listed in the `ASSETS_READY` table. Use their
    permanent URLs, crops, alt intent, and provenance decisions.
 5. Place final plan copy verbatim. A wording change returns to `/plan-page`;
@@ -119,14 +122,14 @@ Follow `references/design-authoring.md`.
    policies only from their approved rows and refreshed live facts.
 7. Author semantic source, scoped section styles, page-wide `theme_css`,
    required scripts, head data, and schema-valid islands.
-8. When the plan carries a `## Motion brief`, build that one moment as
+8. When the plan carries a motion brief (`motion_brief`), build that one moment as
    `/product-motion` route A: author the end frame as static section HTML,
    then one `application/lexsis-motion` block following
    `references/motion-page-recipe.md`, `references/motion-choreography.md`
    and `references/animation-system.md`. A hero loop video named in the
    brief binds the uploaded MP4, WebM and poster from `ASSETS_READY`. No
    other section gets entrance motion.
-9. When the plan carries a `## Motion presets` table, write one
+9. When the plan carries motion presets (`motion_presets`), write one
    `application/lexsis-motion-preset` block per row in its section, with the
    row's `data-motion-id`, trigger and params, and add every anchor it
    names (`references/motion-presets.md`). Wire interactive results the way
@@ -148,8 +151,8 @@ reviews. Write the product and fallback headings as page HTML toggled by CSS
 on `data-reviews-source` (snippet in `references/resource-templates.md`);
 the island renders no fallback labels.
 
-Concept images guide composition only. Their URLs never enter source or asset
-bindings.
+Storyboard frames guide composition only. Their markup never enters source, and
+their `preview` URLs are never bindings.
 
 ## 4. Compile Early
 
@@ -200,8 +203,8 @@ second creation credit to fix or revise the same page.
 Follow `references/hosted-design-review.md` against the hosted draft at 390,
 768, and 1280. Verify:
 
-- fidelity to the approved plan, asset bindings, and optional visual
-  decisions;
+- fidelity to the approved plan, its storyboard frames, and the asset
+  bindings;
 - responsive hierarchy, typography, spacing, media crops, accessibility,
   motion (the motion brief's end frame, reduced-motion state, and that no
   frame covers a product, headline or CTA), and absence of generic design
@@ -230,7 +233,6 @@ Hosted preview: [url]
 Draft: [page id] version [version]
 Plan: PLAN_APPROVED [who, date]
 Assets: ASSETS_READY [binding count]
-Visual direction: [approved | skipped | not used]
 Sections: [ordered ids]
 Interactive components: [islands]
 Hosted review: 390/768/1280 [passed | findings]

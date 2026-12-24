@@ -19,7 +19,6 @@ PLUGIN_AGENTS = ROOT / "agents"
 EXPECTED_PUBLIC_SKILLS = {
     "setup",
     "plan-page",
-    "visualize-page",
     "plan-assets",
     "design-page",
     "optimize",
@@ -283,27 +282,34 @@ class PublicSkillPackTests(unittest.TestCase):
         for retired in ("fast-draft", "fast-build", "`/build`", "DRAFT_READY"):
             self.assertNotIn(retired, text, retired)
 
-    def test_visualize_page_is_optional_and_concept_only(self) -> None:
-        text = (SKILLS / "visualize-page" / "SKILL.md").read_text(encoding="utf-8")
-        for phrase in (
-            "PLAN_APPROVED",
-            "concept-only",
-            "VISUAL_DIRECTION_IN_REVIEW",
-            "VISUAL_DIRECTION_APPROVED",
-            "VISUAL_DIRECTION_SKIPPED",
-            "Regenerate only rejected frames",
-            "Do not assume a particular external tool exists",
-            "Generate the 390 mobile concept first for every frame",
-            "Mobile is the canonical",
-            "infer the 768/1280 treatment",
-            "generate a larger-screen concept image only when the user asks",
-            "## Responsive asset implications",
-            "Mobile aspect and target",
-            "Larger-screen aspect and target",
-        ):
-            self.assertIn(phrase, text, phrase)
-        self.assertIn("URLs are never placed in the page", text)
-        self.assertNotIn("Generate desktop concepts first", text)
+    def test_plan_page_delivers_a_storyboard(self) -> None:
+        plan = (SKILLS / "plan-page" / "SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("assets/storyboard-template.html", plan)
+        self.assertIn("references/storyboard.md", plan)
+        template = (
+            SKILLS / "plan-page" / "assets" / "storyboard-template.html"
+        ).read_text(encoding="utf-8")
+        self.assertEqual(1, template.count('id="page-plan">\n{}\n</script>'))
+        self.assertNotIn("<script src", template)
+        guide = (
+            SKILLS / "storefront-engine" / "references" / "storyboard.md"
+        ).read_text(encoding="utf-8")
+        types = re.search(r"const TYPES='([^']+)'", template).group(1).split()
+        table = guide.split("| Block `type` | Fields |", 1)[1].split("\n\n", 1)[0]
+        documented = [
+            name
+            for row in table.splitlines()[2:]
+            for name in re.findall(r"`([a-z]+)`", row.split("|")[1])
+        ]
+        self.assertEqual(sorted(types), sorted(documented))
+        example = json.loads(re.search(r"```json\n(.*?)\n```", guide, re.S).group(1))
+        required = re.search(r"need\(P,\[([^\]]+)\]", template).group(1)
+        for key in re.findall(r"'(\w+)'", required):
+            self.assertIn(key, example)
+        for skill in ("plan-assets", "design-page"):
+            text = (SKILLS / skill / "SKILL.md").read_text(encoding="utf-8")
+            self.assertIn('<script id="page-plan">', text, skill)
+            self.assertIn("storyboard.html", text, skill)
 
     def test_plan_assets_owns_asset_execution(self) -> None:
         text = (SKILLS / "plan-assets" / "SKILL.md").read_text(encoding="utf-8")
@@ -359,7 +365,6 @@ class PublicSkillPackTests(unittest.TestCase):
 
     def test_new_asset_workflow_is_provider_neutral(self) -> None:
         paths = (
-            SKILLS / "visualize-page" / "SKILL.md",
             SKILLS / "plan-assets" / "SKILL.md",
             SKILLS / "storefront-engine" / "references" / "asset-prep.md",
             ROOT / "README.md",
@@ -521,7 +526,6 @@ class PublicSkillPackTests(unittest.TestCase):
         for skill in (
             "design-page",
             "plan-page",
-            "visualize-page",
             "plan-assets",
             "optimize",
         ):
@@ -535,9 +539,18 @@ class PublicSkillPackTests(unittest.TestCase):
         self.assertIn("expected_version", source)
         self.assertIn("only preview", source)
 
-    def test_visualize_page_replaces_the_old_visual_page_name(self) -> None:
-        self.assertFalse((SKILLS / "visual-page").exists())
-        self.assertTrue((SKILLS / "visualize-page" / "SKILL.md").is_file())
+    def test_visualize_page_is_retired(self) -> None:
+        for name in ("visual-page", "visualize-page"):
+            self.assertFalse((SKILLS / name).exists(), name)
+        for path in [
+            *SKILLS.rglob("*.md"),
+            *(ROOT / "agents").glob("*.md"),
+            ROOT / "README.md",
+            ROOT / "AGENTS.md",
+        ]:
+            text = path.read_text(encoding="utf-8")
+            self.assertNotIn("visualize-page", text, path)
+            self.assertNotIn("VISUAL_DIRECTION", text, path)
 
     def test_skill_frontmatter_survives_a_strict_yaml_parser(self) -> None:
         """The skills CLI drops any SKILL.md whose frontmatter fails YAML parsing."""
@@ -563,7 +576,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.31.0", json.loads(path.read_text())["version"])
+            self.assertEqual("9.32.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [
