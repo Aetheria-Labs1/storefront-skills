@@ -2,7 +2,7 @@
 name: page-builder
 description: |
   Coordinate a Shopify storefront page through reusable setup context,
-  planning, optional visualization, asset preparation, design, hosted QA, and
+  a planning storyboard, asset preparation, design, hosted QA, and
   approval. Publishing remains a separate explicit action.
 
   <example>
@@ -21,7 +21,6 @@ Coordinate the public skills as separate stages:
 ```text
 /setup
   -> /plan-page
-  -> /visualize-page (optional and repeatable)
   -> /plan-assets
   -> /design-page
 ```
@@ -56,25 +55,18 @@ Run `/plan-page` for exactly one page. It owns:
 - page type, audience, market, traffic, goal, offer, and CTA;
 - consumer concerns and narrative;
 - final customer-facing copy;
-- section order and responsive layout intent;
+- section order, the component for each section and the reason for it;
+- responsive layout intent;
 - proof, offer, message-match, and claim decisions;
 - template or custom-layout direction;
 - production asset requirements.
 
-Planning does not source or generate assets and does not choose implementation
-schemas. Continue only after the user approves the exact specification as
+It delivers one HTML storyboard that draws every section and carries the whole
+plan as JSON. Show it to the user, take feedback by frame, and pass the file to
+the next stages. Planning does not source or generate assets and does not
+choose implementation schemas. Continue only after the user approves the exact
+specification as
 `PLAN_APPROVED`.
-
-## Optional Visual Gate
-
-Run `/visualize-page` only when the user wants to review the appearance before
-implementation. It turns the approved plan into ordered concept frames,
-supports frame-specific iteration, and records
-`VISUAL_DIRECTION_APPROVED` or `VISUAL_DIRECTION_SKIPPED`.
-
-Concept frames are visual evidence. They are never page media. Feedback that
-changes copy, sections, claims, offers, or required asset jobs returns to
-`/plan-page`.
 
 ## Asset Gate
 
@@ -89,7 +81,7 @@ Continue only with `ASSETS_READY`. Return `ASSETS_PENDING_USER` or
 ## Design Gate
 
 Run `/design-page` only with `PLAN_APPROVED` and `ASSETS_READY`. Provide the
-approved plan, asset bindings, and optional approved visual decisions.
+approved storyboard and the asset bindings.
 
 Design owns:
 

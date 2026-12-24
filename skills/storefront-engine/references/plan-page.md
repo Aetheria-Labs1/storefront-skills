@@ -1,13 +1,19 @@
 # Page Plan Contract
 
-`/plan-page` owns the full page specification. `/visualize-page` may illustrate
-it, `/plan-assets` resolves its production media, and `/design-page` implements
-it. Later skills return to planning when they need to change strategy,
+`/plan-page` owns the full page specification and delivers it as one HTML
+storyboard: each section drawn as a component beside its reasoning, with every
+block below stored as JSON in the same file. `/plan-assets` resolves its
+production media, and `/design-page` implements it. Later skills return to
+planning when they need to change strategy,
 sections, claims, offers, or customer-facing copy.
 
 ## Required Blocks
 
-Write these blocks in order:
+The blocks below define what each part of the plan must contain. The markdown
+shapes show the fields; in a storyboard they are JSON keys and rows, not a
+separate document. Plans approved earlier as markdown stay usable.
+
+Cover these blocks:
 
 1. `## Binding`
 2. `## Page type`
@@ -154,6 +160,10 @@ One entry per section in page order:
 ### S1. <section id> - <consumer job>
 
 **Decision question answered.** <question>
+**Component.** <plain name of what the visitor sees>
+**Why this section.** <the evidence or doubt behind it>
+**Why this component.** <why this form suits the job>
+**Passed on.** <the real alternative and why it lost>
 **Copy.**
 - Eyebrow: <final text or none>
 - Headline: <final text>
@@ -235,11 +245,11 @@ This block specifies production jobs. `/plan-assets` resolves them.
 ```markdown
 ## Asset requirements
 
-| Slot | Section | Consumer job | Product/variant | Source constraint | Mobile aspect/crop/pixels | Larger-screen aspect/crop/pixels | Derivation | Composition and quiet zone | Palette/set fit | Evidence/rights | Concept ref |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| A1 | hero | establish exact product identity | product/variant ids | real-only | 4:5, 1080x1350 | 3:2, 1800x1200 | same master, art-directed crops | product left, quiet upper/right | warm neutral set | merchant catalog | none |
-| A2 | story | show use context | product id | editable-real | 4:5, 1080x1350 | 3:2, 1800x1200 | extend background only if needed | real product unchanged in scene | match A1 light | merchant-owned | none |
-| A3 | divider | create atmosphere | none | generation-permitted | 9:16, 1080x1920 | 16:9, 1920x1080 | separate responsive outputs | low-detail backdrop | theme palette | no third-party marks | F2 |
+| Slot | Section | Consumer job | Product/variant | Source constraint | Mobile aspect/crop/pixels | Larger-screen aspect/crop/pixels | Derivation | Composition and quiet zone | Palette/set fit | Evidence/rights |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A1 | hero | establish exact product identity | product/variant ids | real-only | 4:5, 1080x1350 | 3:2, 1800x1200 | same master, art-directed crops | product left, quiet upper/right | warm neutral set | merchant catalog |
+| A2 | story | show use context | product id | editable-real | 4:5, 1080x1350 | 3:2, 1800x1200 | extend background only if needed | real product unchanged in scene | match A1 light | merchant-owned |
+| A3 | divider | create atmosphere | none | generation-permitted | 9:16, 1080x1920 | 16:9, 1920x1080 | separate responsive outputs | low-detail backdrop | theme palette | no third-party marks |
 ```
 
 Source constraints:
@@ -252,8 +262,7 @@ Source constraints:
   or clearly synthetic editorial context allowed by policy.
 
 Every row includes why the consumer needs it, not merely what the image looks
-like. `Concept ref` remains `none` until `/visualize-page` returns an approved
-frame.
+like.
 
 ## Template Direction
 

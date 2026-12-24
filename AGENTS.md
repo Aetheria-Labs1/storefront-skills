@@ -17,13 +17,17 @@ scores and improves an existing page with the same plan blocks. Experiments,
 carts, and quizzes are independent operations. Audit is a read-only report
 that Optimize can act on. Product Motion plans and builds the page's one
 motion moment (called from Plan and Design, or on its own for hero loops,
-ads and reels). The fifteen
+ads and reels). The fourteen
 public commands remain independently invokable; explicit skips are recorded in
 the task handoff.
 Pages are written CLI first: a local folder of files sent with
 `npx @lexsis/cli` (`new`, `pull`, `diff`, `push`) and a short-lived
 `lexsis_build` token. Inline `lexsis_build` calls are the fallback when there
 is no shell. Do not reintroduce local preview builds or local QA gates.
+`/plan-page` delivers its plan as an HTML storyboard drawn by
+`skills/plan-page/assets/storyboard-template.html`. That is the plan itself, not
+a page preview: it never becomes page source. Keep the block types in the
+template and in `references/storyboard.md` the same.
 
 ## Rules for agents working IN this repo
 

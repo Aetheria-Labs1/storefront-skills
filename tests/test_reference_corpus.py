@@ -147,6 +147,7 @@ class ReferenceCorpusTests(unittest.TestCase):
             BUILDER.shared_reference_closure(BUILDER.skill_reference_roots("plan-page")),
             {
                 "plan-page.md",
+                "storyboard.md",
                 "planning-rules.md",
                 "page-type-guide.md",
                 "quiz-authoring.md",

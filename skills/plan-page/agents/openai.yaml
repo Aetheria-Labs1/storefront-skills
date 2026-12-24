@@ -1,7 +1,7 @@
 interface:
   display_name: "Plan Storefront Page"
-  short_description: "Finalize page strategy, sections, copy, proof, and asset requirements."
-  default_prompt: "Use $plan-page to create an approval-ready storefront page specification with final copy, responsive sections, proof, and production asset requirements."
+  short_description: "Plan a page as a visual storyboard with final copy and the reasoning."
+  default_prompt: "Use $plan-page to create an approval-ready storefront page storyboard, with each section drawn as a component beside its reasoning, final copy, proof, and asset requirements."
 dependencies:
   tools:
     - type: "mcp"

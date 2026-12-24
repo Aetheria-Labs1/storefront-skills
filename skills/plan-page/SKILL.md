@@ -1,13 +1,15 @@
 ---
 name: plan-page
-description: "Plan one storefront page from strategy through final copy, section order, proof, offers, template direction, responsive layout, and production asset requirements. Stops at an approved execution-ready specification."
+description: "Plan one storefront page as an HTML storyboard. Every section is drawn as a component with its final copy, next to the reasoning for it, on phone and desktop. Covers strategy, copy, proof, offers, template direction and asset requirements in the same file, and stops at an approved plan."
 ---
 
 # Plan a Storefront Page
 
-Produce the complete specification that later skills visualize, resource, and
-design. Finalize the strategy and customer-facing copy here. Do not choose
-islands, author code, create drafts, or produce assets.
+Produce the complete plan as one HTML storyboard that the user can look at and
+that `/plan-assets` and `/design-page` read. Finalize the strategy and
+customer-facing copy here, and name the component for every section with the
+reason for it. Do not choose
+islands or their settings, author page source, create drafts, or produce assets.
 
 ## Read Only What Applies
 
@@ -19,6 +21,7 @@ Always read:
 - the selected store's `pages.md` when present (landing-page memory: why each
   page exists, what may change on it, its segments, tests and proof);
 - `references/plan-page.md`;
+- `references/storyboard.md`;
 - `references/page-type-guide.md`;
 - `references/planning-rules.md`.
 
@@ -27,7 +30,7 @@ the angle, propose a segment on it instead (`/plan-campaign` when the page is
 for ads), unless the user
 confirms a new page and the reason is recorded.
 
-These three references are the base planning packet. General setup
+These four references are the base planning packet. General setup
 context is a map, not live commerce authority.
 
 For selling pages, including full-price products with no promotion, also read
@@ -170,7 +173,10 @@ Write the final customer-facing content for every section:
 - exact offer terms and policy language;
 - proof and claim ids;
 - desktop and mobile layout intent;
-- interaction intent described as shopper behaviour, never implementation.
+- interaction intent described as shopper behaviour, never implementation;
+- the component that suits the section's job, why it does, and the real
+  alternative that was passed on. Name it in plain words. The island behind it
+  is resolved in `/design-page`.
 
 When one moment of motion would carry the section's point (a range that
 pops in, a bundle that builds, ingredients around the product), pick a type
@@ -210,7 +216,8 @@ For every slot specify:
 - subject, composition, focal point, quiet zone, palette, and neighbouring
   section fit;
 - evidence, rights, or provenance requirements;
-- optional concept-frame reference when `/visualize-page` is later used.
+- a preview URL when the catalog already has fitting real media, so the frame
+  can show it. A slot with no media is drawn empty.
 
 Requirements may cite real Shopify media already identified through the
 catalog, but they do not select library assets, upload files, import URLs,
@@ -241,20 +248,24 @@ available template.
 
 ## 8. Produce and Approve the Plan
 
-Write every block in `references/plan-page.md` in its defined order. The
-result contains:
+Write every block in `references/plan-page.md` into the storyboard file, as
+`references/storyboard.md` describes: copy `assets/storyboard-template.html`,
+fill in its plan JSON, and clear every problem it reports. Do not write a
+separate text plan. The storyboard contains:
 
 - complete strategy and consumer decisions;
 - final copy;
-- ordered sections and responsive layout;
+- ordered sections drawn at phone and desktop size, each with its component
+  and reasoning;
 - proof, offer, message-match, and claim decisions;
 - template or custom direction;
 - production asset requirements;
 - open decisions and status.
 
-Present a compact summary with page type, audience, goal, offer, section
+Show the storyboard, with a compact summary of page type, audience, goal, offer, section
 count, asset-requirement count, proof/claim risks, and template direction.
-Revise until the user approves.
+Take feedback by frame and
+revise the same file until the user approves. Record the approval in the file.
 
 Status rules:
 
@@ -276,12 +287,11 @@ guarantee, and limits. Plan headers and footers as shared sections from
 
 ## Return
 
-Return the complete plan, binding, status, and next route:
+Return the storyboard file, binding, status, and next route:
 
-- optional `/visualize-page` when the user wants concept approval;
 - `/plan-assets` to resolve production media, including the transparent
   product cut-outs a motion brief lists;
 - `/product-motion` when the person wants the motion storyboard or a video
   version (hero loop, ad, reel) before design;
-- back to `/plan-page` whenever a visual or asset decision changes strategy,
+- back to `/plan-page` whenever a design or asset decision changes strategy,
   sections, claims, or final copy.

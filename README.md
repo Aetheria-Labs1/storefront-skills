@@ -81,7 +81,7 @@ links to `skills/`.
 
 ## What's Included
 
-- **10 focused storefront commands** — six reviewed-workflow commands and four independent operations
+- **9 focused storefront commands** — five reviewed-workflow commands and four independent operations
 - **2 agents** (cro-analyzer, page-builder) for Claude Code
 - Shared CRO, vertical, traffic-source, workflow, and island references under `skills/storefront-engine/references/`, including the house `design-rules.md` and `island-presets.md`
 - **Page-type contracts** (`references/page-types/`): 30 ecommerce page types
@@ -119,8 +119,7 @@ Invoke as `/name` (Claude Code) or `$name` (Codex); most also trigger automatica
 | Skill | What it does |
 |-------|--------------|
 | `setup` | Save structured brand, design, product, persona, rules, and theme context |
-| `plan-page` | Finalize strategy, sections, responsive layout, copy, proof, offers, claims, template direction, and asset requirements |
-| `visualize-page` | Create mobile-first concept frames, then infer or generate larger-screen treatments |
+| `plan-page` | Plan a page as an HTML storyboard: each section drawn as a component with final copy, next to the reasoning, plus proof, offers, claims, template direction and asset requirements |
 | `plan-assets` | Resolve mobile assets first, then produce and verify their larger-screen variants |
 | `design-page` | Implement `PLAN_APPROVED` with `ASSETS_READY`, create one unpublished hosted draft, run hosted QA at 390/768/1280, apply edits, return `DESIGN_APPROVED` |
 | `quiz` | Build product finders and branching journeys with real catalog results, optional response saving, and hosted QA |
@@ -144,7 +143,6 @@ The normal page workflow is:
 ```text
 /setup
   → /plan-page
-  → /visualize-page (optional)
   → /plan-assets
   → /design-page
   → /publish (separate approval)
@@ -153,8 +151,7 @@ The normal page workflow is:
 | Step | Output |
 |------|--------|
 | `/setup` | Structured store context indexed by workspace, store, and theme |
-| `/plan-page` | Complete page specification; `PLAN_APPROVED` after explicit approval |
-| `/visualize-page` | Optional mobile-first concept frames and responsive implications; `VISUAL_DIRECTION_APPROVED` or skipped |
+| `/plan-page` | `storyboard.html`, drawn at phone and desktop size, with the full plan inside it; `PLAN_APPROVED` after explicit approval |
 | `/plan-assets` | Mobile-first permanent bindings plus larger-screen outputs; `ASSETS_READY`, pending, or blocked |
 | `/design-page` | Canonical source and islands from approved inputs; `DRAFT_CREATED`, then `DESIGN_APPROVED` after hosted QA at 390/768/1280 |
 | `/publish` | Explicit release of the `DESIGN_APPROVED` page version |
@@ -175,7 +172,7 @@ the task handoff.
 
 `plan-page` finalizes the page narrative, customer-facing copy, proof and
 offer decisions, responsive layout, template direction, and production asset
-requirements. `visualize-page` is an optional concept-review loop.
+requirements, and shows them as one HTML storyboard that the later skills read.
 `plan-assets` searches real product and library media first, manages choices
 and uploads, discovers available production capabilities dynamically, imports
 external output, and returns permanent verified bindings. `design-page`
@@ -212,7 +209,7 @@ The CLI never publishes.
 
 ## Optional Capabilities
 
-Visual concepts and asset production dynamically inspect the tools installed
+Asset production dynamically inspects the tools installed
 in the current client. No external provider is required or assumed; Lexsis
 capabilities remain available as the fallback.
 
@@ -223,7 +220,7 @@ storefront-skills/
 ├── skills/                          ← CANONICAL public Agent Skills
 │   ├── design-page/                 ← source composition + hosted draft workflow
 │   ├── plan-assets/                 ← production asset resolution
-│   ├── visualize-page/              ← optional concept workflow
+│   ├── plan-page/                   ← page plan as an HTML storyboard
 │   └── storefront-engine/           ← shared resources, not a public command
 │       └── references/              ← workflow guidance + island schemas
 ├── .claude-plugin/                  ← marketplace + Claude plugin manifests
