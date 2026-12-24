@@ -743,6 +743,7 @@
       "set_resource_template",
       "set_review_fallback",
       "page_audiences_set",
+      "page_audiences_patch",
       "page_audiences_clear",
       "page_audiences_discard",
       "page_variation",

@@ -159,13 +159,15 @@ Known behaviour:
   draft with that pattern gets a `CLIENT_SIDE_SWAP:` warning and publish
   refuses it. A theme-only change is a CSS-only `insert_after` with no `js`.
   See "Segment copy is server-rendered" in `references/segments.md`.
-- `page_audiences_set` saves a draft and replaces the draft's whole rule
-  list. Read the current rules (the draft's, when one exists),
-  keep every existing rule and `holdout_pct` unchanged, and put new
-  specific rules before broader ones, because the first match wins.
+- Change existing versions with `page_audiences_patch` (one rule, or the
+  same find and replace across several). `page_audiences_set` replaces the
+  draft's whole rule list: use it for a first save, read the current rules
+  first, keep every existing rule and `holdout_pct`, and put new specific
+  rules before broader ones, because the first match wins.
 - A save is a draft and no visitor sees it. Read `draft.warnings`, then
-  give the user `draft.preview_links` and `draft.default_preview_url` to
-  review on a phone and on desktop.
+  give the user each `draft.preview_links[].latest_url` and
+  `draft.default_latest_url` to review on a phone and on desktop; they show
+  every later save and take comments.
 - Segments go live only with `lexsis_live_ops.page_audiences_publish`, sent
   with the reviewed `draft.revision_id` as `expected_revision` after the
   user explicitly approves. A later save makes a new revision and new

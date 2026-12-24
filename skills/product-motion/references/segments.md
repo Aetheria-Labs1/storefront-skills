@@ -123,15 +123,21 @@ what a visitor sees. Only `lexsis_live_ops.page_audiences_publish` and
 4. Keep brand identity and true product facts. Every claim, review, offer and
    asset in an override meets the same proof, offer and asset rules as the
    base page.
-5. Save the draft with `lexsis_drafts.page_audiences_set`. It replaces the
-   draft's whole setup: send every rule to keep and the current
-   `holdout_pct`. Pass `expected_updated_at` (`draft.updated_at` from step 1)
+5. Save the draft. To change one rule, add or remove one, or fix the same
+   text in several versions, use `lexsis_drafts.page_audiences_patch` (see
+   "Editing one version" below): it sends only the change. Use
+   `lexsis_drafts.page_audiences_set` only for a first save or a full
+   rewrite: it replaces the draft's whole setup, so send every rule to keep
+   and the current `holdout_pct`. Pass `expected_updated_at` (`draft.updated_at` from step 1)
    when a draft existed; a 409 with `error_code: STALE_DRAFT` means someone
    changed the draft since: read it again, merge, and save again. The
    response has `status: "draft"`, `live: false`, `next_step` and `draft`.
-   Every save makes a new revision: `draft.revision_id` changes, and the
-   preview links of the earlier save stop working. Always use the
-   `draft.revision_id` and `draft.preview_links` of the latest save.
+   Every save makes a new revision: `draft.revision_id` changes and each
+   pinned `url` of the earlier save stops working, but each `latest_url`
+   keeps working and shows the new draft. Publish only the
+   `draft.revision_id` of the latest save. A save replies with `rule_ids`
+   in place of the rules; read rules with `lexsis_pages.page_audiences_get`
+   and `rule_ids` (pass `full: true` on a save only when you need them all).
    Its `segment_links` still describe what is published, not this draft. An
    override that names a section the published page does not have fails the
    save with `error_code: INVALID_OVERRIDE`: fix each `errors[].path` using
@@ -146,25 +152,28 @@ what a visitor sees. Only `lexsis_live_ops.page_audiences_publish` and
    first. Relay every other warning to the user (a `replace` that drops
    islands, a page that is an arm of an active test).
 7. QA the draft on its preview links, at phone and desktop widths:
-   `draft.preview_links[]` (`segment_id`, `name`, `url`), one per segment,
-   and `draft.default_preview_url`, the same page with no segment. Check the
+   `draft.preview_links[]` (`segment_id`, `name`, `url`, `latest_url`), one
+   per segment, and `draft.default_preview_url` / `draft.default_latest_url`,
+   the same page with no segment. Check the
    hero text, the section order and that the buy box works. The copy must be
    right in the first paint, with no text change and no layout shift after
    load.
-8. Give the user the preview links as a list of segment name and link, plus
-   `draft.default_preview_url`, and ask them to review on a phone and on
-   desktop. Say these facts with the links: they are signed and work until
-   `draft.preview_expires_at` (7 days from the read that returned them)
-   and only until this draft is saved again, published or discarded; they
-   render the draft on the published page version;
+8. Give the user each `latest_url` as a list of segment name and link, plus
+   `draft.default_latest_url`, and ask them to review on a phone and on
+   desktop. Say these facts with the links: they always show the page's
+   current draft, so later fixes appear on the same link (a few seconds
+   after a save); they open the comment box, so the user can comment on the
+   page; they last 90 days, and show the live page once the draft is
+   published or discarded. The pinned `url` (7 days, this revision only)
+   is for when the user approves one exact revision;
    opening one does not put the browser in the segment, is not counted in
    analytics and is never held out. Preview links are for review only.
    Never put one in an ad or a send.
 9. Wait for the user's explicit approval to publish the segments on that
    page. Approval of a plan or of the copy is not approval to publish. If
    the draft is saved again after the review, the approval no longer
-   holds: read the new `draft.revision_id`, share the new
-   `draft.preview_links`, and ask again.
+   holds: read the new `draft.revision_id`, ask the user to look again at
+   the same `latest_url` links, and ask again.
 10. Publish with `lexsis_live_ops.page_audiences_publish`:
     `expected_revision` is the `draft.revision_id` the user reviewed, and
     `change_note` (optional, up to 200 characters) says what changed. The
@@ -210,6 +219,47 @@ approval as any publish.
    serves that config again from the next render, as a new revision. The
    current draft is kept. `AUDIENCE_IN_USE` means a test depends on rules the
    restore would drop or change.
+
+### Editing one version
+
+`lexsis_drafts.page_audiences_patch` takes `ops`, applied in order, all or
+nothing, then checked like a full save. Rules you do not name are stored
+unchanged. Pass `expected_updated_at` (`draft.updated_at`) when a draft
+exists.
+
+- `upsert_rule`: a whole rule; replaces the rule with that id, or adds it at
+  the end.
+- `remove_rule`: `rule_id`.
+- `edit_override`: `rule_ids`, `section_id`, `field` (`css`, `html` or
+  `js`), `find`, `replace`, optional `all`. One call fixes the same text in
+  every listed version. `find` must occur exactly once in each, unless
+  `all: true`.
+
+Errors (nothing is saved): `UNKNOWN_RULE`, `UNKNOWN_OVERRIDE`,
+`FIND_NOT_FOUND`, `FIND_NOT_UNIQUE` name the op and rule;
+`EXPECTED_UPDATED_AT_REQUIRED`; `STALE_DRAFT` as for a full save. `html`
+edits act on the stored, compiled markup: to add or change an
+`<lx-island>`, upsert the whole rule.
+
+```json
+{
+  "action": "page_audiences_patch",
+  "args": {
+    "page_id": "<page_id>",
+    "expected_updated_at": "<draft.updated_at>",
+    "ops": [
+      {
+        "op": "edit_override",
+        "rule_ids": ["pc-winter-combo", "pc-kit-gift"],
+        "section_id": "reviews",
+        "field": "css",
+        "find": "gap:12px",
+        "replace": "gap:16px"
+      }
+    ]
+  }
+}
+```
 
 ### Example: `lexsis_drafts.page_audiences_set`
 
@@ -412,6 +462,7 @@ filter.
   domain and `/a/lp/<handle>` on the store. The Shopify `/pages/<handle>` copy
   is a static snapshot.
 - Segments are not access control: anyone can open a segment link.
-- One draft per page. A save replaces the whole draft with a new revision.
+- One draft per page. A save (set or patch) stores the whole draft as a new
+  revision.
 - Preview links work for 7 days and only for the revision they were made
   for. Saving again, publishing or discarding the draft ends them.
