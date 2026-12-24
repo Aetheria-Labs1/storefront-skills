@@ -129,8 +129,8 @@ change what visitors get.
 |---|---|---|---|
 | 1 | `lexsis_pages.page_audiences_get` | R | served rules, live `segment_links`, `section_ids`, and `draft` |
 | 2 | `lexsis_pages.section_source` | R | source of each section a `replace` will change |
-| 3 | `lexsis_drafts.page_audiences_set` | W | save the draft; read `draft.warnings` and fix `CLIENT_SIDE_SWAP:` |
-| 4 | share `draft.preview_links` and `draft.default_preview_url` | - | user reviews on phone and desktop; wait for approval |
+| 3 | `lexsis_drafts.page_audiences_set` (first save) or `lexsis_drafts.page_audiences_patch` (edits) | W | save the draft; read `draft.warnings` and fix `CLIENT_SIDE_SWAP:` |
+| 4 | share each `draft.preview_links[].latest_url` and `draft.default_latest_url` | - | user reviews and comments on phone and desktop; wait for approval |
 | 5 | `lexsis_live_ops.page_audiences_publish` | W ! | publish the reviewed `draft.revision_id` as `expected_revision`; `STALE_REVISION` if the draft was saved after the review |
 | 6 | hand out `segment_links[].url` and `.ad_url` | - | live links, only after the publish |
 | 7 | `lexsis_analytics.page_segments` | R | results against the holdout |
