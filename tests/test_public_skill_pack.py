@@ -576,7 +576,7 @@ class PublicSkillPackTests(unittest.TestCase):
             ROOT / ".claude-plugin" / "plugin.json",
             ROOT / "codex" / ".codex-plugin" / "plugin.json",
         ):
-            self.assertEqual("9.32.0", json.loads(path.read_text())["version"])
+            self.assertEqual("9.33.0", json.loads(path.read_text())["version"])
 
     def test_discovery_is_not_a_global_blocker(self) -> None:
         checked = [
